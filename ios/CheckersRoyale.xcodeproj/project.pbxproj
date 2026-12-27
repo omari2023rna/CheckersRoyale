@@ -241,7 +241,7 @@
 			defaultConfigurationName = Release;
 		};
 		CR0000000000000000000071 /* Build configuration list for PBXProject "CheckersRoyale" */ = {
-			isa = PBXConfigurationList;
+			isa = XCConfigurationList;
 			buildConfigurations = (
 				CR0000000000000000000090 /* Debug */,
 				CR0000000000000000000091 /* Release */,
