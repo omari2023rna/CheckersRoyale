@@ -292,7 +292,7 @@ jobs:
           rm -rf ios/build
           xcodebuild \
             -project ios/CheckersRoyale.xcodeproj \
-            -target CheckersRoyale \
+            -scheme CheckersRoyale \
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath ios/build/DerivedData \
