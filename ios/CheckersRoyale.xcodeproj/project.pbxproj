@@ -232,7 +232,7 @@
 
 /* Begin XCConfigurationList section */
 		CR0000000000000000000070 /* Build configuration list for PBXNativeTarget "CheckersRoyale" */ = {
-			isa = PBXConfigurationList;
+			isa = XCConfigurationList;
 			buildConfigurations = (
 				CR0000000000000000000092 /* Debug */,
 				CR0000000000000000000093 /* Release */,
