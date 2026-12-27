@@ -212,8 +212,9 @@ await test('A-01 Analyzer: 7 exclusive ratings, verified 19-line Opening book & 
     b = next; turn = -turn;
   }
   const opRes = Analyzer.analyzeMove(recs[0], 0, { depth: 2, maxMs: 200, lang: 'ar', prefixNotations: citySeq });
-  assert.ok(['Royal', 'Masterpiece', 'Excellent', 'Solid', 'Mistake', 'Blunder'].includes(opRes.rating), 'Book move must STILL receive real engine quality rating');
-  assert.equal(opRes.isOpening, true, 'Book move must carry isOpening=true stage metadata');
+  assert.equal(opRes.rating, 'Opening', 'Book move in opening phase without blunder must be rated exclusively Opening');
+  assert.ok(['Royal', 'Masterpiece', 'Excellent', 'Solid'].includes(opRes.qualityRating), 'Underlying engine qualityRating must be preserved internally');
+  assert.equal(opRes.isOpening, true, 'Book move must carry isOpening=true');
   assert.ok(opRes.openingMeta && opRes.openingMeta.symbol === '◇' && opRes.openingMeta.color === 'gray', 'openingMeta must carry ◇ gray metadata');
   assert.ok(opRes.openingName && opRes.openingName.en, 'openingName must be populated');
   assert.equal(typeof opRes.score, 'number', 'Book move must retain real engine quality score');
@@ -233,11 +234,13 @@ await test('A-01 Analyzer: 7 exclusive ratings, verified 19-line Opening book & 
   const afterDev = Analyzer.lookupOpening(devSeq, 2);
   assert.equal(afterDev.inBook, false, 'Once deviated, must NEVER return to Opening');
 
-  // Independent summary counting: Opening stage hit counted separately alongside real quality rating
+  // Exclusive summary counting: each move counted EXACTLY ONCE (no double counting!)
   const summary = Analyzer.summarizeAnalyses([opRes, { rating: 'Solid', turn: -1, isOpening: false }]);
   assert.equal(summary.total.Opening, 1);
-  assert.equal(summary.total[opRes.rating], (opRes.rating === 'Solid' ? 2 : 1));
-  return `${Analyzer.OPENING_BOOK.length} legal lines, real quality rating (${opRes.rating}) + independent Opening ◇ metadata verified`;
+  assert.equal(summary.total.Solid, 1);
+  const totalCounted = Object.values(summary.total).reduce((a, b) => a + b, 0);
+  assert.equal(totalCounted, 2, 'Summary counts must be strictly exclusive (2 moves = total 2)');
+  return `${Analyzer.OPENING_BOOK.length} legal lines, exclusive Opening rating (internal quality=${opRes.qualityRating}) verified`;
 });
 
 await test('A-02 Analyzer catches Blunder/Mistake when giving away a piece', () => {
@@ -1242,11 +1245,12 @@ try {
     });
     assert.equal(done.res.length, 3);
     assert.equal(done.res[0].isOpening, true, 'Book move 1 must carry isOpening=true');
-    assert.ok(['Royal', 'Masterpiece', 'Excellent', 'Solid', 'Mistake', 'Blunder'].includes(done.res[0].rating), 'Book move 1 must carry real quality rating');
+    assert.equal(done.res[0].rating, 'Opening', 'Book move 1 must be rated exclusively Opening');
+    assert.ok(['Royal', 'Masterpiece', 'Excellent', 'Solid'].includes(done.res[0].qualityRating), 'Book move 1 must retain internal qualityRating');
     assert.equal(done.res[1].isOpening, false);
     assert.equal(done.res[2].isOpening, false);
     assert.equal(done.sum.total.Opening, 1);
-    return `start-at-0 verified, book+multiCap+promo analyzed (${done.res[0].rating} + Opening ◇)`;
+    return `start-at-0 verified, book+multiCap+promo analyzed (Opening exclusive, internal=${done.res[0].qualityRating})`;
   });
 
   await test('PS-01 Privacy & Security: showOnlineStatus, allowFriendRequests, safe sessions list, and sign out other devices', async () => {
@@ -2261,8 +2265,9 @@ try {
       turn: 1
     }, 0, { depth: 3 });
     assert.ok(openRec, 'Expected analysis record for opening move');
-    assert.equal(openRec.isOpening, true, 'First opening move must carry Opening metadata');
-    assert.ok(openRec.rating !== 'Opening', 'Opening metadata must not replace quality rating');
+    assert.equal(openRec.isOpening, true, 'First opening move must carry Opening flag');
+    assert.equal(openRec.rating, 'Opening', 'Valid book opening move must be rated exclusively Opening');
+    assert.ok(['Royal', 'Masterpiece', 'Excellent', 'Solid'].includes(openRec.qualityRating), 'Underlying qualityRating must be valid');
 
     // 2. Deliberately walking into a free capture is rated Mistake or Blunder
     const blB = Array.from({ length: 8 }, () => Array(8).fill(0));
@@ -2282,13 +2287,13 @@ try {
     assert.ok(blRec, 'Expected analysis record for blunder move');
     assert.ok(['Mistake', 'Blunder'].includes(blRec.rating), `Walking into free capture must be Mistake/Blunder, got ${blRec.rating} (delta=${blRec.delta})`);
 
-    // 3. Verify all 7 ratings are defined with distinct symbols and zero Opening bleed
+    // 3. Verify all 7 ratings are defined with distinct symbols and zero chess ratings
     assert.equal(Analyzer.RATING_ORDER.length, 7);
     for (const k of Analyzer.RATING_ORDER) {
       assert.ok(Analyzer.RATINGS[k] && Analyzer.RATINGS[k].symbol, `Missing rating metadata for ${k}`);
     }
 
-    return `opening=${openRec.rating}+Opening, hanging=${blRec.rating} (delta=${blRec.delta})`;
+    return `opening=Opening (internal=${openRec.qualityRating}), hanging=${blRec.rating} (delta=${blRec.delta})`;
   });
 
   await test('CR2-12 Duplicate-friend accept race condition fix (API dedupe, consecutive accepts & concurrent loadFriends simulation)', async () => {

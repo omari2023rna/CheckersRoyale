@@ -1,4 +1,4 @@
-name: Checkers Royale 2.0 — Build APK, Windows x64 EXE & Deploy Cloudflare
+name: Checkers Royale 2.0 — Build 5 Platforms (Free Toolchains)
 
 on:
   workflow_dispatch:
@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   verify:
-    name: Run Core & Cloudflare Tests
+    name: Run Core, Game Review & Cloudflare Tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,6 +30,7 @@ jobs:
           python-version: "3.11"
       - run: npm ci || npm install
       - run: python3 tools/build_html.py
+      - run: node tests/verify_game_review.mjs
       - run: node tests/verify_2_00.mjs
       - run: node tests/verify_buttons_vm.mjs
       - run: node cloudflare/tests/verify_cloudflare.mjs
@@ -45,18 +46,18 @@ jobs:
               .then(r => r.json())
               .then(d => {
                 if (d && d.registrationFlow !== "placement-then-country") {
-                  console.log("::warning title=Outdated Cloudflare Worker::Live server at " + base + " does not report registrationFlow=placement-then-country. Re-run this workflow with deploy_cloudflare=true so signup works without premature COUNTRY_REQUIRED errors.");
+                  console.log("::warning title=Outdated Cloudflare Worker::Live server at " + base + " does not report registrationFlow=placement-then-country.");
                 } else {
                   console.log("Live server supports placement-then-country registration flow.");
                 }
               })
               .catch(e => {
-                console.log("::warning title=Health Check Skipped::Could not reach " + base + "/api/health (" + (e && e.message || e) + "). Verify the Worker is deployed with deploy_cloudflare=true.");
+                console.log("::warning title=Health Check Skipped::Could not reach " + base + "/api/health (" + (e && e.message || e) + ").");
               });
           '
 
   deploy-cloudflare:
-    name: Deploy Cloudflare Worker + D1
+    name: Deploy Cloudflare Worker + D1 (Optional)
     needs: verify
     if: ${{ inputs.deploy_cloudflare == true }}
     runs-on: ubuntu-latest
@@ -81,6 +82,75 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx wrangler deploy
 
+  # 1. Windows x64 — EXE
+  build-windows:
+    name: Build Windows x64 EXE
+    needs: verify
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build HTML bundle with production HTTPS server URL
+        env:
+          CR_API_BASE: ${{ inputs.api_base }}
+        run: python tools/build_html.py
+      - name: Install wrapper deps, run Electron verification & build portable x64 EXE
+        working-directory: windows
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "icon.ico")) { throw "Missing windows/icon.ico" }
+          npm install
+          npm run test:electron
+          npm run dist:win
+          $exePath = "..\dist_windows\CheckersRoyale.exe"
+          if (-not (Test-Path $exePath)) { throw "Missing built EXE at $exePath" }
+          $exeLen = (Get-Item $exePath).Length
+          Write-Host "Built CheckersRoyale.exe ($exeLen bytes)"
+          if ($exeLen -lt 1000000) { throw "Built CheckersRoyale.exe is unexpectedly small ($exeLen bytes)" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CheckersRoyale-2.0-Windows-x64-EXE
+          path: dist_windows/CheckersRoyale.exe
+          if-no-files-found: error
+
+  # 2. Linux x64 — AppImage (NO DEB, NO RPM)
+  build-linux:
+    name: Build Linux x64 AppImage
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build HTML bundle with production HTTPS server URL
+        env:
+          CR_API_BASE: ${{ inputs.api_base }}
+        run: python3 tools/build_html.py
+      - name: Build Linux x64 AppImage
+        working-directory: windows
+        run: |
+          npm install
+          npm run dist:linux
+          IMG="../dist_linux/CheckersRoyale-2.0-x64.AppImage"
+          test -f "$IMG"
+          chmod +x "$IMG"
+          ls -lh "$IMG"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CheckersRoyale-2.0-Linux-x64-AppImage
+          path: dist_linux/CheckersRoyale-2.0-x64.AppImage
+          if-no-files-found: error
+
+  # 3. Android — APK (free SDK toolchain, NO AAB)
   build-android:
     name: Build Android APK
     needs: verify
@@ -112,9 +182,6 @@ jobs:
           SDK_ROOT="${SDK_ROOT:-${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}}"
           ANDROID_JAR="$SDK_ROOT/platforms/android-34/android.jar"
           BUILD_TOOLS="$SDK_ROOT/build-tools/35.0.0"
-          java -version
-          javac -version
-          "$BUILD_TOOLS/d8" --version
           if [ -n "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then
             echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/release.keystore"
             export CR_KEYSTORE="$RUNNER_TEMP/release.keystore"
@@ -141,13 +208,17 @@ jobs:
           fi
       - uses: actions/upload-artifact@v4
         with:
-          name: CheckersRoyale-Android-APK
+          name: CheckersRoyale-2.0-Android-APK
           path: ${{ env.ARTIFACT }}
+          if-no-files-found: error
 
-  build-windows:
-    name: Build Windows 10/11 x64 EXE
+  # 4. macOS — DMG (unsigned / ad-hoc, NO paid Developer ID, NO PKG)
+  build-macos:
+    name: Build macOS DMG (Unsigned)
     needs: verify
-    runs-on: windows-latest
+    runs-on: macos-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -159,24 +230,87 @@ jobs:
       - name: Build HTML bundle with production HTTPS server URL
         env:
           CR_API_BASE: ${{ inputs.api_base }}
-        run: python tools/build_html.py
-      - name: Install Windows wrapper deps, run real Electron button test & build portable x64 EXE
+        run: python3 tools/build_html.py
+      - name: Generate 512px PNG icon with built-in sips & build unsigned DMG
         working-directory: windows
-        shell: pwsh
         run: |
-          if (-not (Test-Path "icon.ico")) { throw "Missing windows/icon.ico required for EXE and taskbar icon" }
-          $icoLen = (Get-Item "icon.ico").Length
-          Write-Host "Using windows/icon.ico ($icoLen bytes)"
-          if ($icoLen -lt 1024) { throw "windows/icon.ico is unexpectedly small ($icoLen bytes)" }
           npm install
-          npm run test:electron
-          npm run dist:win
-          $exePath = "..\dist_windows\CheckersRoyale.exe"
-          if (-not (Test-Path $exePath)) { throw "Missing built EXE at $exePath" }
-          $exeLen = (Get-Item $exePath).Length
-          Write-Host "Verified built CheckersRoyale.exe ($exeLen bytes)"
-          if ($exeLen -lt 1000000) { throw "Built CheckersRoyale.exe is unexpectedly small ($exeLen bytes)" }
+          sips -z 512 512 icon.png --out "$RUNNER_TEMP/icon_mac.png"
+          node sync_assets.js
+          rm -rf ../dist_mac
+          npx electron-builder --mac dmg -c.directories.output=../dist_mac -c.mac.icon="$RUNNER_TEMP/icon_mac.png" -c.mac.identity=null
+          DMG="../dist_mac/CheckersRoyale-2.0.dmg"
+          test -f "$DMG"
+          ls -lh "$DMG"
       - uses: actions/upload-artifact@v4
         with:
-          name: CheckersRoyale-Windows-x64-EXE
-          path: dist_windows/CheckersRoyale.exe
+          name: CheckersRoyale-2.0-macOS-DMG
+          path: dist_mac/CheckersRoyale-2.0.dmg
+          if-no-files-found: error
+
+  # 5. iPhone / iPad — Unsigned IPA (free Xcode build, NOT App Store / TestFlight)
+  build-ios:
+    name: Build iOS/iPadOS IPA (Unsigned)
+    needs: verify
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build HTML bundle & sync shared assets into Xcode project
+        env:
+          CR_API_BASE: ${{ inputs.api_base }}
+        run: |
+          python3 tools/build_html.py
+          node ios/sync_assets.js
+          test -f ios/CheckersRoyale/www/index.html
+      - name: Populate 1024px universal app icon using built-in sips
+        run: |
+          sips -z 1024 1024 windows/icon.png --out ios/CheckersRoyale/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+          cat > ios/CheckersRoyale/Assets.xcassets/AppIcon.appiconset/Contents.json <<'JSON'
+          {
+            "images": [
+              {
+                "filename": "AppIcon.png",
+                "idiom": "universal",
+                "platform": "ios",
+                "size": "1024x1024"
+              }
+            ],
+            "info": {
+              "author": "xcode",
+              "version": 1
+            }
+          }
+          JSON
+      - name: Build unsigned iOS app & package Payload into CheckersRoyale-2.0-unsigned.ipa
+        run: |
+          rm -rf ios/build
+          xcodebuild \
+            -project ios/CheckersRoyale.xcodeproj \
+            -target CheckersRoyale \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath ios/build/DerivedData \
+            CONFIGURATION_BUILD_DIR="$PWD/ios/build/Products" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            build
+          test -d ios/build/Products/CheckersRoyale.app
+          test -f ios/build/Products/CheckersRoyale.app/www/index.html
+          mkdir -p ios/build/ipa/Payload
+          cp -R ios/build/Products/CheckersRoyale.app ios/build/ipa/Payload/CheckersRoyale.app
+          (cd ios/build/ipa && zip -r9 ../../build/CheckersRoyale-2.0-unsigned.ipa Payload)
+          unzip -tq ios/build/CheckersRoyale-2.0-unsigned.ipa
+          ls -lh ios/build/CheckersRoyale-2.0-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CheckersRoyale-2.0-iOS-IPA
+          path: ios/build/CheckersRoyale-2.0-unsigned.ipa
+          if-no-files-found: error

@@ -7,7 +7,9 @@
     "start": "node sync_assets.js && electron .",
     "sync:assets": "node sync_assets.js",
     "test:electron": "node sync_assets.js && electron verify_electron.js",
-    "dist:win": "node sync_assets.js && node -e \"require('node:fs').rmSync('../dist_windows',{recursive:true,force:true})\" && electron-builder --win portable --x64"
+    "dist:win": "node sync_assets.js && node -e \"require('node:fs').rmSync('../dist_windows',{recursive:true,force:true})\" && electron-builder --win portable --x64",
+    "dist:linux": "node sync_assets.js && node -e \"require('node:fs').rmSync('../dist_linux',{recursive:true,force:true})\" && electron-builder --linux AppImage --x64 -c.directories.output=../dist_linux",
+    "dist:mac": "node sync_assets.js && node -e \"require('node:fs').rmSync('../dist_mac',{recursive:true,force:true})\" && electron-builder --mac dmg -c.directories.output=../dist_mac"
   },
   "build": {
     "appId": "com.checkersroyale.desktop",
@@ -28,6 +30,29 @@
         { "target": "portable", "arch": ["x64"] }
       ],
       "artifactName": "CheckersRoyale.exe"
+    },
+    "linux": {
+      "icon": "icon.png",
+      "category": "Game",
+      "synopsis": "Checkers Royale 2.0",
+      "target": [
+        { "target": "AppImage", "arch": ["x64"] }
+      ],
+      "artifactName": "CheckersRoyale-2.0-x64.AppImage"
+    },
+    "mac": {
+      "icon": "icon.png",
+      "category": "public.app-category.games",
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "target": [
+        "dmg"
+      ],
+      "artifactName": "CheckersRoyale-2.0.dmg"
+    },
+    "dmg": {
+      "sign": false
     }
   },
   "devDependencies": {

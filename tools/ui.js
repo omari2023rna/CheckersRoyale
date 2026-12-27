@@ -6,6 +6,12 @@
   const A = window.CheckersAnalyzer;
   const HT = window.CheckersHowToSVG;
   const $ = id => document.getElementById(id);
+  const escapeHtml = s => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 
   const APP_VERSION = E.APP_VERSION || '2.0';
   const VERSION_LABEL = APP_VERSION.startsWith('v') ? APP_VERSION : ('v' + APP_VERSION);
@@ -417,6 +423,59 @@
       privacyInfoHeading: 'معلومات الخصوصية',
       privacyInfoText: 'تخزّن Checkers Royale البيانات اللازمة فقط لتشغيل حسابك واللعب عبر الإنترنت. تبقى تفضيلات اللغة والمنطقة والتنسيق محفوظة محلياً على جهازك ولا تُغيّر توقيت الخادم أو ساعات المباراة.',
       openingStageLabel: 'مرحلة الافتتاحية',
+      rvTabMoves: 'النقلات',
+      rvTabSummary: 'الملخص',
+      rvShowBest: 'إظهار الأفضل',
+      rvHideBest: 'إخفاء الأفضل',
+      rvBestLine: 'الخط الأفضل',
+      rvReturnOrig: 'العودة للوضعية',
+      rvPlay: 'تشغيل',
+      rvPause: 'إيقاف',
+      rvKeyMoments: 'اللحظات الحاسمة',
+      rvNoMoments: 'لا توجد لحظات حاسمة إضافية في هذه المباراة.',
+      rvAccuracy: 'الدقة',
+      rvAvgLoss: 'متوسط الفقد',
+      rvBestMoves: 'أفضل نقلات',
+      rvSideWhite: 'الأبيض',
+      rvSideBlack: 'الأسود',
+      rvBestLineLabel: 'أفضل استمرار',
+      rvEvalGain: 'التغير',
+      rvEvalAfter: 'التقييم',
+      rvLineStepInfo: 'عرض الخط المقترح (خطوة {step}/{total})',
+      rvEvalFullMatch: 'تطور أفضلية المباراة كاملة',
+      rvMatchTotals: 'إجمالي تصنيفات المباراة',
+      rvTryMoves: 'تجربة نقلات',
+      rvExitTry: 'إيقاف التجربة',
+      rvSbUndo: 'تراجع',
+      rvSbRedo: 'إعادة',
+      rvSbReset: 'الأصلية',
+      rvSbTurnW: 'دور الأبيض',
+      rvSbTurnB: 'دور الأسود',
+      rvSbPlies: '{n} نقلة تجريبية',
+      rvSbLegExp: 'تجريبية',
+      rvSbLegBest: 'الأفضل',
+      rvSbLegOpp: 'رد الخصم',
+      rvSbLegLine: 'أفضل خط',
+      rvSbVsOrig: 'الأصلية: {orig} ({origEval}) مقابل التجريبية: {trial} ({trialEval})',
+      rvSbThreatInfo: 'تهديد: {t}',
+      rvSbCapAvail: 'فرص أسر متاحة: {n}',
+      rvSbPromoReady: 'توجد فرصة ترقية!',
+      rvSbPromoDone: 'ترقية إلى ملك طائر!',
+      rvSbGameOver: 'انتهت المباراة في هذا المسار التجريبي.',
+      rvSbHint: 'اضغط على أي قطعة لصاحب الدور لتجربة نقلة بديلة أو رد مختلف للخصم.',
+      rvSbOppReply: 'أفضل رد للخصم',
+      rvPcBestList: 'أفضل نقلاته',
+      rvPcWorstList: 'أكثر أخطائه تأثيراً',
+      rvPcNone: 'لا يوجد',
+      htChAll: 'الكل',
+      htChBasics: 'الأساسيات',
+      htChCaptures: 'الأسر',
+      htChKings: 'الملك والنهاية',
+      htChModes: 'الأوضاع والمراجعة',
+      htStep0: 'قبل الأسر',
+      htStep1: '1. للأمام',
+      htStep2: '2. للخلف',
+      htStepReset: 'إعادة',
       analyzing: 'جارٍ تحليل النقلات: {done} من {total}',
       analysisDone: 'اكتمل التحليل ({total} نقلة)',
       startPos: 'بداية المباراة',
@@ -720,6 +779,59 @@
       privacyInfoHeading: 'Privacy Information',
       privacyInfoText: 'Checkers Royale stores only the data needed to operate your account and online play. Language, time zone, and format preferences stay locally on your device and never alter server timestamps or match clocks.',
       openingStageLabel: 'Opening Stage',
+      rvTabMoves: 'Moves',
+      rvTabSummary: 'Summary',
+      rvShowBest: 'Show Best',
+      rvHideBest: 'Hide Best',
+      rvBestLine: 'Best Line',
+      rvReturnOrig: 'Return to Game',
+      rvPlay: 'Play',
+      rvPause: 'Pause',
+      rvKeyMoments: 'Key Moments',
+      rvNoMoments: 'No major turning points recorded in this game.',
+      rvAccuracy: 'Accuracy',
+      rvAvgLoss: 'Avg loss',
+      rvBestMoves: 'Best moves',
+      rvSideWhite: 'White',
+      rvSideBlack: 'Black',
+      rvBestLineLabel: 'Best line',
+      rvEvalGain: 'Change',
+      rvEvalAfter: 'Eval',
+      rvLineStepInfo: 'Previewing best line ({step}/{total})',
+      rvEvalFullMatch: 'Full match evaluation graph',
+      rvMatchTotals: 'Full match totals',
+      rvTryMoves: 'Try Moves',
+      rvExitTry: 'Exit Try',
+      rvSbUndo: 'Undo',
+      rvSbRedo: 'Redo',
+      rvSbReset: 'Original',
+      rvSbTurnW: 'White to move',
+      rvSbTurnB: 'Black to move',
+      rvSbPlies: '{n} trial moves',
+      rvSbLegExp: 'Trial move',
+      rvSbLegBest: 'Best move',
+      rvSbLegOpp: 'Opp. reply',
+      rvSbLegLine: 'Best line',
+      rvSbVsOrig: 'Orig: {orig} ({origEval}) vs Trial: {trial} ({trialEval})',
+      rvSbThreatInfo: 'Threat: {t}',
+      rvSbCapAvail: 'Captures available: {n}',
+      rvSbPromoReady: 'Promotion available!',
+      rvSbPromoDone: 'Promoted to Flying King!',
+      rvSbGameOver: 'Game over in this trial line.',
+      rvSbHint: 'Tap any piece of the side to move to try alternative moves or replies.',
+      rvSbOppReply: 'Best reply',
+      rvPcBestList: 'Best moves',
+      rvPcWorstList: 'Biggest mistakes',
+      rvPcNone: 'None',
+      htChAll: 'All',
+      htChBasics: 'Basics',
+      htChCaptures: 'Captures',
+      htChKings: 'Kings & End',
+      htChModes: 'Modes & Review',
+      htStep0: 'Start',
+      htStep1: '1. Forward',
+      htStep2: '2. Backward',
+      htStepReset: 'Reset',
       analyzing: 'Analyzing moves: {done}/{total}', analysisDone: 'Analysis complete ({total} moves)',
       startPos: 'Starting Position', bestWas: 'Best', played: 'Played', movesWord: 'moves',
       oppDisconn: 'Opponent disconnected — 60s to reconnect.',
@@ -990,6 +1102,59 @@
       privacyInfoHeading: 'Informations de confidentialité',
       privacyInfoText: 'Checkers Royale enregistre uniquement les données nécessaires au fonctionnement du compte et du jeu en ligne. La langue, le fuseau horaire et les formats restent stockés localement sur votre appareil.',
       openingStageLabel: 'Phase d’ouverture',
+      rvTabMoves: 'Coups',
+      rvTabSummary: 'Résumé',
+      rvShowBest: 'Voir meilleur',
+      rvHideBest: 'Masquer meilleur',
+      rvBestLine: 'Meilleure ligne',
+      rvReturnOrig: 'Retour à la partie',
+      rvPlay: 'Lecture',
+      rvPause: 'Pause',
+      rvKeyMoments: 'Moments clés',
+      rvNoMoments: 'Aucun tournant majeur enregistré.',
+      rvAccuracy: 'Précision',
+      rvAvgLoss: 'Perte moy.',
+      rvBestMoves: 'Meilleurs coups',
+      rvSideWhite: 'Blancs',
+      rvSideBlack: 'Noirs',
+      rvBestLineLabel: 'Ligne optimale',
+      rvEvalGain: 'Écart',
+      rvEvalAfter: 'Éval.',
+      rvLineStepInfo: 'Aperçu de la ligne optimale ({step}/{total})',
+      rvEvalFullMatch: 'Graphique d’évaluation de la partie',
+      rvMatchTotals: 'Totaux de la partie',
+      rvTryMoves: 'Essayer des coups',
+      rvExitTry: 'Quitter l’essai',
+      rvSbUndo: 'Annuler',
+      rvSbRedo: 'Rétablir',
+      rvSbReset: 'Origine',
+      rvSbTurnW: 'Trait aux Blancs',
+      rvSbTurnB: 'Trait aux Noirs',
+      rvSbPlies: '{n} coups d’essai',
+      rvSbLegExp: 'Essai',
+      rvSbLegBest: 'Meilleur',
+      rvSbLegOpp: 'Réponse adv.',
+      rvSbLegLine: 'Ligne opt.',
+      rvSbVsOrig: 'Orig. : {orig} ({origEval}) vs Essai : {trial} ({trialEval})',
+      rvSbThreatInfo: 'Menace : {t}',
+      rvSbCapAvail: 'Prises possibles : {n}',
+      rvSbPromoReady: 'Promotion possible !',
+      rvSbPromoDone: 'Promotion en dame volante !',
+      rvSbGameOver: 'Fin de partie dans cette variante.',
+      rvSbHint: 'Touchez une pièce du camp au trait pour essayer une variante ou une réponse.',
+      rvSbOppReply: 'Meilleure réponse',
+      rvPcBestList: 'Meilleurs coups',
+      rvPcWorstList: 'Plus grosses erreurs',
+      rvPcNone: 'Aucun',
+      htChAll: 'Tout',
+      htChBasics: 'Bases',
+      htChCaptures: 'Prises',
+      htChKings: 'Dames & Fin',
+      htChModes: 'Modes & Analyse',
+      htStep0: 'Départ',
+      htStep1: '1. Avant',
+      htStep2: '2. Arrière',
+      htStepReset: 'Réinit.',
       analyzing: 'Analyse : {done}/{total}', analysisDone: 'Analyse terminée ({total} coups)',
       startPos: 'Position initiale', bestWas: 'Meilleur', played: 'Joué', movesWord: 'coups',
       oppDisconn: 'Adversaire déconnecté — 60s pour revenir.',
@@ -1467,11 +1632,32 @@
     viewIndex: null,
     reviewOpen: false,
     reviewIndex: 0,
+    rvShowBest: false,
+    rvTab: 'moves',
+    rvPlayTimer: null,
+    rvLineActive: false,
+    rvLineStep: 0,
     analysisToken: 0,
     analyses: [],
     analysisSummary: null,
     analysisDone: false,
     analysisCache: new Map(),
+    sb: {
+      active: false,
+      baseIndex: 0,
+      frames: [],
+      cursor: 0,
+      selected: null,
+      activeMoves: [],
+      stepIndex: 0,
+      stepBoard: null,
+      stepStartBoard: null,
+      stepPath: [],
+      stepCaps: [],
+      showBest: true,
+      showLine: false,
+      lineStep: 0
+    },
     exitOpen: false
   };
 
@@ -1486,11 +1672,98 @@
     return Math.min(G.viewIndex, G.history.length);
   }
 
-  function setNavIndex(idx) {
+  function stopReviewPlayback() {
+    if (G.rvPlayTimer) {
+      clearInterval(G.rvPlayTimer);
+      G.rvPlayTimer = null;
+    }
+    const pb = $('rvPlayBtn');
+    if (pb) {
+      pb.textContent = '▶';
+      pb.setAttribute('aria-label', t('rvPlay') || 'Play');
+      pb.title = t('rvPlay') || 'Play';
+    }
+  }
+
+  function resetBestLinePreview() {
+    G.rvLineActive = false;
+    G.rvLineStep = 0;
+  }
+
+  function exitSandbox(silent = false) {
+    G.sb.active = false;
+    G.sb.frames = [];
+    G.sb.cursor = 0;
+    G.sb.selected = null;
+    G.sb.activeMoves = [];
+    G.sb.stepIndex = 0;
+    G.sb.stepBoard = null;
+    G.sb.stepStartBoard = null;
+    G.sb.stepPath = [];
+    G.sb.stepCaps = [];
+    G.sb.showLine = false;
+    G.sb.lineStep = 0;
+    document.body.classList.remove('sandbox-active');
+    if (!silent) {
+      renderBoard();
+      renderReviewPanel();
+    }
+  }
+
+  function sbCurrentFrame() {
+    if (!G.sb.active || !G.sb.frames.length) return null;
+    return G.sb.frames[Math.max(0, Math.min(G.sb.frames.length - 1, G.sb.cursor))] || null;
+  }
+
+  function enterSandboxAt(index) {
+    stopReviewPlayback();
+    resetBestLinePreview();
+    const clamped = Math.max(0, Math.min(G.history.length, index));
+    G.reviewIndex = clamped;
+    let baseBoard;
+    let baseTurn;
+    if (clamped === 0) {
+      baseBoard = E.copyBoard(G.history.length ? G.history[0].boardBefore : E.initialBoard());
+      baseTurn = G.history.length ? G.history[0].turn : 1;
+    } else {
+      const rec = G.history[clamped - 1];
+      baseBoard = E.copyBoard(rec.boardAfter);
+      baseTurn = -rec.turn;
+    }
+    const posEval = A.evaluatePosition(baseBoard, baseTurn, { depth: 2, maxMs: 130 });
+    G.sb.active = true;
+    G.sb.baseIndex = clamped;
+    G.sb.frames = [{
+      board: baseBoard,
+      turn: baseTurn,
+      lastMove: null,
+      moveRec: null,
+      analysis: null,
+      posEval
+    }];
+    G.sb.cursor = 0;
+    G.sb.selected = null;
+    G.sb.activeMoves = [];
+    G.sb.stepIndex = 0;
+    G.sb.stepBoard = null;
+    G.sb.stepStartBoard = null;
+    G.sb.stepPath = [];
+    G.sb.stepCaps = [];
+    G.sb.showLine = false;
+    G.sb.lineStep = 0;
+    document.body.classList.add('sandbox-active');
+    renderBoard();
+    renderReviewPanel();
+  }
+
+  function setNavIndex(idx, keepPlay = false) {
     const total = G.history.length;
     const clamped = Math.max(0, Math.min(total, idx));
+    if (!keepPlay) stopReviewPlayback();
     if (G.reviewOpen) {
+      if (G.sb.active) exitSandbox(true);
       G.reviewIndex = clamped;
+      resetBestLinePreview();
       renderBoard();
       renderNavStrip();
       renderReviewPanel();
@@ -1804,7 +2077,125 @@
     }
   }
 
+  function onSandboxCell(r, c) {
+    const frame = sbCurrentFrame();
+    if (!frame || !frame.board) return;
+    const curBoard = G.sb.stepIndex > 0 && G.sb.stepBoard ? G.sb.stepBoard : frame.board;
+    const curTurn = frame.turn;
+    const legalAll = E.generateMoves(curBoard, curTurn);
+    if (!legalAll.length) return;
+
+    const p = curBoard[r][c];
+    if (G.sb.selected) {
+      const options = G.sb.activeMoves.filter(m => m.path[G.sb.stepIndex] && m.path[G.sb.stepIndex][0] === r && m.path[G.sb.stepIndex][1] === c);
+      if (options.length) {
+        if (G.sb.stepIndex === 0) {
+          G.sb.stepStartBoard = E.copyBoard(frame.board);
+          G.sb.stepBoard = E.copyBoard(frame.board);
+          G.sb.stepPath = [];
+          G.sb.stepCaps = [];
+        }
+        const sr = G.sb.selected.r;
+        const sc = G.sb.selected.c;
+        let piece = G.sb.stepBoard[sr][sc];
+        const wasMan = Math.abs(piece) === 1;
+        G.sb.stepBoard[sr][sc] = 0;
+        const victim = options[0].captures[G.sb.stepIndex] || null;
+        if (victim && G.sb.stepBoard[victim[0]][victim[1]] !== 0) {
+          G.sb.stepBoard[victim[0]][victim[1]] = 0;
+        }
+        let promoted = false;
+        if (wasMan && ((piece === 1 && r === 0) || (piece === -1 && r === 7))) {
+          piece *= 2;
+          promoted = true;
+        }
+        G.sb.stepBoard[r][c] = piece;
+        G.sb.stepPath.push([r, c]);
+        if (victim) G.sb.stepCaps.push(victim.slice());
+        G.sb.activeMoves = options;
+        G.sb.stepIndex++;
+        G.sb.selected = { r, c };
+
+        const chainDone = promoted || G.sb.activeMoves.every(m => m.path.length <= G.sb.stepIndex);
+        if (chainDone) {
+          const fullMove = {
+            from: G.sb.activeMoves[0].from.slice(),
+            path: G.sb.stepPath.slice(),
+            captures: G.sb.stepCaps.slice(),
+            promote: promoted
+          };
+          fullMove.notation = E.formatMoveNotation(fullMove);
+          const beforeBoard = G.sb.stepStartBoard;
+          const afterBoard = E.copyBoard(G.sb.stepBoard);
+          G.sb.selected = null;
+          G.sb.activeMoves = [];
+          G.sb.stepIndex = 0;
+          G.sb.stepBoard = null;
+          G.sb.stepStartBoard = null;
+          G.sb.stepPath = [];
+          G.sb.stepCaps = [];
+          G.sb.showLine = false;
+          G.sb.lineStep = 0;
+
+          // Truncate any redo branch, run real Checkers Royale engine analysis, append isolated frame
+          const ana = A.analyzeSandboxMove(beforeBoard, curTurn, fullMove, afterBoard, {
+            depth: 2,
+            maxMs: 140,
+            lang: prefs.lang
+          });
+          G.sb.frames = G.sb.frames.slice(0, G.sb.cursor + 1);
+          G.sb.frames.push({
+            board: afterBoard,
+            turn: -curTurn,
+            lastMove: { from: fullMove.from.slice(), to: fullMove.path[fullMove.path.length - 1].slice() },
+            moveRec: { ...fullMove, turn: curTurn, boardBefore: beforeBoard, boardAfter: afterBoard },
+            analysis: ana,
+            posEval: ana.nextPos
+          });
+          G.sb.cursor = G.sb.frames.length - 1;
+        }
+        renderBoard();
+        renderReviewPanel();
+        return;
+      }
+      if (G.sb.stepIndex > 0) return;
+      if (p && E.side(p) === curTurn) {
+        const pieceMoves = legalAll.filter(m => m.from[0] === r && m.from[1] === c);
+        if (pieceMoves.length) {
+          G.sb.selected = { r, c };
+          G.sb.activeMoves = pieceMoves;
+          G.sb.stepIndex = 0;
+        } else {
+          G.sb.selected = null;
+          G.sb.activeMoves = [];
+        }
+        renderBoard();
+        return;
+      }
+      G.sb.selected = null;
+      G.sb.activeMoves = [];
+      renderBoard();
+      return;
+    }
+
+    if (p && E.side(p) === curTurn) {
+      const pieceMoves = legalAll.filter(m => m.from[0] === r && m.from[1] === c);
+      if (pieceMoves.length) {
+        G.sb.selected = { r, c };
+        G.sb.activeMoves = pieceMoves;
+        G.sb.stepIndex = 0;
+        renderBoard();
+      } else {
+        flashInvalidSq(r, c);
+      }
+    }
+  }
+
   function onBoardCell(r, c) {
+    if (G.reviewOpen && G.sb.active) {
+      onSandboxCell(r, c);
+      return;
+    }
     if (isViewingPast() || G.reviewOpen || G.exitOpen || G.gameOver || G.thinking) return;
     if (!G.isOnline) clockTick();
     if (G.gameOver) return;
@@ -2026,22 +2417,250 @@
     c.replaceChildren(frag);
   }
 
+  // Bold, crisp, centered Open Book SVG for the Opening classification (exact gray badge preserved)
+  function openingBookSvg(size) {
+    const s = size || 24;
+    return `<svg class="rv-glyph-svg rv-book-svg" viewBox="0 0 32 32" width="${s}" height="${s}" aria-hidden="true" focusable="false">` +
+      `<path d="M4.4 8.2C7.8 6.8 11.8 7.0 15.05 9.1L15.05 24.2C11.8 22.5 7.9 22.4 4.4 23.6Z" fill="currentColor"/>` +
+      `<path d="M27.6 8.2C24.2 6.8 20.2 7.0 16.95 9.1L16.95 24.2C20.2 22.5 24.1 22.4 27.6 23.6Z" fill="currentColor"/>` +
+      `<path d="M4.0 25.5C8.1 24.2 12.1 24.5 16.0 26.6C19.9 24.5 23.9 24.2 28.0 25.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `</svg>`;
+  }
+
+  // Crafted inline vector SVG glyphs for all 7 Game Review ratings (ZERO plain text/Unicode symbols!)
+  function ratingGlyphSvg(ratingKey, size) {
+    const s = size || 22;
+    const cls = 'class="rv-glyph-svg"';
+    if (ratingKey === 'Royal') {
+      // Three bold tapered vector exclamation marks (!!!)
+      return `<svg ${cls} viewBox="0 0 36 32" width="${s}" height="${s}" aria-hidden="true" focusable="false">` +
+        `<path d="M5.4 5.2a2.2 2.2 0 0 1 4.4 0l-.7 13.8a1.5 1.5 0 0 1-3 0z" fill="currentColor"/>` +
+        `<circle cx="7.6" cy="24.8" r="2.3" fill="currentColor"/>` +
+        `<path d="M15.8 5.2a2.2 2.2 0 0 1 4.4 0l-.7 13.8a1.5 1.5 0 0 1-3 0z" fill="currentColor"/>` +
+        `<circle cx="18" cy="24.8" r="2.3" fill="currentColor"/>` +
+        `<path d="M26.2 5.2a2.2 2.2 0 0 1 4.4 0l-.7 13.8a1.5 1.5 0 0 1-3 0z" fill="currentColor"/>` +
+        `<circle cx="28.4" cy="24.8" r="2.3" fill="currentColor"/>` +
+        `</svg>`;
+    }
+    if (ratingKey === 'Masterpiece') {
+      // Two bold Chess.com-style tapered graphic exclamation marks (!!)
+      return `<svg ${cls} viewBox="0 0 32 32" width="${s}" height="${s}" aria-hidden="true" focusable="false">` +
+        `<path d="M7.6 5.0a2.9 2.9 0 0 1 5.8 0l-1.0 13.8a1.9 1.9 0 0 1-3.8 0z" fill="currentColor"/>` +
+        `<circle cx="10.5" cy="24.9" r="2.85" fill="currentColor"/>` +
+        `<path d="M18.6 5.0a2.9 2.9 0 0 1 5.8 0l-1.0 13.8a1.9 1.9 0 0 1-3.8 0z" fill="currentColor"/>` +
+        `<circle cx="21.5" cy="24.9" r="2.85" fill="currentColor"/>` +
+        `</svg>`;
+    }
+    if (ratingKey === 'Excellent') {
+      // Single bold centered tapered exclamation mark (!)
+      return `<svg ${cls} viewBox="0 0 32 32" width="${s}" height="${s}" aria-hidden="true" focusable="false">` +
+        `<path d="M12.7 4.8a3.3 3.3 0 0 1 6.6 0l-1.15 14.0a2.15 2.15 0 0 1-4.3 0z" fill="currentColor"/>` +
+        `<circle cx="16" cy="25.1" r="3.15" fill="currentColor"/>` +
+        `</svg>`;
+    }
+    if (ratingKey === 'Solid') {
+      // Bold crisp vector checkmark (✓)
+      return `<svg ${cls} viewBox="0 0 32 32" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">` +
+        `<path d="M6.8 16.8 L13.2 23.2 L25.2 9.4"/>` +
+        `</svg>`;
+    }
+    if (ratingKey === 'Mistake') {
+      // Bold crisp vector question mark (?)
+      return `<svg ${cls} viewBox="0 0 32 32" width="${s}" height="${s}" fill="none" aria-hidden="true" focusable="false">` +
+        `<path d="M10.4 11.2 C10.4 6.6 21.6 6.4 21.6 11.6 C21.6 15.3 16.0 15.6 16.0 19.3" stroke="currentColor" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<circle cx="16.0" cy="25.0" r="2.75" fill="currentColor"/>` +
+        `</svg>`;
+    }
+    if (ratingKey === 'Blunder') {
+      // Two bold crisp vector question marks (??)
+      return `<svg ${cls} viewBox="0 0 36 32" width="${s}" height="${s}" fill="none" aria-hidden="true" focusable="false">` +
+        `<path d="M5.4 11.5 C5.4 7.4 14.4 7.3 14.4 11.7 C14.4 14.9 9.9 15.3 9.9 18.7" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<circle cx="9.9" cy="24.5" r="2.35" fill="currentColor"/>` +
+        `<path d="M21.6 11.5 C21.6 7.4 30.6 7.3 30.6 11.7 C30.6 14.9 26.1 15.3 26.1 18.7" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<circle cx="26.1" cy="24.5" r="2.35" fill="currentColor"/>` +
+        `</svg>`;
+    }
+    // Opening — bold centered Open Book SVG (never diamond or text)
+    return openingBookSvg(s);
+  }
+
+  function makeRatingCircle(ratingKey, sizeClass) {
+    const r = A.RATINGS[ratingKey] || A.RATINGS.Solid;
+    const el = document.createElement('span');
+    el.className = 'rv-circle' + (sizeClass ? ' ' + sizeClass : '') +
+      (ratingKey === 'Royal' ? ' is-royal' : '') +
+      (ratingKey === 'Masterpiece' ? ' is-masterpiece' : '');
+    el.style.background = r.badgeBg;
+    el.style.color = r.badgeText;
+    el.style.borderColor = r.badgeRing || 'rgba(255,255,255,.35)';
+    el.setAttribute('aria-label', (t('rNames') && t('rNames')[ratingKey]) || ratingKey);
+    el.innerHTML = ratingGlyphSvg(ratingKey, sizeClass === 'lg' ? 22 : 18);
+    return el;
+  }
+
+  function makeRatingChip(ratingKey) {
+    const r = A.RATINGS[ratingKey] || A.RATINGS.Solid;
+    const chip = document.createElement('span');
+    chip.className = 'rv-rating-chip' + (ratingKey === 'Royal' ? ' is-royal' : '');
+    chip.style.background = r.badgeTint || 'rgba(255,255,255,.08)';
+    chip.style.borderColor = r.badgeRing || 'rgba(255,255,255,.22)';
+    chip.style.color = ratingKey === 'Masterpiece' ? '#fde047' : (ratingKey === 'Royal' ? '#e9d5ff' : '#f3f4f6');
+    const lbl = document.createElement('span');
+    lbl.className = 'rv-rating-lbl';
+    lbl.textContent = (t('rNames') && t('rNames')[ratingKey]) || ratingKey;
+    chip.append(makeRatingCircle(ratingKey, ''), lbl);
+    return chip;
+  }
+
+  function sqCenterSvg(sq) {
+    const r = G.flipped ? 7 - sq[0] : sq[0];
+    const c = G.flipped ? 7 - sq[1] : sq[1];
+    return [c * 100 + 50, r * 100 + 50];
+  }
+
+  function buildArrowPath(fromSq, toSq, color, dashed, headId) {
+    const [x1, y1] = sqCenterSvg(fromSq);
+    const [x2, y2] = sqCenterSvg(toSq);
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len;
+    const uy = dy / len;
+    const sx = x1 + ux * 16;
+    const sy = y1 + uy * 16;
+    const ex = x2 - ux * 22;
+    const ey = y2 - uy * 22;
+    const dashAttr = dashed ? ' stroke-dasharray="16 11"' : '';
+    return `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${color}" stroke-width="11" stroke-linecap="round"${dashAttr} marker-end="url(#${headId})" opacity="0.88"/>`;
+  }
+
+  function makeBadgeCircle(ratingKey, className, svgSize) {
+    const r = A.RATINGS[ratingKey] || A.RATINGS.Solid;
+    const el = document.createElement('span');
+    el.className = className +
+      (ratingKey === 'Royal' ? ' is-royal' : '') +
+      (ratingKey === 'Masterpiece' ? ' is-masterpiece' : '');
+    el.style.background = r.badgeBg;
+    el.style.color = r.badgeText;
+    if (className === 'rv-circle') {
+      el.style.borderColor = r.badgeRing || 'rgba(255,255,255,.35)';
+    }
+    el.setAttribute('aria-label', (t('rNames') && t('rNames')[ratingKey]) || ratingKey);
+    el.innerHTML = ratingGlyphSvg(ratingKey, svgSize || 24);
+    return el;
+  }
+
+  function renderReviewArrows(reviewRating, linePly) {
+    const svg = $('rvArrowSvg');
+    if (!svg) return;
+    if (!G.reviewOpen) {
+      svg.innerHTML = '';
+      return;
+    }
+    const defs =
+      '<defs>' +
+      '<marker id="rvHeadPlayed" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#60a5fa"/></marker>' +
+      '<marker id="rvHeadExp" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/></marker>' +
+      '<marker id="rvHeadBest" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#22c55e"/></marker>' +
+      '<marker id="rvHeadOpp" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316"/></marker>' +
+      '<marker id="rvHeadLine" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#eab308"/></marker>' +
+      '</defs>';
+    let body = '';
+
+    if (G.sb.active) {
+      const frame = sbCurrentFrame();
+      if (frame) {
+        if (G.sb.showLine && frame.posEval && frame.posEval.bestLine && frame.posEval.bestLine.length) {
+          const pl = frame.posEval.bestLine[Math.max(0, Math.min(frame.posEval.bestLine.length - 1, G.sb.lineStep))];
+          if (pl && pl.from && pl.to) {
+            body += buildArrowPath(pl.from, pl.to, '#eab308', false, 'rvHeadLine');
+          }
+        } else {
+          // 1. Experimental move played (sky blue solid)
+          if (frame.lastMove && frame.lastMove.from && frame.lastMove.to) {
+            body += buildArrowPath(frame.lastMove.from, frame.lastMove.to, '#38bdf8', false, 'rvHeadExp');
+          }
+          // 2. Engine best alternative from previous board (emerald green dashed)
+          if (G.sb.showBest && frame.analysis && frame.analysis.bestAlternative && frame.analysis.bestAlternative.from && frame.analysis.bestAlternative.to) {
+            const alt = frame.analysis.bestAlternative;
+            const sameAsPlayed = frame.lastMove &&
+              alt.from[0] === frame.lastMove.from[0] && alt.from[1] === frame.lastMove.from[1] &&
+              alt.to[0] === frame.lastMove.to[0] && alt.to[1] === frame.lastMove.to[1];
+            if (!sameAsPlayed) {
+              body += buildArrowPath(alt.from, alt.to, '#22c55e', true, 'rvHeadBest');
+            }
+          }
+          // 3. Best next move / opponent reply (orange solid)
+          if (G.sb.showBest && frame.posEval && frame.posEval.bestMove && frame.posEval.bestMove.from && frame.posEval.bestMove.to) {
+            const headId = frame.analysis ? 'rvHeadOpp' : 'rvHeadBest';
+            const col = frame.analysis ? '#f97316' : '#22c55e';
+            const dashed = !frame.analysis;
+            body += buildArrowPath(frame.posEval.bestMove.from, frame.posEval.bestMove.to, col, dashed, headId);
+          }
+        }
+      }
+      svg.innerHTML = defs + body;
+      return;
+    }
+
+    if (!reviewRating && !linePly) {
+      svg.innerHTML = '';
+      return;
+    }
+    if (linePly && linePly.from && linePly.to) {
+      body += buildArrowPath(linePly.from, linePly.to, '#eab308', false, 'rvHeadLine');
+    } else if (reviewRating) {
+      const showBest = (G.rvShowBest || reviewRating.rating === 'Mistake' || reviewRating.rating === 'Blunder') &&
+        reviewRating.bestMove && reviewRating.bestMove.from && reviewRating.bestMove.to && !reviewRating.isBest;
+      if (reviewRating.from && reviewRating.dest) {
+        body += buildArrowPath(reviewRating.from, reviewRating.dest, '#60a5fa', false, 'rvHeadPlayed');
+      }
+      if (showBest) {
+        body += buildArrowPath(reviewRating.bestMove.from, reviewRating.bestMove.to, '#22c55e', true, 'rvHeadBest');
+      }
+    }
+    svg.innerHTML = defs + body;
+  }
+
   function renderBoard() {
     let displayBoard = G.board;
     let displayLast = G.lastMove;
     let reviewRating = null;
-    const readOnlyView = isViewingPast();
+    let activeLinePly = null;
+    const sandboxMode = !!(G.reviewOpen && G.sb.active);
+    const readOnlyView = sandboxMode ? false : isViewingPast();
 
-    if (readOnlyView) {
+    if (sandboxMode) {
+      const frame = sbCurrentFrame();
+      if (frame) {
+        if (G.sb.showLine && frame.posEval && frame.posEval.bestLine && frame.posEval.bestLine.length) {
+          const stepIdx = Math.max(0, Math.min(frame.posEval.bestLine.length - 1, G.sb.lineStep));
+          activeLinePly = frame.posEval.bestLine[stepIdx];
+          displayBoard = activeLinePly.boardAfter;
+          displayLast = { from: activeLinePly.from, to: activeLinePly.to };
+        } else {
+          displayBoard = (G.sb.stepIndex > 0 && G.sb.stepBoard) ? G.sb.stepBoard : frame.board;
+          displayLast = frame.lastMove;
+        }
+      }
+    } else if (readOnlyView) {
       const idx = currentNavIndex();
       if (idx === 0) {
         displayBoard = G.history.length ? G.history[0].boardBefore : E.initialBoard();
         displayLast = null;
       } else {
         const rec = G.history[idx - 1];
-        displayBoard = rec.boardAfter;
-        displayLast = { from: rec.from, to: rec.path[rec.path.length - 1] };
-        if (G.reviewOpen && G.gameOver) reviewRating = G.analyses[idx - 1] || null;
+        const ana = (G.reviewOpen && G.gameOver) ? (G.analyses[idx - 1] || null) : null;
+        if (ana && G.rvLineActive && ana.bestLine && ana.bestLine.length) {
+          const stepIdx = Math.max(0, Math.min(ana.bestLine.length - 1, G.rvLineStep));
+          activeLinePly = ana.bestLine[stepIdx];
+          displayBoard = activeLinePly.boardAfter;
+          displayLast = { from: activeLinePly.from, to: activeLinePly.to };
+        } else {
+          displayBoard = rec.boardAfter;
+          displayLast = { from: rec.from, to: rec.path[rec.path.length - 1] };
+          reviewRating = ana;
+        }
       }
     }
 
@@ -2056,7 +2675,11 @@
         cell.className = 'sq ' + ((r + c) % 2 ? 'dark' : 'light') + (readOnlyView ? ' viewing-past' : '');
         cell.setAttribute('aria-label', E.squareName(r, c));
 
-        if (!readOnlyView && G.selected && G.selected.r === r && G.selected.c === c) {
+        const selRef = sandboxMode ? G.sb.selected : G.selected;
+        const activeList = sandboxMode ? G.sb.activeMoves : G.activeMoves;
+        const activeStep = sandboxMode ? G.sb.stepIndex : G.stepIndex;
+
+        if (!readOnlyView && selRef && selRef.r === r && selRef.c === c) {
           cell.classList.add('selected');
         }
         if (displayLast && ((displayLast.from[0] === r && displayLast.from[1] === c) || (displayLast.to[0] === r && displayLast.to[1] === c))) {
@@ -2073,15 +2696,15 @@
         const p = displayBoard[r][c];
         if (p) {
           const isKing = Math.abs(p) === 2;
-          const isDest = !readOnlyView && displayLast && displayLast.to[0] === r && displayLast.to[1] === c;
+          const isDest = !sandboxMode && !readOnlyView && displayLast && displayLast.to[0] === r && displayLast.to[1] === c;
           const piece = document.createElement('span');
           piece.className = 'piece ' + (p > 0 ? 'white' : 'black') + (isKing ? ' king' : '') + (isDest ? (isKing && G.history.length && G.history[G.history.length - 1].promote ? ' anim-promote' : ' anim-move') : '');
           piece.innerHTML = pieceImgHtml(p > 0, isKing);
           cell.appendChild(piece);
         }
 
-        if (!readOnlyView && G.selected && G.activeMoves.some(m => m.path[G.stepIndex] && m.path[G.stepIndex][0] === r && m.path[G.stepIndex][1] === c)) {
-          const isCap = G.activeMoves.some(m => m.path[G.stepIndex] && m.path[G.stepIndex][0] === r && m.path[G.stepIndex][1] === c && m.captures.length);
+        if (!readOnlyView && selRef && activeList.some(m => m.path[activeStep] && m.path[activeStep][0] === r && m.path[activeStep][1] === c)) {
+          const isCap = activeList.some(m => m.path[activeStep] && m.path[activeStep][0] === r && m.path[activeStep][1] === c && m.captures.length);
           const hint = document.createElement('span');
           hint.className = 'hint' + (isCap ? ' capture' : '');
           cell.appendChild(hint);
@@ -2092,7 +2715,9 @@
           badge.className = 'rv-badge';
           badge.style.background = reviewRating.badgeBg;
           badge.style.color = reviewRating.badgeText;
-          badge.textContent = reviewRating.symbol;
+          if (reviewRating) {
+            badge.innerHTML = ratingGlyphSvg(reviewRating.rating, 20);
+          }
           badge.title = t('rNames')[reviewRating.rating] || reviewRating.rating;
           badge.addEventListener('click', (ev) => {
             ev.stopPropagation();
@@ -2107,6 +2732,7 @@
     }
     $('board').replaceChildren(frag);
     renderCoords();
+    renderReviewArrows(reviewRating, activeLinePly);
   }
 
   function renderGame() {
@@ -2351,9 +2977,13 @@
 
   function openReview() {
     if (!G.gameOver) return;
+    stopReviewPlayback();
+    resetBestLinePreview();
+    exitSandbox(true);
     G.reviewOpen = true;
     // Always open at the initial position (move 0) before the first move!
     G.reviewIndex = 0;
+    G.rvTab = 'moves';
     lastRvScrollIdx = null;
     G.viewIndex = null;
     G.selected = null;
@@ -2365,24 +2995,75 @@
   }
 
   function closeReview(silent = false) {
+    stopReviewPlayback();
+    resetBestLinePreview();
+    exitSandbox(true);
     G.reviewOpen = false;
     lastRvScrollIdx = null;
     G.viewIndex = null;
     if (reviewRafId !== null) { cancelAnimationFrame(reviewRafId); reviewRafId = null; }
     document.body.classList.remove('review-open');
+    renderReviewArrows(null, null);
     if (!silent) renderGame();
     scheduleFitGameBoard(true);
   }
 
   function showRatingDetail(a) {
     if (!a) return;
-    const isOp = !!a.isOpening;
-    const title = (t('rNames')[a.rating] || a.rating) + ' ' + a.symbol + (isOp ? `  ·  ${t('rNames').Opening} ◇` : '');
-    $('rmTitle').textContent = title;
-    $('rmTitle').style.color = a.badgeBg === '#b45309' ? '#fde047' : a.badgeBg;
+    const isOp = a.rating === 'Opening';
+    const titleEl = $('rmTitle');
+    titleEl.replaceChildren();
+    titleEl.className = 'rv-modal-title';
+    const txtSpan = document.createElement('span');
+    txtSpan.textContent = (t('rNames')[a.rating] || a.rating);
+    titleEl.append(makeBadgeCircle(a.rating, 'rv-modal-badge', 24), txtSpan);
+    titleEl.style.color = a.badgeBg === '#b45309' ? '#fde047' : (a.rating === 'Royal' ? '#d8b4fe' : a.badgeBg);
     $('rmReason').textContent = A.reasonText(a.rating, isOp, a.reasonKey || { openingName: a.openingName }, prefs.lang);
-    $('rmMeta').textContent = `${t('played')}: ${a.playedNotation}  |  ${t('bestWas')}: ${a.bestNotation}`;
+    const evStr = Number.isFinite(a.whitePlayedScore) ? `  |  ${t('rvEvalAfter')}: ${A.formatEvalScore(a.whitePlayedScore)}` : '';
+    $('rmMeta').textContent = `${t('played')}: ${a.playedNotation}  |  ${t('bestWas')}: ${a.bestNotation}${evStr}`;
     $('ratingModal').classList.add('show');
+  }
+
+  function renderEvalGraph(sum) {
+    const svg = $('rvEvalGraph');
+    if (!svg) return;
+    const W = 320;
+    const H = 64;
+    const mid = H / 2;
+    const pts = [{ moveIndex: -1, barPct: 50, rating: null }].concat((sum && sum.evalCurve) || []);
+    const total = Math.max(1, G.history.length);
+    const xOf = (mi) => ((mi + 1) / total) * (W - 8) + 4;
+    const yOf = (pct) => H - 5 - (Math.max(0, Math.min(100, pct)) / 100) * (H - 10);
+
+    let area = `M ${xOf(-1).toFixed(1)} ${mid.toFixed(1)} `;
+    let line = '';
+    pts.forEach((p, i) => {
+      const x = xOf(p.moveIndex).toFixed(1);
+      const y = yOf(p.barPct).toFixed(1);
+      area += `L ${x} ${y} `;
+      line += (i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+    });
+    area += `L ${xOf(pts[pts.length - 1].moveIndex).toFixed(1)} ${mid.toFixed(1)} Z`;
+
+    const activeX = xOf(G.reviewIndex - 1).toFixed(1);
+    const activePt = pts.find(p => p.moveIndex === G.reviewIndex - 1) || pts[0];
+    const activeY = yOf(activePt ? activePt.barPct : 50).toFixed(1);
+    let dots = '';
+    pts.forEach(p => {
+      if (p.rating === 'Royal' || p.rating === 'Masterpiece' || p.rating === 'Blunder' || p.rating === 'Mistake') {
+        const col = (A.RATINGS[p.rating] && A.RATINGS[p.rating].badgeBg) || '#81b64c';
+        dots += `<circle cx="${xOf(p.moveIndex).toFixed(1)}" cy="${yOf(p.barPct).toFixed(1)}" r="2.7" fill="${col}" stroke="#1f1e1b" stroke-width="0.9"/>`;
+      }
+    });
+
+    svg.innerHTML =
+      `<rect x="0" y="0" width="${W}" height="${H}" fill="#22211e"/>` +
+      `<line x1="0" y1="${mid}" x2="${W}" y2="${mid}" stroke="rgba(255,255,255,.16)" stroke-dasharray="4 3" stroke-width="1"/>` +
+      `<path d="${area}" fill="rgba(240,235,223,.22)"/>` +
+      `<path d="${line}" fill="none" stroke="#f0ebdf" stroke-width="1.8" stroke-linejoin="round"/>` +
+      dots +
+      `<line x1="${activeX}" y1="0" x2="${activeX}" y2="${H}" stroke="#81b64c" stroke-width="1.5" opacity="0.85"/>` +
+      `<circle cx="${activeX}" cy="${activeY}" r="3.6" fill="#81b64c" stroke="#181714" stroke-width="1.2"/>`;
   }
 
   function renderReviewPanel() {
@@ -2406,101 +3087,488 @@
     $('rvResultTitle').textContent = endTitle;
     $('rvResultSub').textContent = endSub;
 
+    const curAna = G.reviewIndex > 0 ? G.analyses[G.reviewIndex - 1] : null;
+    const sbFrame = G.sb.active ? sbCurrentFrame() : null;
+    const evRead = $('rvEvalReadout');
+    if (evRead) {
+      if (sbFrame && sbFrame.posEval) {
+        evRead.textContent = A.formatEvalScore(sbFrame.posEval.whiteEval);
+      } else {
+        evRead.textContent = curAna ? A.formatEvalScore(curAna.whitePlayedScore) : '0.0';
+      }
+    }
+    const evLbl = $('rvEvalLabel');
+    if (evLbl) evLbl.textContent = t('rvEvalFullMatch');
+
     $('rvFirst').disabled = G.reviewIndex <= 0;
     $('rvBack').disabled = G.reviewIndex <= 0;
     $('rvFwd').disabled = G.reviewIndex >= total;
     $('rvLast').disabled = G.reviewIndex >= total;
+    const playBtn = $('rvPlayBtn');
+    if (playBtn) {
+      playBtn.disabled = total === 0 || G.sb.active;
+      playBtn.textContent = G.rvPlayTimer ? '⏸' : '▶';
+      playBtn.setAttribute('aria-label', G.rvPlayTimer ? t('rvPause') : t('rvPlay'));
+      playBtn.title = G.rvPlayTimer ? t('rvPause') : t('rvPlay');
+    }
+
+    const bestBtn = $('rvBestBtn');
+    if (bestBtn) {
+      bestBtn.textContent = G.rvShowBest ? t('rvHideBest') : t('rvShowBest');
+      bestBtn.classList.toggle('active', !!G.rvShowBest);
+      bestBtn.disabled = G.sb.active || !curAna || !curAna.bestMove;
+    }
+    const lineBtn = $('rvLineBtn');
+    const hasLine = !!(curAna && curAna.bestLine && curAna.bestLine.length);
+    if (lineBtn) {
+      lineBtn.textContent = t('rvBestLine') + (G.rvLineActive && hasLine ? ` (${G.rvLineStep + 1}/${curAna.bestLine.length})` : '');
+      lineBtn.classList.toggle('active', !!G.rvLineActive);
+      lineBtn.disabled = G.sb.active || !hasLine;
+    }
+    const sbToggle = $('rvSandboxToggle');
+    if (sbToggle) {
+      sbToggle.textContent = G.sb.active ? t('rvExitTry') : t('rvTryMoves');
+      sbToggle.classList.toggle('active', !!G.sb.active);
+    }
+    const retBtn = $('rvReturnOrigBtn');
+    if (retBtn) {
+      retBtn.textContent = t('rvReturnOrig');
+      retBtn.hidden = !G.rvLineActive;
+    }
+
+    // Sandbox control bar
+    const sbBar = $('rvSandboxBar');
+    if (sbBar) {
+      sbBar.hidden = !G.sb.active;
+      if (G.sb.active && sbFrame) {
+        const turnPill = $('rvSbTurnPill');
+        if (turnPill) {
+          const isW = sbFrame.turn === 1;
+          turnPill.innerHTML = `<span class="tdot ${isW ? 'w' : 'b'}"></span>${escapeHtml(isW ? t('rvSbTurnW') : t('rvSbTurnB'))}`;
+        }
+        const pliesEl = $('rvSbPlies');
+        if (pliesEl) pliesEl.textContent = t('rvSbPlies', { n: G.sb.cursor });
+        if ($('rvSbUndo')) {
+          $('rvSbUndo').textContent = '↶ ' + t('rvSbUndo');
+          $('rvSbUndo').disabled = G.sb.cursor <= 0;
+        }
+        if ($('rvSbRedo')) {
+          $('rvSbRedo').textContent = t('rvSbRedo') + ' ↷';
+          $('rvSbRedo').disabled = G.sb.cursor >= G.sb.frames.length - 1;
+        }
+        if ($('rvSbBestBtn')) {
+          $('rvSbBestBtn').textContent = t('rvSbLegBest');
+          $('rvSbBestBtn').classList.toggle('active', !!G.sb.showBest);
+        }
+        if ($('rvSbLineBtn')) {
+          const sbHasLine = !!(sbFrame.posEval && sbFrame.posEval.bestLine && sbFrame.posEval.bestLine.length);
+          $('rvSbLineBtn').textContent = t('rvSbLegLine') + (G.sb.showLine && sbHasLine ? ` (${G.sb.lineStep + 1}/${sbFrame.posEval.bestLine.length})` : '');
+          $('rvSbLineBtn').classList.toggle('active', !!G.sb.showLine);
+          $('rvSbLineBtn').disabled = !sbHasLine;
+        }
+        if ($('rvSbReset')) $('rvSbReset').textContent = t('rvSbReset');
+        const leg = $('rvSbLegend');
+        if (leg) {
+          leg.innerHTML =
+            `<span class="rv-sb-leg-item"><i class="rv-sb-swatch exp"></i>${escapeHtml(t('rvSbLegExp'))}</span>` +
+            `<span class="rv-sb-leg-item"><i class="rv-sb-swatch best"></i>${escapeHtml(t('rvSbLegBest'))}</span>` +
+            `<span class="rv-sb-leg-item"><i class="rv-sb-swatch opp"></i>${escapeHtml(t('rvSbLegOpp'))}</span>` +
+            `<span class="rv-sb-leg-item"><i class="rv-sb-swatch line"></i>${escapeHtml(t('rvSbLegLine'))}</span>`;
+        }
+        const cmp = $('rvSbCompare');
+        if (cmp) {
+          const origRec = G.sb.baseIndex < G.history.length ? G.history[G.sb.baseIndex] : null;
+          const origAna = G.sb.baseIndex < G.analyses.length ? G.analyses[G.sb.baseIndex] : null;
+          if (G.sb.cursor >= 1 && origRec && origAna && G.sb.frames[1] && G.sb.frames[1].moveRec) {
+            cmp.hidden = false;
+            cmp.textContent = t('rvSbVsOrig', {
+              orig: origRec.notation,
+              origEval: A.formatEvalScore(origAna.whitePlayedScore),
+              trial: G.sb.frames[1].moveRec.notation,
+              trialEval: A.formatEvalScore(sbFrame.posEval ? sbFrame.posEval.whiteEval : 0)
+            });
+          } else {
+            cmp.hidden = true;
+          }
+        }
+      }
+    }
 
     const sum = G.analysisSummary || A.summarizeAnalyses(G.analyses.filter(Boolean));
+    renderEvalGraph(sum);
+
+    // Tabs
+    const tabMoves = $('rvTabMoves');
+    const tabSum = $('rvTabSummary');
+    if (tabMoves && tabSum) {
+      tabMoves.textContent = t('rvTabMoves');
+      tabSum.textContent = t('rvTabSummary');
+      const isSum = G.rvTab === 'summary';
+      tabMoves.classList.toggle('active', !isSum);
+      tabSum.classList.toggle('active', isSum);
+      tabMoves.setAttribute('aria-selected', String(!isSum));
+      tabSum.setAttribute('aria-selected', String(isSum));
+      const mPane = $('rvMoves');
+      const sPane = $('rvSummaryPane');
+      if (mPane) mPane.hidden = isSum;
+      if (sPane) sPane.hidden = !isSum;
+    }
+
+    const p1Name = G.whiteName || t('rvSideWhite');
+    const p2Name = G.blackName || t('rvSideBlack');
+
+    // Completely independent Player 1 & Player 2 summary cards (zero mixing!)
+    const sideStats = $('rvSideStats');
+    if (sideStats) {
+      sideStats.replaceChildren();
+      [
+        { key: 'white', label: p1Name, cls: 'p-white', dot: 'w' },
+        { key: 'black', label: p2Name, cls: 'p-black', dot: 'b' }
+      ].forEach(s => {
+        const pd = (sum.perSide && sum.perSide[s.key]) || {
+          counts: (sum.bySide && sum.bySide[s.key]) || {},
+          avgLoss: (sum.avgLoss && sum.avgLoss[s.key]) || 0,
+          accuracy: sum.accuracy ? sum.accuracy[s.key] : null,
+          bestMovesCount: (sum.bestMoves && sum.bestMoves[s.key]) || 0,
+          bestMovesList: [],
+          worstMovesList: []
+        };
+        const card = document.createElement('div');
+        card.className = `rv-player-card ${s.cls}`;
+
+        const head = document.createElement('div');
+        head.className = 'rv-pc-head';
+        const idWrap = document.createElement('div');
+        idWrap.className = 'rv-pc-id';
+        const pdot = document.createElement('span');
+        pdot.className = `pdot ${s.dot}`;
+        const pnm = document.createElement('span');
+        pnm.className = 'rv-pc-name';
+        pnm.textContent = s.label;
+        idWrap.append(pdot, pnm);
+        const acc = document.createElement('strong');
+        acc.className = 'rv-pc-acc';
+        acc.textContent = pd.accuracy !== null && pd.accuracy !== undefined ? `${pd.accuracy}%` : '—';
+        head.append(idWrap, acc);
+
+        const metrics = document.createElement('div');
+        metrics.className = 'rv-pc-metrics';
+        metrics.textContent = `${t('rvBestMoves')}: ${pd.bestMovesCount || 0}  ·  ${t('rvAvgLoss')}: ${pd.avgLoss || 0}`;
+
+        const rGrid = document.createElement('div');
+        rGrid.className = 'rv-pc-ratings';
+        A.RATING_ORDER.forEach(k => {
+          const rc = document.createElement('div');
+          rc.className = 'rv-pc-rchip';
+          const rl = document.createElement('span');
+          rl.className = 'rl';
+          const lbl = document.createElement('span');
+          lbl.textContent = t('rNames')[k];
+          rl.append(makeRatingCircle(k, ''), lbl);
+          const cnt = document.createElement('strong');
+          cnt.textContent = (pd.counts && pd.counts[k]) || 0;
+          rc.append(rl, cnt);
+          rGrid.appendChild(rc);
+        });
+
+        card.append(head, metrics, rGrid);
+
+        // Best moves list for THIS player only
+        const bListWrap = document.createElement('div');
+        bListWrap.className = 'rv-pc-list';
+        const bTitle = document.createElement('div');
+        bTitle.className = 'rv-pc-list-title';
+        bTitle.textContent = t('rvPcBestList');
+        bListWrap.appendChild(bTitle);
+        if (pd.bestMovesList && pd.bestMovesList.length) {
+          pd.bestMovesList.forEach(m => {
+            const jb = document.createElement('button');
+            jb.type = 'button';
+            jb.className = 'rv-pc-jump';
+            const jl = document.createElement('span');
+            jl.className = 'rv-pc-jump-left';
+            const txt = document.createElement('span');
+            txt.textContent = `${Math.floor(m.moveIndex / 2) + 1}. ${m.notation}`;
+            jl.append(makeRatingCircle(m.rating, ''), txt);
+            const rt = document.createElement('span');
+            rt.textContent = t('rNames')[m.rating];
+            jb.append(jl, rt);
+            jb.onclick = () => { G.rvTab = 'moves'; setNavIndex(m.moveIndex + 1); };
+            bListWrap.appendChild(jb);
+          });
+        } else {
+          const none = document.createElement('span');
+          none.className = 'm-sub';
+          none.textContent = t('rvPcNone');
+          bListWrap.appendChild(none);
+        }
+        card.appendChild(bListWrap);
+
+        // Worst mistakes list for THIS player only
+        const wListWrap = document.createElement('div');
+        wListWrap.className = 'rv-pc-list';
+        const wTitle = document.createElement('div');
+        wTitle.className = 'rv-pc-list-title';
+        wTitle.textContent = t('rvPcWorstList');
+        wListWrap.appendChild(wTitle);
+        if (pd.worstMovesList && pd.worstMovesList.length) {
+          pd.worstMovesList.forEach(m => {
+            const jb = document.createElement('button');
+            jb.type = 'button';
+            jb.className = 'rv-pc-jump';
+            const jl = document.createElement('span');
+            jl.className = 'rv-pc-jump-left';
+            const txt = document.createElement('span');
+            txt.textContent = `${Math.floor(m.moveIndex / 2) + 1}. ${m.notation}`;
+            jl.append(makeRatingCircle(m.rating, ''), txt);
+            const rt = document.createElement('span');
+            rt.textContent = `-${m.delta || 0}`;
+            jb.append(jl, rt);
+            jb.onclick = () => { G.rvTab = 'moves'; setNavIndex(m.moveIndex + 1); };
+            wListWrap.appendChild(jb);
+          });
+        } else {
+          const none = document.createElement('span');
+          none.className = 'm-sub';
+          none.textContent = t('rvPcNone');
+          wListWrap.appendChild(none);
+        }
+        card.appendChild(wListWrap);
+
+        sideStats.appendChild(card);
+      });
+    }
+
+    // Overall Match Totals (clearly labeled separately below both players)
+    if ($('rvMatchTotalLabel')) $('rvMatchTotalLabel').textContent = t('rvMatchTotals');
     const sumBox = $('rvSummary');
     sumBox.replaceChildren();
     A.RATING_ORDER.forEach(k => {
-      const r = A.RATINGS[k];
       const item = document.createElement('div');
       item.className = 'rv-sum-item';
       const left = document.createElement('span');
       left.className = 'rv-sum-left';
-      const dot = document.createElement('span');
-      dot.className = 'rv-sum-dot';
-      dot.style.background = r.badgeBg;
-      dot.style.color = r.badgeText;
-      dot.textContent = r.symbol;
       const lbl = document.createElement('span');
       lbl.textContent = t('rNames')[k];
-      left.append(dot, lbl);
+      left.append(makeRatingCircle(k, ''), lbl);
       const val = document.createElement('strong');
       val.textContent = sum.total[k] || 0;
       item.append(left, val);
       sumBox.appendChild(item);
     });
 
+    // Key moments
+    const kmBox = $('rvKeyMoments');
+    if (kmBox) {
+      kmBox.replaceChildren();
+      const title = document.createElement('div');
+      title.className = 'rv-moments-title';
+      title.textContent = t('rvKeyMoments');
+      kmBox.appendChild(title);
+      const moments = (sum && sum.keyMoments) || [];
+      if (!moments.length) {
+        const empty = document.createElement('div');
+        empty.className = 'm-sub';
+        empty.textContent = t('rvNoMoments');
+        kmBox.appendChild(empty);
+      } else {
+        moments.forEach(m => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'rv-moment-btn';
+          const left = document.createElement('span');
+          left.className = 'rv-moment-left';
+          const not = document.createElement('span');
+          not.className = 'rv-moment-not';
+          not.textContent = `${m.moveIndex + 1}. ${m.turn === 1 ? '○' : '●'} ${m.notation}`;
+          left.append(makeRatingCircle(m.rating, ''), not);
+          const tag = document.createElement('span');
+          tag.className = 'rv-mv-lbl';
+          tag.textContent = t('rNames')[m.rating] || m.rating;
+          btn.append(left, tag);
+          btn.onclick = () => {
+            G.rvTab = 'moves';
+            setNavIndex(m.moveIndex + 1);
+          };
+          kmBox.appendChild(btn);
+        });
+      }
+    }
+
+    // Move explanation box (handles BOTH Sandbox real-time analysis AND original Game Review)
     const rBox = $('rvReason');
     rBox.replaceChildren();
-    if (G.reviewIndex === 0) {
+    if (G.sb.active && sbFrame) {
+      if (sbFrame.analysis && sbFrame.analysis.move) {
+        const ma = sbFrame.analysis.move;
+        const sa = sbFrame.analysis;
+        const head = document.createElement('div');
+        head.className = 'rv-reason-head';
+        const notEl = document.createElement('span');
+        notEl.className = 'rv-reason-not';
+        notEl.textContent = `${sa.mover === 1 ? '○ ' : '● '}${sbFrame.moveRec.notation}`;
+        head.append(notEl, makeRatingChip(ma.rating));
+        rBox.appendChild(head);
+
+        const bodyP = document.createElement('p');
+        bodyP.className = 'rv-reason-body';
+        bodyP.textContent = A.reasonText(ma.rating, false, ma.reasonKey, prefs.lang);
+        rBox.appendChild(bodyP);
+
+        const hints = [];
+        if (sa.promotionAchieved) hints.push(t('rvSbPromoDone'));
+        else if (sa.promotionOpportunity) hints.push(t('rvSbPromoReady'));
+        if (sa.oppCapturesAvailable > 0) hints.push(t('rvSbCapAvail', { n: sa.oppCapturesAvailable }));
+        if (ma.oppThreatNotation) hints.push(t('rvSbThreatInfo', { t: ma.oppThreatNotation }));
+        if (sa.gameOver) hints.push(t('rvSbGameOver'));
+        if (hints.length) {
+          const hp = document.createElement('div');
+          hp.className = 'rv-line-preview';
+          hp.textContent = hints.join('  ·  ');
+          rBox.appendChild(hp);
+        }
+
+        if (sa.bestLine && sa.bestLine.length) {
+          const lp = document.createElement('div');
+          lp.className = 'rv-line-preview';
+          lp.textContent = `${t('rvBestLineLabel')}: ` + sa.bestLine.map((pl, idx) => (G.sb.showLine && idx === G.sb.lineStep ? `[${pl.notation}]` : pl.notation)).join(' → ');
+          rBox.appendChild(lp);
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'rv-eval-meta';
+        const dStr = sa.moverEvalDelta > 0 ? `+${sa.moverEvalDelta}` : `${sa.moverEvalDelta}`;
+        const replyStr = sa.bestReply ? `  |  ${t('rvSbOppReply')}: ${sa.bestReply.notation}` : '';
+        meta.textContent = `${t('bestWas')}: ${ma.bestNotation}  |  ${t('rvEvalAfter')}: ${A.formatEvalScore(sa.whiteEvalAfter)}  |  ${t('rvEvalGain')}: ${dStr}${replyStr}`;
+        rBox.appendChild(meta);
+      } else {
+        const p = document.createElement('p');
+        p.className = 'rv-reason-body';
+        p.textContent = t('rvSbHint');
+        rBox.appendChild(p);
+        if (sbFrame.posEval && sbFrame.posEval.bestNotation) {
+          const meta = document.createElement('div');
+          meta.className = 'rv-eval-meta';
+          meta.textContent = `${t('bestWas')}: ${sbFrame.posEval.bestNotation}  |  ${t('rvEvalAfter')}: ${A.formatEvalScore(sbFrame.posEval.whiteEval)}`;
+          rBox.appendChild(meta);
+        }
+      }
+    } else if (G.reviewIndex === 0) {
       const p = document.createElement('p');
       p.className = 'rv-reason-body';
       p.textContent = t('startPos');
       rBox.appendChild(p);
     } else {
-      const a = G.analyses[G.reviewIndex - 1];
       const rec = G.history[G.reviewIndex - 1];
-      const b = document.createElement('b');
-      b.className = 'rv-reason-title';
+      const a = curAna;
+      const head = document.createElement('div');
+      head.className = 'rv-reason-head';
+      const notEl = document.createElement('span');
+      notEl.className = 'rv-reason-not';
+      notEl.textContent = `${G.reviewIndex}. ${(rec.turn === 1 ? '○ ' : '● ') + rec.notation}`;
+      head.appendChild(notEl);
       if (a) {
-        const isOp = !!a.isOpening;
-        b.textContent = `${rec.notation} — ${t('rNames')[a.rating]} ${a.symbol}` + (isOp ? ` · ${t('rNames').Opening} ◇` : '');
+        head.appendChild(makeRatingChip(a.rating));
+        rBox.appendChild(head);
+
         const p = document.createElement('p');
         p.className = 'rv-reason-body';
-        p.textContent = A.reasonText(a.rating, isOp, a.reasonKey || { openingName: a.openingName }, prefs.lang);
-        rBox.append(b, p);
+        p.textContent = A.reasonText(a.rating, a.rating === 'Opening', a.reasonKey || { openingName: a.openingName }, prefs.lang);
+        rBox.appendChild(p);
+
+        if (G.rvLineActive && a.bestLine && a.bestLine.length) {
+          const lp = document.createElement('div');
+          lp.className = 'rv-line-preview';
+          lp.textContent = `${t('rvLineStepInfo', { step: G.rvLineStep + 1, total: a.bestLine.length })}: ` +
+            a.bestLine.map((pl, idx) => (idx === G.rvLineStep ? `[${pl.notation}]` : pl.notation)).join(' → ');
+          rBox.appendChild(lp);
+        } else if (a.bestLine && a.bestLine.length > 1 && !a.isBest) {
+          const lp = document.createElement('div');
+          lp.className = 'rv-line-preview';
+          lp.textContent = `${t('rvBestLineLabel')}: ` + a.bestLine.map(pl => pl.notation).join(' → ');
+          rBox.appendChild(lp);
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'rv-eval-meta';
+        const dStr = a.delta > 0 ? `-${a.delta}` : (a.evalGain > 0 ? `+${a.evalGain}` : '0');
+        meta.textContent = `${t('bestWas')}: ${a.bestNotation}  |  ${t('rvEvalAfter')}: ${A.formatEvalScore(a.whitePlayedScore)}  |  ${t('rvEvalGain')}: ${dStr}`;
+        rBox.appendChild(meta);
       } else {
-        b.textContent = rec.notation;
-        rBox.appendChild(b);
+        rBox.appendChild(head);
       }
     }
 
+    // Moves list — SEPARATED Player 1 (White) & Player 2 (Black) columns with LARGE overlapping corner badges!
     const mBox = $('rvMoves');
     mBox.replaceChildren();
-    let activeBtn = null;
-    G.history.forEach((rec, i) => {
+    const hdr = document.createElement('div');
+    hdr.className = 'rv-moves-head';
+    const hNum = document.createElement('span');
+    hNum.textContent = '#';
+    const hW = document.createElement('span');
+    hW.innerHTML = `<i class="hdot w"></i>${escapeHtml(p1Name)}`;
+    const hB = document.createElement('span');
+    hB.innerHTML = `<i class="hdot b"></i>${escapeHtml(p2Name)}`;
+    hdr.append(hNum, hW, hB);
+    mBox.appendChild(hdr);
+
+    const makeMoveCell = (rec, i) => {
+      if (!rec) {
+        const emp = document.createElement('div');
+        emp.className = 'rv-mv-empty';
+        return emp;
+      }
       const btn = document.createElement('button');
       btn.type = 'button';
       const isActive = G.reviewIndex === i + 1;
-      btn.className = 'rv-mv' + (isActive ? ' active' : '');
-      const num = document.createElement('span');
-      num.className = 'num';
-      num.textContent = (i + 1) + '.';
+      btn.className = 'rv-mv-cell' + (isActive ? ' active' : '');
       const not = document.createElement('span');
       not.className = 'not';
-      not.textContent = (rec.turn === 1 ? '○ ' : '● ') + rec.notation;
-      const tags = document.createElement('span');
-      tags.className = 'tags';
+      not.textContent = rec.notation;
+      btn.appendChild(not);
       const a = G.analyses[i];
       if (a) {
-        // Opening stage metadata (independent from quality rating!)
-        if (a.isOpening) {
-          const opTag = document.createElement('span');
-          opTag.className = 'rv-stage-pill';
-          opTag.textContent = (a.openingMeta && a.openingMeta.symbol) || '◇';
-          opTag.title = t('openingStageLabel');
-          tags.appendChild(opTag);
-        }
-        // Real Checkers Royale quality rating badge
-        const badge = document.createElement('span');
-        badge.className = 'rv-sum-dot';
-        badge.style.background = a.badgeBg;
-        badge.style.color = a.badgeText;
-        badge.textContent = a.symbol;
-        tags.appendChild(badge);
+        const rInfo = A.RATINGS[a.rating] || A.RATINGS.Solid;
+        const lbl = document.createElement('span');
+        lbl.className = 'rv-mv-lbl';
+        lbl.style.color = a.rating === 'Masterpiece' ? '#fde047' : (a.rating === 'Royal' ? '#e9d5ff' : (a.rating === 'Opening' ? '#cbd5e1' : rInfo.badgeRing || 'var(--text-dim)'));
+        lbl.textContent = (t('rNames') && t('rNames')[a.rating]) || a.rating;
+        btn.appendChild(lbl);
+        btn.appendChild(makeBadgeCircle(a.rating, 'rv-mv-badge', 24));
       }
-      btn.append(num, not, tags);
       btn.onclick = () => {
         setNavIndex(i + 1);
       };
-      mBox.appendChild(btn);
-      if (isActive) activeBtn = btn;
+      return btn;
+    };
+
+    let activeBtn = null;
+    const rows = [];
+    for (let i = 0; i < G.history.length; i++) {
+      const rec = G.history[i];
+      if (rec.turn === 1) {
+        rows.push({ white: { rec, i }, black: null });
+      } else if (rows.length && !rows[rows.length - 1].black) {
+        rows[rows.length - 1].black = { rec, i };
+      } else {
+        rows.push({ white: null, black: { rec, i } });
+      }
+    }
+    rows.forEach((pair, rIdx) => {
+      const row = document.createElement('div');
+      row.className = 'rv-mv-pair';
+      const num = document.createElement('span');
+      num.className = 'rv-mv-num';
+      num.textContent = (rIdx + 1) + '.';
+      const wCell = pair.white ? makeMoveCell(pair.white.rec, pair.white.i) : makeMoveCell(null, -1);
+      const bCell = pair.black ? makeMoveCell(pair.black.rec, pair.black.i) : makeMoveCell(null, -1);
+      if (pair.white && G.reviewIndex === pair.white.i + 1) activeBtn = wCell;
+      if (pair.black && G.reviewIndex === pair.black.i + 1) activeBtn = bCell;
+      row.append(num, wCell, bCell);
+      mBox.appendChild(row);
     });
-    if (activeBtn && G.reviewIndex !== lastRvScrollIdx && typeof activeBtn.scrollIntoView === 'function') {
+    if (activeBtn && G.reviewIndex !== lastRvScrollIdx && G.rvTab === 'moves' && typeof activeBtn.scrollIntoView === 'function') {
       lastRvScrollIdx = G.reviewIndex;
       activeBtn.scrollIntoView({ block: 'nearest' });
     }
@@ -4021,101 +5089,211 @@
   }
 
   // ---------- How to Play ----------
+  let htActiveChapter = 'all';
+  let htChainDemoStep = 0;
+
   function renderHowTo() {
     const box = $('howText');
-    if (box && box.dataset.lang === prefs.lang && box.children.length > 0) return;
-    if (box) box.dataset.lang = prefs.lang;
+    if (box && box.dataset.lang === prefs.lang && box.dataset.chapter === htActiveChapter && box.children.length > 0) return;
+    if (box) {
+      box.dataset.lang = prefs.lang;
+      box.dataset.chapter = htActiveChapter;
+    }
     const L = prefs.lang;
-    const extraHow = window.CheckersLocales && window.CheckersLocales.HOWTO && window.CheckersLocales.HOWTO[L];
     const intro = {
-      ar: 'دليل سريع وواضح لقواعد الداما المعتمدة فعلياً في Checkers Royale (رقعة 8×8 مع الملك الطائر والأسر الإجباري: يبدأ الجندي أسره الأول للأمام فقط، ثم يواصل الأسر المتعدد في الاتجاهات القطرية الأربعة).',
-      en: 'A clear beginner-friendly guide to the exact rules used in Checkers Royale (8×8 board with flying kings, mandatory capture, and men making their first capture forward before continuing multi-captures in all 4 diagonal directions).',
-      fr: 'Un guide clair et accessible des règles exactes de Checkers Royale (damier 8×8 avec dames volantes, prise obligatoire, première prise du pion vers l’avant puis rafle dans les 4 diagonales).'
+      ar: 'دليل تفاعلي كامل خطوة بخطوة لقواعد Checkers Royale الحقيقية (رقعة 8×8، ملك طائر، أسر إجباري، أول أسر للجندي للأمام فقط ثم أسر متعدد في جميع الاتجاهات القطرية الأربعة دون تكرار أسر نفس القطعة).',
+      en: 'A complete interactive step-by-step guide to the exact rules in Checkers Royale (8×8 board, flying kings, mandatory capture, forward-first man capture followed by 4-direction multi-capture chains with no duplicate captures).',
+      fr: 'Un guide interactif étape par étape des règles exactes de Checkers Royale (damier 8×8, dames volantes, prise obligatoire, première prise du pion vers l’avant puis rafle dans les 4 diagonales sans reprendre deux fois la même pièce).'
     };
+
+    const chapters = [
+      { id: 'all', label: t('htChAll') || 'All' },
+      { id: 'basics', label: t('htChBasics') || 'Basics' },
+      { id: 'captures', label: t('htChCaptures') || 'Captures' },
+      { id: 'kings', label: t('htChKings') || 'Kings & End' },
+      { id: 'modes', label: t('htChModes') || 'Modes & Review' }
+    ];
+
+    const stepCaptions = {
+      ar: [
+        'البداية: الجندي الأبيض جاهز لبدء سلسلة أسر قانونية للأمام أولاً.',
+        'الخطوة 1: ينفّذ الجندي الأسر الأول إلى الأمام قطرياً (الطريقة الوحيدة المسموحة لبدء الأسر).',
+        'الخطوة 2: بعد نجاح الأسر الأول، يواصل الأسر للخلف قطرياً ضمن نفس السلسلة!'
+      ],
+      en: [
+        'Start: The White man is ready to begin a legal capture chain forward first.',
+        'Step 1: The man performs its first capture diagonally forward (the only allowed start).',
+        'Step 2: After the first capture succeeds, it continues capturing diagonally backward in the same chain!'
+      ],
+      fr: [
+        'Départ : le pion blanc est prêt à démarrer une rafle légale vers l’avant.',
+        'Étape 1 : le pion effectue sa première prise en diagonale vers l’avant (seul départ autorisé).',
+        'Étape 2 : après la première prise, il continue en diagonale vers l’arrière dans la même rafle !'
+      ]
+    };
+
     const cards = [
       {
-        ar: ['الهدف من اللعبة', 'اربح المباراة عبر أسر جميع قطع الخصم، أو منع الخصم من القيام بأي نقلة قانونية، أو عند انتهاء وقته.'],
-        en: ['Goal of the Game', 'Win by capturing all opponent pieces, blocking all of their legal moves, or winning on time.'],
-        fr: ['Objectif du jeu', 'Gagnez en capturant toutes les pièces adverses, en bloquant tout coup légal ou lorsque le temps de l’adversaire est écoulé.']
+        ch: 'basics',
+        ar: ['1. مقدمة وهدف اللعبة', 'هدفك في Checkers Royale هو أسر جميع قطع الخصم، أو حصره بلا أي نقلة قانونية، أو الفوز عند انتهاء وقته، أو عند استسلامه.'],
+        en: ['1. Intro & Goal of the Game', 'Your goal in Checkers Royale is to capture all opponent pieces, leave them with no legal moves, win on time, or force a resignation.'],
+        fr: ['1. Introduction et objectif', 'Votre objectif dans Checkers Royale est de capturer toutes les pièces adverses, bloquer tout coup légal, gagner au temps ou provoquer l’abandon.']
       },
       {
-        ar: ['الرقعة والتحكم', 'تُقام المباراة على رقعة 8×8 وتُستخدم المربعات الداكنة فقط. يبدأ كل لاعب بـ 12 قطعة، ويبدأ الأبيض أولاً. اضغط على القطعة ثم اضغط على المربع الهدف لتحريكها.'],
-        en: ['Board & Controls', 'Play takes place on the dark squares of an 8×8 board. Each side starts with 12 pieces and White moves first. Select a piece, then tap a highlighted square to move.'],
-        fr: ['Damier & commandes', 'La partie se joue sur les cases foncées d’un damier 8×8. Chaque joueur commence avec 12 pièces et les Blancs jouent en premier. Touchez une pièce puis une case cible.']
+        ch: 'basics',
+        ar: ['2. رقعة 8×8 والمربعات الداكنة والوضعية الابتدائية', 'تُقام المباراة على المربعات الداكنة فقط من رقعة 8×8. يبدأ كل لاعب بـ 12 قطعة موزعة على أول 3 صفوف داكنة، والأبيض يبدأ اللعب أولاً.'],
+        en: ['2. 8×8 Board, Dark Squares & Starting Setup', 'Play takes place strictly on the dark squares of an 8×8 board. Each side starts with 12 pieces on the first 3 dark rows, and White moves first.'],
+        fr: ['2. Damier 8×8, cases foncées et position initiale', 'Le jeu se joue uniquement sur les cases foncées d’un damier 8×8. Chaque joueur démarre avec 12 pièces sur les 3 premières rangées foncées ; les Blancs jouent en premier.'],
+        svg: typeof HT.startingBoard === 'function' ? HT.startingBoard() : ''
       },
       {
-        ar: ['حركة وأسر الجندي العادي', 'يتحرك الجندي العادي مربعاً واحداً قطرياً إلى الأمام فقط، ويجب أن يكون الأسر الأول إلى الأمام فقط (لا يُسمح ببدء الأسر للخلف). بعد نجاح الأسر الأول، يمكنه مواصلة الأسر المتعدد في جميع الاتجاهات القطرية الأربعة (للأمام أو للخلف) وتغيير الاتجاه بحرية.'],
-        en: ['Man Movement & Capture', 'A regular man moves one diagonal square forward only, and its FIRST capture must also be diagonally forward only (starting backward is forbidden). After the first capture succeeds, it may continue multi-capturing in all 4 diagonal directions (forward or backward) and change direction freely.'],
-        fr: ['Déplacement et prise du pion', 'Un pion avance d’une case en diagonale vers l’avant uniquement, et sa PREMIÈRE prise doit également se faire vers l’avant (prise arrière interdite au départ). Après la première prise, il peut poursuivre la rafle dans les 4 diagonales (avant ou arrière) en changeant librement de direction.'],
+        ch: 'basics',
+        ar: ['3. حركة الجندي العادي', 'يتحرك الجندي العادي مربعاً واحداً قطرياً إلى الأمام نحو مربع فارغ. لا يتحرك للخلف في النقلات العادية دون أسر.'],
+        en: ['3. Man Movement', 'A regular man moves one diagonal square forward into an empty dark square. It cannot move backward on a normal non-capture move.'],
+        fr: ['3. Déplacement du pion', 'Un pion avance d’une case en diagonale vers une case foncée libre. Il ne recule jamais lors d’un déplacement simple.'],
         svg: HT.manMove()
       },
       {
-        ar: ['حركة الملك الطائر', 'يتحرك الملك الطائر قطرياً لأي عدد من المربعات الفارغة للأمام أو للخلف.'],
-        en: ['Flying King Movement', 'A flying king moves any number of empty diagonal squares forward or backward.'],
-        fr: ['Déplacement de la dame volante', 'Une dame volante parcourt librement toute diagonale vers l’avant ou l’arrière.'],
-        svg: HT.kingMove()
-      },
-      {
-        ar: ['الأسر الإجباري', 'إذا توفرت فرصة أسر قانونية وجب تنفيذها. يبدأ الجندي أسره الأول للأمام فقط، بينما يأسر الملك في جميع الاتجاهات الأربعة. لا توجد قاعدة إجبار أطول سلسلة — يمكنك اختيار أي قطعة تملك أسراً قانونياً.'],
-        en: ['Mandatory Capture', 'When a legal capture is available, you must capture. Men must start capturing forward only, while kings capture in all 4 directions. There is no longest-capture rule — you may choose any piece that has a legal capture.'],
-        fr: ['Prise obligatoire', 'Lorsqu’une prise légale est possible, elle est obligatoire. Les pions entament leur prise vers l’avant uniquement, tandis que les dames capturent dans les 4 directions. Il n’y a pas de règle de prise majoritaire : choisissez toute pièce pouvant capturer.'],
+        ch: 'captures',
+        ar: ['4. الأسر العادي (الأول للأمام فقط)', 'للأسر يقفز الجندي فوق قطعة الخصم المجاورة إلى مربع فارغ خلفها. يجب أن يكون الأسر الأول إلى الأمام فقط؛ بدء الأسر للخلف ممنوع.'],
+        en: ['4. Capture (Forward-First for Men)', 'To capture, a man jumps diagonally over an adjacent opponent piece into an empty square behind it. A man’s FIRST capture must also be diagonally forward only — starting backward is forbidden.'],
+        fr: ['4. Prise simple (avant en premier pour le pion)', 'Pour capturer, un pion saute par-dessus une pièce adverse adjacente vers une case vide derrière. Sa PREMIÈRE prise doit obligatoirement se faire vers l’avant.'],
         svg: HT.capture()
       },
       {
-        ar: ['الأسر المتعدد', 'بعد الأسر الأول للأمام، يجب أن تواصل القطعة نفسها سلسلة الأسر في أي من الاتجاهات القطرية الأربعة (للأمام أو للخلف مع تغيير الاتجاه بحرية) ما دامت هناك فرصة أسر قانونية أخرى (دون أسر نفس القطعة مرتين). تُزال القطع المأسورة فوراً، ولا ينتقل الدور والساعة إلا بعد اكتمال السلسلة بالكامل.'],
-        en: ['Multi-Capture', 'After the first forward capture, the same piece must continue jumping in any of the 4 diagonal directions (forward or backward, changing direction freely) as long as another legal capture exists (never capturing the same piece twice). Captured pieces are removed immediately, and the turn/clock switches only when the full chain ends.'],
-        fr: ['Rafle (prises multiples)', 'Après la première prise vers l’avant, la même pièce doit poursuivre dans les 4 diagonales (avant ou arrière, en changeant librement de direction) tant qu’une autre prise légale existe (sans capturer deux fois la même pièce). Les pièces prises sont retirées immédiatement et le tour change à la fin de la séquence.'],
+        ch: 'captures',
+        ar: ['5. الأسر الإجباري وعدم وجود قاعدة أطول سلسلة', 'إذا توفرت أي فرصة أسر قانونية وجب تنفيذها ولا يُسمح بنقلة عادية. لا توجد قاعدة إجبار أطول سلسلة (no longest-capture rule) — يمكنك اختيار أي قطعة ومسار أسر قانوني.'],
+        en: ['5. Mandatory Capture (No Longest-Capture Rule)', 'Whenever a legal capture is available, you must capture. There is no longest-capture rule — you may choose any piece that has a legal capture sequence.'],
+        fr: ['5. Prise obligatoire (pas de prise majoritaire)', 'Lorsqu’une prise légale existe, elle est obligatoire. Il n’y a pas de règle de prise majoritaire (no longest-capture rule) : choisissez toute pièce pouvant capturer.'],
         svg: HT.multiCapture()
       },
       {
-        ar: ['الترقية إلى ملك', 'عندما يصل الجندي إلى الصف الأخير يصبح ملكاً طائراً، وتنتهي نقلته فوراً حتى لو كان هناك أسر إضافي.'],
-        en: ['Promotion', 'When a man reaches the opponent’s back row, it promotes into a flying king and the turn ends immediately.'],
-        fr: ['Promotion', 'Un pion qui atteint la dernière rangée devient une dame volante et le tour s’arrête immédiatement.'],
+        ch: 'captures',
+        ar: ['6. الأسر المتعدد وتغيير الاتجاه (تجربة تفاعلية)', 'بعد الأسر الأول للأمام، تواصل القطعة نفسها الأسر في أي من الاتجاهات القطرية الأربعة (للأمام أو للخلف) وتغيّر اتجاهها بحرية ما دامت هناك فرصة أسر أخرى. جرّب الخطوات أدناه:'],
+        en: ['6. Multi-Capture Chains (Interactive)', 'After the first forward capture, the same piece must continue jumping in any of the 4 diagonal directions (forward or backward, changing direction freely) as long as another legal jump exists. Step through below:'],
+        fr: ['6. Rafle et changement de direction (Interactif)', 'Après la première prise vers l’avant, la même pièce poursuit dans les 4 diagonales (avant ou arrière) tant qu’une autre prise légale existe. Testez les étapes ci-dessous :'],
+        interactiveChain: true
+      },
+      {
+        ch: 'captures',
+        ar: ['7. منع أسر نفس القطعة مرتين في السلسلة', 'لا يُسمح للقطعة بالقفز فوق نفس قطعة الخصم أكثر من مرة خلال سلسلة أسر واحدة. تُزال القطع المأسورة فوراً، ولا ينتقل الدور والساعة إلا بعد انتهاء السلسلة كاملة.'],
+        en: ['7. No Capturing the Same Piece Twice', 'You may never jump over the same opponent piece twice inside a single multi-capture chain. Captured pieces are removed immediately, and the turn/clock switches only when the full chain finishes.'],
+        fr: ['7. Interdiction de reprendre la même pièce', 'Une pièce ne peut jamais sauter deux fois par-dessus la même pièce adverse durant une rafle. Les pièces prises sont retirées immédiatement et le tour change à la fin de la chaîne.'],
+        svg: typeof HT.noRepeatCapture === 'function' ? HT.noRepeatCapture() : ''
+      },
+      {
+        ch: 'kings',
+        ar: ['8. الترقية إلى الملك الطائر', 'عندما يصل الجندي إلى آخر صف في جهة الخصم يترقّى فوراً إلى ملك طائر وتنتهي النقلـة فوراً (ends immediately)، حتى لو كانت هناك فرصة أسر إضافية بعد الترقية.'],
+        en: ['8. Promotion to Flying King', 'When a man reaches the opponent’s back row, it promotes into a flying king and the turn ends immediately — even if another jump would have been available.'],
+        fr: ['8. Promotion en dame volante', 'Lorsqu’un pion atteint la dernière rangée adverse, il devient une dame volante et le tour s’arrête immédiatement (ends immediately), même si une autre prise était possible.'],
         svg: HT.promotion()
       },
       {
-        ar: ['أسر الملك الطائر', 'يستطيع الملك الطائر الأسر عن بُعد عبر القطر، والهبوط على أي مربع فارغ خلف القطعة المأسورة.'],
-        en: ['Flying King Capture', 'A flying king can capture an opponent piece from a distance along a diagonal and land on any empty square behind it.'],
-        fr: ['Prise de la dame volante', 'La dame volante peut capturer à distance en diagonale et s’arrêter sur n’importe quelle case vide derrière la pièce prise.'],
+        ch: 'kings',
+        ar: ['9. حركة الملك الطائر والأسر عن بُعد', 'يتحرك الملك الطائر قطرياً لأي عدد من المربعات الفارغة للأمام أو للخلف، كما يأسر عن بُعد في جميع الاتجاهات القطرية الأربعة ويهبط على أي مربع فارغ خلف القطعة المأسورة.'],
+        en: ['9. Flying King Movement & Long-Range Capture', 'A flying king glides any number of empty diagonal squares forward or backward, and captures from a distance in all 4 diagonal directions, landing on any empty square behind the captured piece.'],
+        fr: ['9. Dame volante : déplacement et prise à distance', 'La dame volante glisse librement sur toute diagonale avant ou arrière et capture à distance dans les 4 directions en s’arrêtant sur n’importe quelle case vide derrière la pièce prise.'],
         svg: HT.flyingCapture()
       },
       {
-        ar: ['الفوز والتعادل', ''],
-        en: ['Winning & Draw', ''],
-        fr: ['Victoire & nulle', ''],
+        ch: 'kings',
+        ar: ['10. حركة الملك الطائر الحرة على القطر', 'تُستخدم سرعة الملك الطائر في الهجوم والسيطرة على الأقطار الرئيسية ومنع خصمك من الوصول إلى صف الترقية.'],
+        en: ['10. Diagonal Control with Flying Kings', 'Flying kings control long diagonals across the entire board, defending your back row and cutting off opponent promotions.'],
+        fr: ['10. Contrôle des diagonales avec la dame', 'La dame volante contrôle les grandes diagonales pour défendre votre camp et bloquer les promotions adverses.'],
+        svg: HT.kingMove()
+      },
+      {
+        ch: 'kings',
+        ar: ['11. شروط الفوز والتعادل', ''],
+        en: ['11. Winning & Draw Conditions', ''],
+        fr: ['11. Conditions de victoire et de nulle', ''],
         bullets: {
           ar: [
-            'الفوز: أسر جميع قطع الخصم، أو عدم وجود أي نقلة قانونية للخصم، أو انتهاء وقته، أو الاستسلام.',
-            'التعادل: تكرار نفس الوضعية والدور ثلاث مرات، أو مرور 80 نصف نقلة دون أسر أو حركة جندي.'
+            'الفوز: أسر جميع قطع الخصم، أو عدم وجود نقلة قانونية له، أو نفاد وقته، أو استسلامه، أو عدم عودته بعد انقطاع الاتصال.',
+            'التعادل: تكرار نفس الوضعية والدور ثلاث مرات، أو مرور 80 نصف نقلة (80 half-moves) دون أسر أو حركة جندي.'
           ],
           en: [
-            'Win: Capture all opponent pieces, leave the opponent with no legal moves, win on time, or opponent resignation.',
+            'Win: Capture all opponent pieces, leave them with no legal moves, win on time, opponent resignation, or disconnect forfeit.',
             'Draw: Same position and turn repeated three times (threefold repetition), or 80 half-moves without a capture or man move.'
           ],
           fr: [
-            'Victoire : capturer toutes les pièces adverses, bloquer tous les coups légaux, victoire au temps ou abandon.',
-            'Nulle : triple répétition de la même position et du même trait, ou 80 demi-coups sans prise ni mouvement de pion.'
+            'Victoire : capturer toutes les pièces adverses, bloquer tout coup légal, victoire au temps, abandon ou déconnexion.',
+            'Nulle : triple répétition de la même position et du même trait, ou 80 demi-coups (80 half-moves) sans prise ni mouvement de pion.'
           ]
         }
       },
       {
-        ar: ['مراجعة المباراة والتقييمات', 'بعد انتهاء المباراة يمكنك مراجعة كل نقلة بالتنقل بين البداية والنهاية بوضع القراءة فقط. تقييمات Checkers Royale المعتمدة:'],
-        en: ['Game Review & Ratings', 'After a match finishes, browse every move read-only from the opening position to the end. Approved Checkers Royale ratings:'],
-        fr: ['Analyse & évaluations', 'Après la partie, parcourez chaque coup en lecture seule depuis la position initiale. Évaluations Checkers Royale :'],
+        ch: 'kings',
+        ar: ['12. الساعات وانتهاء الوقت', 'لكل لاعب ساعة مستقلة تتوقف عند انتهاء دوره (وبعد انتهاء سلسلة الأسر المتعدد كاملة). إذا وصل وقت لاعب إلى الصفر يخسر المباراة بالوقت.'],
+        en: ['12. Clocks & Timeout', 'Each player has an independent match clock that switches only after a full move or multi-capture chain finishes. Running out of time loses the game immediately.'],
+        fr: ['12. Pendules et dépassement de temps', 'Chaque joueur dispose d’une pendule indépendante qui bascule uniquement à la fin du coup ou de la rafle complète. Le joueur à 0 perd au temps.']
+      },
+      {
+        ch: 'modes',
+        ar: ['13. أوضاع اللعب المتاحة', ''],
+        en: ['13. Game Modes', ''],
+        fr: ['13. Modes de jeu', ''],
+        bullets: {
+          ar: [
+            'المصنّف (Ranked): مباريات عبر الإنترنت تؤثر في تصنيف ELO وترتيب المتصدرين.',
+            'الودي والغرف (Casual & Rooms): مباريات سريعة أو غرف خاصة دون تعديل ELO.',
+            'اللعب مع الأصدقاء: إرسال واستقبال دعوات مباشرة.',
+            'اللعب دون إنترنت (Offline): ضد الذكاء الاصطناعي (6 مستويات) أو لاعبين على نفس الجهاز.'
+          ],
+          en: [
+            'Ranked: Online matches that update your ELO rating and Leaderboard rank.',
+            'Casual & Rooms: Quick casual matches or private rooms with no ELO change.',
+            'Play with Friends: Direct invites with your friends list.',
+            'Offline Play: Local AI (6 difficulty levels) or two-player pass-and-play.'
+          ],
+          fr: [
+            'Classé (Ranked) : parties en ligne modifiant votre ELO et le classement.',
+            'Amical & Salons : parties rapides ou salons privés sans impact ELO.',
+            'Jouer avec des amis : invitations directes depuis votre liste d’amis.',
+            'Hors ligne : IA locale (6 niveaux) ou deux joueurs sur le même appareil.'
+          ]
+        }
+      },
+      {
+        ch: 'modes',
+        ar: ['14. واجهة المباراة وتقييمات مراجعة المباراة (Game Review)', 'أثناء المباراة يمكنك التنقل بين النقلات السابقة بوضع القراءة فقط دون تعديل المباراة، وبعد انتهائها تفتح مراجعة المباراة مع رسم بياني للتقييم وأسهم وأفضل استمرار. التقييمات السبعة المعتمدة في Checkers Royale فقط:'],
+        en: ['14. Match Controls & Approved Game Review Ratings', 'During a match you can browse earlier moves read-only, and after it ends open Game Review with an evaluation graph, arrows, best-line preview, and real explanations. Checkers Royale’s 7 approved ratings:'],
+        fr: ['14. Contrôles & évaluations d’analyse approuvées', 'Pendant la partie, parcourez les coups en lecture seule. À la fin, ouvrez l’analyse avec graphique d’évaluation, flèches et meilleure ligne. Les 7 évaluations Checkers Royale :'],
         ratings: true
       }
     ];
 
     box.replaceChildren();
+
+    const extraHow = window.CheckersLocales && window.CheckersLocales.HOWTO && window.CheckersLocales.HOWTO[L];
     const introDiv = document.createElement('div');
     introDiv.className = 'ht-intro';
     introDiv.textContent = (extraHow && extraHow.intro) || intro[L] || intro.en;
     box.appendChild(introDiv);
 
-    cards.forEach((c, idx) => {
+    // Chapter filter strip
+    const chBar = document.createElement('div');
+    chBar.className = 'ht-chapters';
+    chBar.id = 'htChapters';
+    chapters.forEach(ch => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ht-ch-btn' + (htActiveChapter === ch.id ? ' active' : '');
+      btn.textContent = ch.label;
+      btn.onclick = () => {
+        htActiveChapter = ch.id;
+        box.dataset.chapter = '';
+        renderHowTo();
+      };
+      chBar.appendChild(btn);
+    });
+    box.appendChild(chBar);
+
+    const visibleCards = htActiveChapter === 'all' ? cards : cards.filter(c => c.ch === htActiveChapter);
+    visibleCards.forEach((c) => {
       const card = document.createElement('div');
       card.className = 'ht-card';
-      const data = (extraHow && extraHow.cards && extraHow.cards[idx]) || c[L] || c.en;
+      const data = c[L] || c.en;
       const h = document.createElement('h4');
       h.textContent = data[0];
       card.appendChild(h);
@@ -4127,7 +5305,7 @@
       if (c.bullets) {
         const ul = document.createElement('ul');
         ul.className = 'ht-bullets';
-        const bList = (extraHow && extraHow.winBullets) || c.bullets[L] || c.bullets.en;
+        const bList = c.bullets[L] || c.bullets.en;
         bList.forEach(txt => {
           const li = document.createElement('li');
           li.textContent = txt;
@@ -4135,7 +5313,39 @@
         });
         card.appendChild(ul);
       }
-      if (c.svg) {
+      if (c.interactiveChain && typeof HT.chainStep === 'function') {
+        const wrap = document.createElement('div');
+        wrap.className = 'ht-diag';
+        const svgSlot = document.createElement('div');
+        svgSlot.innerHTML = HT.chainStep(htChainDemoStep);
+        const cap = document.createElement('div');
+        cap.className = 'ht-step-caption';
+        const caps = stepCaptions[L] || stepCaptions.en;
+        cap.textContent = caps[htChainDemoStep] || caps[0];
+        const bar = document.createElement('div');
+        bar.className = 'ht-step-bar';
+        [
+          { step: 0, label: t('htStep0') || 'Start' },
+          { step: 1, label: t('htStep1') || '1. Forward' },
+          { step: 2, label: t('htStep2') || '2. Backward' }
+        ].forEach(opt => {
+          const sb = document.createElement('button');
+          sb.type = 'button';
+          sb.className = 'mini-btn' + (htChainDemoStep === opt.step ? ' pri' : '');
+          sb.textContent = opt.label;
+          sb.onclick = () => {
+            htChainDemoStep = opt.step;
+            svgSlot.innerHTML = HT.chainStep(htChainDemoStep);
+            cap.textContent = caps[htChainDemoStep] || caps[0];
+            Array.from(bar.children).forEach((el, i) => {
+              el.classList.toggle('pri', i === htChainDemoStep);
+            });
+          };
+          bar.appendChild(sb);
+        });
+        wrap.append(svgSlot, cap, bar);
+        card.appendChild(wrap);
+      } else if (c.svg) {
         const d = document.createElement('div');
         d.className = 'ht-diag';
         d.innerHTML = c.svg; // Static trusted SVG from CheckersHowToSVG
@@ -4146,16 +5356,9 @@
         list.className = 'ht-rating-list';
         const descs = t('rDescs') || {};
         A.RATING_ORDER.forEach(k => {
-          const r = A.RATINGS[k];
           const row = document.createElement('div');
           row.className = 'ht-rrow';
-          const dot = document.createElement('span');
-          dot.className = k === 'Opening' ? 'rv-stage-pill' : 'rv-sum-dot';
-          if (k !== 'Opening') {
-            dot.style.background = r.badgeBg;
-            dot.style.color = r.badgeText;
-          }
-          dot.textContent = r.symbol;
+          const dot = makeRatingCircle(k, 'lg');
           const tx = document.createElement('div');
           tx.className = 'ht-rtext';
           const nm = document.createElement('strong');
@@ -5816,6 +7019,141 @@
   $('rvFwd').onclick = () => { setNavIndex(currentNavIndex() + 1); };
   $('rvLast').onclick = () => { setNavIndex(G.history.length); };
 
+  if ($('rvPlayBtn')) {
+    $('rvPlayBtn').onclick = () => {
+      if (!G.reviewOpen || !G.history.length) return;
+      if (G.rvPlayTimer) {
+        stopReviewPlayback();
+        return;
+      }
+      if (G.reviewIndex >= G.history.length) G.reviewIndex = 0;
+      G.rvPlayTimer = setInterval(() => {
+        if (!G.reviewOpen || G.reviewIndex >= G.history.length) {
+          stopReviewPlayback();
+          return;
+        }
+        setNavIndex(G.reviewIndex + 1, true);
+        if (G.reviewIndex >= G.history.length) stopReviewPlayback();
+      }, 1150);
+      renderReviewPanel();
+    };
+  }
+  if ($('rvBestBtn')) {
+    $('rvBestBtn').onclick = () => {
+      G.rvShowBest = !G.rvShowBest;
+      renderBoard();
+      renderReviewPanel();
+    };
+  }
+  if ($('rvLineBtn')) {
+    $('rvLineBtn').onclick = () => {
+      const a = G.reviewIndex > 0 ? G.analyses[G.reviewIndex - 1] : null;
+      if (!a || !a.bestLine || !a.bestLine.length) return;
+      stopReviewPlayback();
+      if (!G.rvLineActive) {
+        G.rvLineActive = true;
+        G.rvLineStep = 0;
+      } else {
+        G.rvLineStep = (G.rvLineStep + 1) % a.bestLine.length;
+      }
+      renderBoard();
+      renderReviewPanel();
+    };
+  }
+  if ($('rvReturnOrigBtn')) {
+    $('rvReturnOrigBtn').onclick = () => {
+      resetBestLinePreview();
+      renderBoard();
+      renderReviewPanel();
+    };
+  }
+  if ($('rvSandboxToggle')) {
+    $('rvSandboxToggle').onclick = () => {
+      if (!G.reviewOpen) return;
+      if (G.sb.active) exitSandbox();
+      else enterSandboxAt(G.reviewIndex);
+    };
+  }
+  if ($('rvSbUndo')) {
+    $('rvSbUndo').onclick = () => {
+      if (!G.sb.active || G.sb.cursor <= 0) return;
+      G.sb.cursor--;
+      G.sb.selected = null;
+      G.sb.activeMoves = [];
+      G.sb.stepIndex = 0;
+      G.sb.stepBoard = null;
+      G.sb.showLine = false;
+      G.sb.lineStep = 0;
+      renderBoard();
+      renderReviewPanel();
+    };
+  }
+  if ($('rvSbRedo')) {
+    $('rvSbRedo').onclick = () => {
+      if (!G.sb.active || G.sb.cursor >= G.sb.frames.length - 1) return;
+      G.sb.cursor++;
+      G.sb.selected = null;
+      G.sb.activeMoves = [];
+      G.sb.stepIndex = 0;
+      G.sb.stepBoard = null;
+      G.sb.showLine = false;
+      G.sb.lineStep = 0;
+      renderBoard();
+      renderReviewPanel();
+    };
+  }
+  if ($('rvSbReset')) {
+    $('rvSbReset').onclick = () => {
+      if (!G.sb.active) return;
+      exitSandbox();
+    };
+  }
+  if ($('rvSbBestBtn')) {
+    $('rvSbBestBtn').onclick = () => {
+      if (!G.sb.active) return;
+      G.sb.showBest = !G.sb.showBest;
+      G.sb.showLine = false;
+      renderBoard();
+      renderReviewPanel();
+    };
+  }
+  if ($('rvSbLineBtn')) {
+    $('rvSbLineBtn').onclick = () => {
+      const f = sbCurrentFrame();
+      if (!f || !f.posEval || !f.posEval.bestLine || !f.posEval.bestLine.length) return;
+      if (!G.sb.showLine) {
+        G.sb.showLine = true;
+        G.sb.lineStep = 0;
+      } else {
+        G.sb.lineStep = (G.sb.lineStep + 1) % f.posEval.bestLine.length;
+      }
+      renderBoard();
+      renderReviewPanel();
+    };
+  }
+  if ($('rvTabMoves')) {
+    $('rvTabMoves').onclick = () => {
+      G.rvTab = 'moves';
+      renderReviewPanel();
+    };
+  }
+  if ($('rvTabSummary')) {
+    $('rvTabSummary').onclick = () => {
+      G.rvTab = 'summary';
+      renderReviewPanel();
+    };
+  }
+  if ($('rvEvalGraph')) {
+    $('rvEvalGraph').onclick = (ev) => {
+      if (!G.reviewOpen || !G.history.length) return;
+      const rect = $('rvEvalGraph').getBoundingClientRect();
+      if (!rect || !rect.width) return;
+      const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+      const target = Math.round(ratio * G.history.length);
+      setNavIndex(target);
+    };
+  }
+
   // Lock match screen against accidental wheel / touch-drag scrolling during active play
   (function wireMatchScrollLock() {
     const screen = $('screen-game');
@@ -5824,7 +7162,7 @@
       if (!target || typeof target.closest !== 'function') return false;
       if (target.closest('.modal.show, .overlay:not(.hidden) .end-card')) return true;
       if (G.reviewOpen) {
-        if (target.closest('.rv-moves, .rv-reason')) return true;
+        if (target.closest('.rv-moves, .rv-reason, .rv-summary-pane')) return true;
         if ((window.innerWidth || 0) < 960 && target.closest('.stage')) return true;
       }
       return false;

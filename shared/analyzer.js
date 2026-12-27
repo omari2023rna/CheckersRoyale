@@ -1,8 +1,8 @@
 /**
- * Checkers Royale 2.0 — Custom Checkers Move Analyzer
- * Pure checkers evaluation (NO Stockfish / NO chess engine).
+ * Checkers Royale 2.0 — Pure Checkers Move Analyzer & Game Review Engine
+ * ZERO chess engine / ZERO Stockfish / ZERO fabricated lines.
  *
- * Approved classifications ONLY:
+ * Approved classifications ONLY (7 exclusive categories):
  *   Royal       !!!  purple  (#6d28d9 badge / rgba(196,181,253,0.72) square)
  *   Masterpiece !!   gold    (#b45309 badge / rgba(253,224,71,0.58) square)
  *   Excellent   !    green   (#15803d badge / rgba(134,239,172,0.55) square)
@@ -10,10 +10,10 @@
  *   Mistake     ?    orange  (#c2410c badge / rgba(253,186,116,0.62) square)
  *   Blunder     ??   red     (#b91c1c badge / rgba(252,165,165,0.68) square)
  *   Opening     ◇    gray    (#4b5563 badge / rgba(229,231,235,0.55) square)
- *                    — EXCLUSIVE independent classification (Chess.com "Book" principle).
- *                      NEVER combined with any quality rating.
- *                      Matched strictly against the documented 8x8 checkers opening book below
- *                      (continuous move-sequence prefix from initial board only).
+ *                    — INDEPENDENT exclusive classification (rendered with open-book SVG icon).
+ *                      NEVER combined with Excellent/Solid for the same move.
+ *                      Awarded strictly when the continuous opening-book prefix AND board
+ *                      development state qualify AND the move is NOT a Mistake or Blunder.
  */
 (function (root, factory) {
   const engine = (typeof module === 'object' && module.exports)
@@ -35,6 +35,8 @@
       symbol: '!!!',
       color: 'purple',
       badgeBg: '#6d28d9',
+      badgeRing: '#a78bfa',
+      badgeTint: 'rgba(109, 40, 217, 0.18)',
       badgeText: '#ffffff',
       squareBg: 'rgba(196, 181, 253, 0.72)'
     },
@@ -43,6 +45,8 @@
       symbol: '!!',
       color: 'gold',
       badgeBg: '#b45309',
+      badgeRing: '#facc15',
+      badgeTint: 'rgba(234, 179, 8, 0.18)',
       badgeText: '#fef9c3',
       squareBg: 'rgba(253, 224, 71, 0.58)'
     },
@@ -51,6 +55,8 @@
       symbol: '!',
       color: 'green',
       badgeBg: '#15803d',
+      badgeRing: '#4ade80',
+      badgeTint: 'rgba(22, 163, 74, 0.16)',
       badgeText: '#ffffff',
       squareBg: 'rgba(134, 239, 172, 0.55)'
     },
@@ -59,6 +65,8 @@
       symbol: '✓',
       color: 'blue',
       badgeBg: '#1d4ed8',
+      badgeRing: '#60a5fa',
+      badgeTint: 'rgba(37, 99, 235, 0.16)',
       badgeText: '#ffffff',
       squareBg: 'rgba(147, 197, 253, 0.52)'
     },
@@ -67,6 +75,8 @@
       symbol: '?',
       color: 'orange',
       badgeBg: '#c2410c',
+      badgeRing: '#fb923c',
+      badgeTint: 'rgba(234, 88, 12, 0.16)',
       badgeText: '#ffffff',
       squareBg: 'rgba(253, 186, 116, 0.62)'
     },
@@ -75,6 +85,8 @@
       symbol: '??',
       color: 'red',
       badgeBg: '#b91c1c',
+      badgeRing: '#f87171',
+      badgeTint: 'rgba(220, 38, 38, 0.18)',
       badgeText: '#ffffff',
       squareBg: 'rgba(252, 165, 165, 0.68)'
     },
@@ -83,22 +95,20 @@
       symbol: '◇',
       color: 'gray',
       badgeBg: '#4b5563',
-      badgeText: '#ffffff',
+      badgeRing: '#9ca3af',
+      badgeTint: 'rgba(107, 114, 128, 0.18)',
+      badgeText: '#f3f4f6',
       squareBg: 'rgba(229, 231, 235, 0.55)'
     }
   };
 
   const RATING_ORDER = ['Royal', 'Masterpiece', 'Excellent', 'Solid', 'Mistake', 'Blunder', 'Opening'];
+  const CENTER_SQUARES = new Set(['c3', 'd4', 'e3', 'f4', 'c5', 'd6', 'e5', 'f6']);
 
   /**
    * Documented 8x8 Checkers Opening Book (White moves first, a1..h8 dark squares).
-   * Adapted from classic Russian Draughts (Shashki) opening theory — every single ply
-   * is verified legal under Checkers Royale rules (flying kings, forward-first man captures with 4-direction multi-capture continuation).
-   *
-   * Source & Scope Limitation:
-   *   Curated core book of 19 classic named lines (4–10 plies deep), NOT an exhaustive
-   *   master-game database. Once a game deviates from these sequences, subsequent moves
-   *   immediately leave "Opening" and revert to the 6 quality ratings.
+   * Adapted from classic Russian Draughts opening theory — every single ply is legal
+   * under Checkers Royale rules (flying kings, forward-first man captures with 4-dir continuation).
    */
   const OPENING_BOOK = [
     { name: { en: 'City Opening', ar: 'افتتاحية المدينة', es: 'Apertura de la Ciudad', fr: 'Ouverture de la Ville', de: 'Stadteröffnung', pt: 'Abertura da Cidade', ru: 'Городская партия', zh: '城市开局', ja: 'シティ・オープニング', ko: '시티 오프닝' }, moves: ['c3-d4', 'd6-c5', 'b2-c3', 'f6-g5', 'g3-f4', 'g7-f6'] },
@@ -134,11 +144,6 @@
     }
   }
 
-  /**
-   * Check whether move sequence history[0..plyIndex] continuously matches
-   * the checkers opening book from move 1.
-   * Returns { inBook: boolean, name: {ar,en,fr}|null }
-   */
   function lookupOpening(moveNotations, plyIndex) {
     if (!Array.isArray(moveNotations) || plyIndex < 0 || plyIndex >= moveNotations.length) {
       return { inBook: false, name: null };
@@ -154,6 +159,34 @@
     return { inBook: true, name: node.opening };
   }
 
+  function isOpeningBoardState(board, plyIndex) {
+    if (!board || plyIndex > 11) return false;
+    const c = Engine.counts(board);
+    const totalPieces = c.white + c.black;
+    const totalKings = (c.wk || 0) + (c.bk || 0);
+    // Still in opening development: no flying kings yet and most pieces remain on the board.
+    return totalKings === 0 && totalPieces >= 18;
+  }
+
+  function getCapturedSquaresBySide(board, attackingSide) {
+    const moves = Engine.generateMoves(board, attackingSide);
+    const caps = moves.filter(m => m.captures && m.captures.length > 0);
+    const victims = new Set();
+    let maxLen = 0;
+    for (const m of caps) {
+      if (m.captures.length > maxLen) maxLen = m.captures.length;
+      for (const sq of m.captures) {
+        victims.add(Engine.squareName(sq[0], sq[1]));
+      }
+    }
+    return {
+      hasCapture: caps.length > 0,
+      maxLen,
+      victims: Array.from(victims),
+      firstMove: caps.length ? caps[0] : null
+    };
+  }
+
   function hasImmediateThreat(board, oppSide) {
     const oppMoves = Engine.generateMoves(board, oppSide);
     return oppMoves.some(m => m.captures && m.captures.length > 0);
@@ -165,213 +198,314 @@
     return openingName[lang] || openingName.en || openingName.ar || '';
   }
 
-  function reasonText(rating, isOpening, ctx, lang) {
-    const L = lang || 'ar';
-    const opName = getOpeningLabel(ctx && ctx.openingName, L);
-    const M = {
-      ar: {
-        Royal: 'نقلة استثنائية نادرة تصنع فرقاً تكتيكياً حاسماً مقارنةً بجميع البدائل.',
-        Masterpiece: 'نقلة دقيقة وقوية جداً تتفوق بوضوح على البدائل القانونية.',
-        Excellent: 'نقلة ممتازة وقريبة جداً من أفضل خيار متاح على الرقعة.',
-        Solid: 'نقلة سليمة ومتوازنة تحافظ على وضعية جيدة دون أخطاء مؤثرة.',
-        Mistake: 'نقلة خاطئة تفقد أفضلية ملحوظة وتمنح الخصم فرصة أفضل.',
-        Blunder: 'خطأ فادح يؤدي إلى خسارة مادة أو أفضلية كبيرة دون تعويض.',
-        Opening: 'نقلة ضمن تسلسل افتتاحي معروف ومعتمد في لعبة الداما.',
-        forced: ' (نقلة إجبارية وحيدة)',
-        multiCap: ' مع أسر متعدد حاسم',
-        promo: ' مع ترقية إلى ملك طائر'
-      },
-      en: {
-        Royal: 'A rare extraordinary move creating a decisive tactical swing over every alternative.',
-        Masterpiece: 'A very strong, precise move clearly outperforming legal alternatives.',
-        Excellent: 'An excellent move very close to the best available option.',
-        Solid: 'A solid, balanced move keeping a sound position without costly errors.',
-        Mistake: 'A mistake that drops noticeable advantage and improves the opponent’s position.',
-        Blunder: 'A blunder causing major material or positional loss without compensation.',
-        Opening: 'A move matching a recognized, documented checkers opening sequence.',
-        forced: ' (only legal move)',
-        multiCap: ' with a decisive multi-capture',
-        promo: ' with promotion to flying king'
-      },
-      fr: {
-        Royal: 'Un coup exceptionnel et rare créant un avantage tactique décisif.',
-        Masterpiece: 'Un coup très fort et précis surpassant nettement les alternatives.',
-        Excellent: 'Un excellent coup très proche de la meilleure option légale.',
-        Solid: 'Un coup solide maintenant une position saine sans erreur notable.',
-        Mistake: 'Une erreur qui cède un avantage sensible à l’adversaire.',
-        Blunder: 'Une gaffe entraînant une perte matérielle ou stratégique majeure.',
-        Opening: 'Un coup appartenant à une séquence d’ouverture reconnue aux dames.',
-        forced: ' (seul coup légal)',
-        multiCap: ' avec une rafle décisive',
-        promo: ' avec promotion en dame volante'
-      },
-      es: {
-        Royal: 'Una jugada extraordinaria y decisiva frente a todas las alternativas.',
-        Masterpiece: 'Una jugada muy fuerte y precisa que supera claramente a las demás.',
-        Excellent: 'Una jugada excelente, muy cerca de la mejor opción disponible.',
-        Solid: 'Una jugada sólida y equilibrada que mantiene una buena posición.',
-        Mistake: 'Un error que cede ventaja notable y mejora la posición rival.',
-        Blunder: 'Un error grave que pierde material o una gran ventaja.',
-        Opening: 'Una jugada de una secuencia de apertura reconocida.',
-        forced: ' (única jugada legal)',
-        multiCap: ' con una captura múltiple decisiva',
-        promo: ' con coronación a dama volante'
-      },
-      de: {
-        Royal: 'Ein außergewöhnlicher Zug mit entscheidendem taktischem Vorteil.',
-        Masterpiece: 'Ein sehr starker, präziser Zug deutlich vor allen Alternativen.',
-        Excellent: 'Ein ausgezeichneter Zug ganz nah an der besten legalen Option.',
-        Solid: 'Ein solider, ausgewogener Zug ohne spürbare Schwächen.',
-        Mistake: 'Ein Fehler, der dem Gegner einen deutlichen Vorteil gibt.',
-        Blunder: 'Ein grober Fehler mit großem Material- oder Positionsverlust.',
-        Opening: 'Ein Zug aus einer bekannten Eröffnungsfolge.',
-        forced: ' (einziger legaler Zug)',
-        multiCap: ' mit entscheidendem Mehrfachschlag',
-        promo: ' mit Umwandlung zur fliegenden Dame'
-      },
-      pt: {
-        Royal: 'Um lance extraordinário e decisivo sobre todas as alternativas.',
-        Masterpiece: 'Um lance muito forte e preciso, bem superior às alternativas.',
-        Excellent: 'Um lance excelente, muito próximo da melhor opção legal.',
-        Solid: 'Um lance sólido e equilibrado que mantém boa posição.',
-        Mistake: 'Um erro que cede vantagem clara ao adversário.',
-        Blunder: 'Um erro grave com grande perda material ou posicional.',
-        Opening: 'Um lance de uma sequência de abertura reconhecida.',
-        forced: ' (único lance legal)',
-        multiCap: ' com captura múltipla decisiva',
-        promo: ' com promoção a dama voadora'
-      },
-      ru: {
-        Royal: 'Исключительный ход, создающий решающее тактическое преимущество.',
-        Masterpiece: 'Очень сильный и точный ход, заметно лучше альтернатив.',
-        Excellent: 'Отличный ход, максимально близкий к лучшему варианту.',
-        Solid: 'Надёжный, сбалансированный ход без существенных ошибок.',
-        Mistake: 'Ошибка, дающая сопернику заметное преимущество.',
-        Blunder: 'Грубая ошибка с большой потерей материала или позиции.',
-        Opening: 'Ход из признанной дебютной последовательности шашек.',
-        forced: ' (единственный допустимый ход)',
-        multiCap: ' с решающим серийным взятием',
-        promo: ' с превращением в дамку'
-      },
-      zh: {
-        Royal: '极为罕见的决定性战术妙着，远超所有其他走法。',
-        Masterpiece: '非常强力且精准的一步，明显优于其他合法走法。',
-        Excellent: '极佳的一步，非常接近棋盘上的最佳选择。',
-        Solid: '稳健平衡的一步，保持良好局面且无明显失误。',
-        Mistake: '失误，丢掉明显优势并改善了对手的局面。',
-        Blunder: '严重漏着，导致重大子力或局面损失。',
-        Opening: '符合公认跳棋开局理论的走法。',
-        forced: '（唯一合法走法）',
-        multiCap: '，伴随决定性连跳吃子',
-        promo: '，并升变为飞王'
-      },
-      ja: {
-        Royal: 'すべての代替手を圧倒する、極めて稀で決定的な一着です。',
-        Masterpiece: '他の合法手を明確に上回る、非常に強力で正確な一手です。',
-        Excellent: '最善手に非常に近い、優れた一手です。',
-        Solid: '大きなミスなく均衡を保つ、堅実な一手です。',
-        Mistake: '目立つ優位を手放し、相手に好機を与える悪手です。',
-        Blunder: '駒損や大幅な不利につながる重大な失着です。',
-        Opening: '知られたチェッカーの定跡手順に一致する一手です。',
-        forced: '（唯一の合法手）',
-        multiCap: '（決定的な連続取り）',
-        promo: '（フライングキングへの昇格）'
-      },
-      ko: {
-        Royal: '모든 대안을 압도하는 극히 드문 결정적 수입니다.',
-        Masterpiece: '다른 합법 수들보다 뚜렷하게 앞서는 매우 강력하고 정확한 수입니다.',
-        Excellent: '최선의 수에 매우 가까운 훌륭한 수입니다.',
-        Solid: '큰 실수 없이 균형을 유지하는 안정적인 수입니다.',
-        Mistake: '눈에 띄는 우위를 내주고 상대에게 기회를 주는 실수입니다.',
-        Blunder: '큰 기물 손실이나 형세 악화를 부르는 치명적 실책입니다.',
-        Opening: '알려진 체커 오프닝 이론과 일치하는 수입니다.',
-        forced: ' (유일한 합법 수)',
-        multiCap: ' (결정적 연속 잡기)',
-        promo: ' (플라잉 킹 승급)'
+  /**
+   * Compute a real, legal Principal Variation (best continuation line) from `board` for `side`.
+   * Strictly generated by Engine.scoreAllMoves + Engine.applyMove (zero invented moves).
+   */
+  function computeBestLine(board, mover, firstBestMove, maxPlies, depth, perPlyMs) {
+    const line = [];
+    if (!firstBestMove) return line;
+    let curBoard = board;
+    let curSide = mover;
+    const totalPlies = Math.max(1, Math.min(4, maxPlies || 4));
+    for (let i = 0; i < totalPlies; i++) {
+      let chosen = null;
+      if (i === 0) {
+        chosen = firstBestMove;
+      } else {
+        const legal = Engine.generateMoves(curBoard, curSide);
+        if (!legal.length) break;
+        if (legal.length === 1) {
+          chosen = legal[0];
+        } else {
+          const scored = Engine.scoreAllMoves(curBoard, curSide, Math.max(1, depth - 1), perPlyMs || 65);
+          chosen = scored.length ? scored[0].move : null;
+        }
       }
-    };
-    const t = M[L] || M.en;
-    let txt = t[rating] || t.Solid;
-    if (ctx && ctx.forced) txt += t.forced;
-    else if (ctx && ctx.captures >= 2) txt += t.multiCap;
-    else if (ctx && ctx.promote) txt += t.promo;
-    if (isOpening) {
-      const opNote = opName ? `${t.Opening} (${opName})` : t.Opening;
-      txt = `${txt} — ${opNote}`;
+      if (!chosen) break;
+      const nextBoard = Engine.applyMove(curBoard, chosen);
+      line.push({
+        turn: curSide,
+        from: chosen.from.slice(),
+        to: chosen.path[chosen.path.length - 1].slice(),
+        path: chosen.path.map(p => p.slice()),
+        captures: chosen.captures ? chosen.captures.map(c => c.slice()) : [],
+        promote: !!chosen.promote,
+        notation: Engine.formatMoveNotation(chosen),
+        boardBefore: curBoard,
+        boardAfter: nextBoard
+      });
+      curBoard = nextBoard;
+      curSide = -curSide;
+      const c = Engine.counts(curBoard);
+      if (c.white === 0 || c.black === 0) break;
     }
-    return txt;
+    return line;
+  }
+
+  function formatEvalScore(whiteScore) {
+    if (!Number.isFinite(whiteScore)) return '0.0';
+    if (whiteScore >= 50000) return '+WIN';
+    if (whiteScore <= -50000) return '-WIN';
+    const scaled = whiteScore / 100;
+    const rounded = Math.round(scaled * 10) / 10;
+    if (Math.abs(rounded) < 0.05) return '0.0';
+    return (rounded > 0 ? '+' : '') + rounded.toFixed(1);
+  }
+
+  function evalToBarPct(whiteScore) {
+    if (whiteScore >= 50000) return 100;
+    if (whiteScore <= -50000) return 0;
+    return Math.round(50 + 50 * Math.tanh((whiteScore || 0) / 360));
+  }
+
+  function buildExplanation(rating, ctx, lang) {
+    const L = lang || 'en';
+    const opName = getOpeningLabel(ctx && ctx.openingName, L);
+    const played = (ctx && ctx.playedNotation) || '';
+    const best = (ctx && ctx.bestNotation) || '';
+    const destSq = (ctx && ctx.destSq) || '';
+    const capN = (ctx && ctx.captures) || 0;
+    const bestCapN = (ctx && ctx.bestCaptures) || 0;
+    const delta = Math.round((ctx && ctx.delta) || 0);
+    const oppVictim = (ctx && ctx.oppThreatVictims && ctx.oppThreatVictims[0]) || '';
+    const oppCapNot = (ctx && ctx.oppThreatNotation) || '';
+    const savedSq = (ctx && ctx.savedSq) || '';
+    const parts = [];
+
+    if (L === 'ar') {
+      if (rating === 'Opening') {
+        parts.push(opName ? `نقلة افتتاحية معتمدة ضمن «${opName}» وتحافظ على توازن التطور دون أخطاء.` : 'نقلة افتتاحية سليمة تحافظ على بنية القطع وتطورها.');
+        if (ctx.centerControl && destSq) parts.push(`التموضع على ${destSq} يدعم السيطرة على وسط الرقعة.`);
+        else if (capN >= 1) parts.push(`تبادل محسوب يحافظ على استقرار الافتتاحية.`);
+      } else if (rating === 'Royal') {
+        if (capN >= 2) parts.push(`نقلة ملكية نادرة (${played}) نفّذت سلسلة أسر من ${capN} قطع وغيرت موازين المباراة لصالحك.`);
+        else if (ctx.promote) parts.push(`نقلة ملكية حاسمة (${played}) تُرقّي الجندي إلى ملك طائر وتفتح مسيطرة كاملة على الأقطار.`);
+        else if (ctx.bestScore >= 50000) parts.push(`نقلة ملكية فائزة (${played}) تضمن مساراً قسرياً نحو الفوز وتتفوق على جميع البدائل.`);
+        else parts.push(`نقلة ملكية استثنائية (${played}) تصنع تفوقاً تكتيكياً ضخماً (+${Math.round(ctx.gapToSecond || 0)} عن ثاني أفضل بديل).`);
+      } else if (rating === 'Masterpiece') {
+        if (capN >= 2) parts.push(`تحفة تكتيكية (${played}) استغلت سلسلة أسر من ${capN} قطع بتفوق واضح على البدائل.`);
+        else if (ctx.promote) parts.push(`تحفة دقيقة (${played}) أنجزت ترقية مبكرة ومؤثرة إلى ملك طائر.`);
+        else if (ctx.pieceSaved && savedSq) parts.push(`نقلة تحفة (${played}) أنقذت القطعة المهددة على ${savedSq} وقلبت الوضع.`);
+        else parts.push(`نقلة تحفة (${played}) تتفوق بفارق ملموس على جميع النقلات القانونية الأخرى.`);
+      } else if (rating === 'Excellent') {
+        if (ctx.pieceSaved && savedSq) parts.push(`نقلة ممتازة (${played}) أبعدت القطعة المهددة على ${savedSq} وحافظت على تماسك الرقعة.`);
+        else if (ctx.flyingKingMove) parts.push(`مناورة ممتازة بالملك الطائر (${played}) تعزّز الضغط القطري.`);
+        else if (ctx.centerControl && destSq) parts.push(`نقلة ممتازة (${played}) تفرض حضوراً قوياً في المربع المحوري ${destSq}.`);
+        else if (capN === 1) parts.push(`أسر ممتاز ودقيق (${played}) يحافظ على أفضلية الموقف.`);
+        else parts.push(`نقلة ممتازة (${played}) تطابق تقريباً أفضل خيار محسوب في هذا الموقف.`);
+      } else if (rating === 'Solid') {
+        if (ctx.forced) parts.push(capN >= 2 ? `أسر متعدد إجباري (${played}) لـ ${capN} قطع — النقلة القانونية الوحيدة في هذا الموقف.` : (capN === 1 ? `أسر إجباري (${played}) — النقلة القانونية الوحيدة في هذا الموقف.` : `النقلة الوحيدة القانونية (${played}) في هذا الموقف.`));
+        else if (capN === 1) parts.push(`أسر سليم (${played}) يبقي الوضع متوازناً ومستقراً.`);
+        else if (ctx.centerControl && destSq) parts.push(`نقلة سليمة (${played}) تدعم الترابط نحو المربع ${destSq}.`);
+        else parts.push(`نقلة سليمة ومتوازنة (${played}) دون منح الخصم ضربة تكتيكية مباشرة.`);
+      } else if (rating === 'Mistake') {
+        if (ctx.missedMultiCapture && best) parts.push(`فوّتت ${played} فرصة أسر متعدد أقوى (${bestCapN} قطع) عبر ${best}.`);
+        else if (ctx.threatAllowed && oppCapNot) parts.push(`أتاحت ${played} للخصم فرصة أسر عبر ${oppCapNot}${oppVictim ? ` باستهداف ${oppVictim}` : ''}.`);
+        else if (best && best !== played) parts.push(`أفقدت ${played} أفضلية ملموسة (−${(delta / 100).toFixed(1)}). كان الخيار الأفضل هو ${best}.`);
+        else parts.push(`نقلة غير دقيقة (${played}) حسّنت موقف الخصم.`);
+      } else if (rating === 'Blunder') {
+        if (ctx.threatAllowed && oppCapNot) parts.push(`خطأ فادح (${played}): تركت ثغرة تسمح للخصم بتنفيذ ${oppCapNot}${oppVictim ? ` وأخذ القطعة في ${oppVictim}` : ''}.`);
+        else if (ctx.bestScore >= 50000 && ctx.playedScore < 50000 && best) parts.push(`خطأ فادح (${played}) أضاع فوزاً قسرياً كان متاحاً عبر ${best}.`);
+        else if (best && best !== played) parts.push(`خطأ فادح (${played}) كلّف فارقاً كبيراً (−${(delta / 100).toFixed(1)})؛ البديل الأقوى كان ${best}.`);
+        else parts.push(`خطأ فادح (${played}) أدى إلى خسارة مادة أو انهيار في الوضعية.`);
+      }
+
+      if (ctx.threatCreated && rating !== 'Blunder' && rating !== 'Mistake') {
+        parts.push('كما تخلق تهديداً فورياً يتطلب من الخصم رداً دقيقاً.');
+      } else if (ctx.promote && rating !== 'Royal' && rating !== 'Masterpiece') {
+        parts.push('وتُوّجت بترقية الجندي إلى ملك طائر.');
+      }
+      if ((rating === 'Mistake' || rating === 'Blunder') && best && best !== played && !parts.some(p => p.includes(best))) {
+        parts.push(`الأفضل كان ${best}.`);
+      }
+      return parts.join(' ');
+    }
+
+    if (L === 'fr') {
+      if (rating === 'Opening') {
+        parts.push(opName ? `Coup d’ouverture reconnu dans « ${opName} » maintenant un développement sain.` : 'Coup d’ouverture équilibré préparant le développement.');
+        if (ctx.centerControl && destSq) parts.push(`Le contrôle de ${destSq} consolide le centre.`);
+      } else if (rating === 'Royal') {
+        if (capN >= 2) parts.push(`Coup royal rare (${played}) exécutant une rafle de ${capN} pièces qui fait basculer la partie.`);
+        else if (ctx.promote) parts.push(`Coup royal décisif (${played}) couronnant une dame volante très forte.`);
+        else parts.push(`Coup royal exceptionnel (${played}) dominant nettement toutes les alternatives.`);
+      } else if (rating === 'Masterpiece') {
+        if (capN >= 2) parts.push(`Chef-d’œuvre tactique (${played}) avec une rafle de ${capN} pièces.`);
+        else if (ctx.pieceSaved && savedSq) parts.push(`Chef-d’œuvre (${played}) sauvant la pièce menacée en ${savedSq}.`);
+        else parts.push(`Chef-d’œuvre (${played}) nettement supérieur aux autres coups légaux.`);
+      } else if (rating === 'Excellent') {
+        if (ctx.pieceSaved && savedSq) parts.push(`Excellent coup (${played}) mettant la pièce de ${savedSq} à l’abri.`);
+        else if (ctx.flyingKingMove) parts.push(`Excellente manœuvre de dame volante (${played}).`);
+        else if (ctx.centerControl && destSq) parts.push(`Excellent contrôle du centre sur ${destSq} (${played}).`);
+        else parts.push(`Excellent coup (${played}), tout proche du meilleur choix calculé.`);
+      } else if (rating === 'Solid') {
+        if (ctx.forced) parts.push(capN >= 2 ? `Rafle forcée (${played}, ${capN} prises) — seul coup légal dans cette position.` : (capN === 1 ? `Prise forcée (${played}) — seul coup légal dans cette position.` : `Seul coup légal (${played}) dans cette position.`));
+        else if (capN === 1) parts.push(`Prise solide (${played}) conservant l’équilibre.`);
+        else parts.push(`Coup solide (${played}) sans céder de tactique immédiate.`);
+      } else if (rating === 'Mistake') {
+        if (ctx.threatAllowed && oppCapNot) parts.push(`Erreur (${played}) : autorise la prise adverse ${oppCapNot}${oppVictim ? ` sur ${oppVictim}` : ''}.`);
+        else if (best && best !== played) parts.push(`Erreur (${played}) cédant −${(delta / 100).toFixed(1)}. Meilleur coup : ${best}.`);
+        else parts.push(`Imprécision (${played}) améliorant la position adverse.`);
+      } else if (rating === 'Blunder') {
+        if (ctx.threatAllowed && oppCapNot) parts.push(`Gaffe (${played}) : ouvre immédiatement ${oppCapNot}${oppVictim ? ` (capture de ${oppVictim})` : ''}.`);
+        else if (best && best !== played) parts.push(`Gaffe (${played}) perdant −${(delta / 100).toFixed(1)} ; le meilleur choix était ${best}.`);
+        else parts.push(`Gaffe majeure (${played}) causant une perte matérielle décisive.`);
+      }
+      if (ctx.threatCreated && rating !== 'Blunder' && rating !== 'Mistake') {
+        parts.push('Ce coup crée également une menace directe.');
+      }
+      if ((rating === 'Mistake' || rating === 'Blunder') && best && best !== played && !parts.some(p => p.includes(best))) {
+        parts.push(`Meilleur coup : ${best}.`);
+      }
+      return parts.join(' ');
+    }
+
+    // Default / English (and clean readable prose for any locale without bespoke templates)
+    if (rating === 'Opening') {
+      parts.push(opName ? `Recognized opening move in the ${opName}, keeping development sound.` : 'Solid opening move that develops pieces smoothly.');
+      if (ctx.centerControl && destSq) parts.push(`Stepping onto ${destSq} strengthens central control.`);
+      else if (capN >= 1) parts.push(`A theoretical exchange preserving balanced structure.`);
+    } else if (rating === 'Royal') {
+      if (capN >= 2) parts.push(`A rare Royal strike (${played}): a ${capN}-piece capture chain that swings the match decisively.`);
+      else if (ctx.promote) parts.push(`A decisive Royal move (${played}) promoting into a flying king with dominant diagonals.`);
+      else if (ctx.bestScore >= 50000) parts.push(`A winning Royal move (${played}) locking in a forced win over every alternative.`);
+      else parts.push(`An extraordinary Royal move (${played}) outperforming the runner-up by +${((ctx.gapToSecond || 0) / 100).toFixed(1)}.`);
+    } else if (rating === 'Masterpiece') {
+      if (capN >= 2) parts.push(`A Masterpiece (${played}) chaining ${capN} captures with a clear edge over alternatives.`);
+      else if (ctx.promote) parts.push(`A sharp Masterpiece (${played}) earning a decisive flying king promotion.`);
+      else if (ctx.pieceSaved && savedSq) parts.push(`A resourceful Masterpiece (${played}) rescuing the threatened piece on ${savedSq} and taking control.`);
+      else parts.push(`A precise Masterpiece (${played}) clearly outscoring every other legal move.`);
+    } else if (rating === 'Excellent') {
+      if (ctx.pieceSaved && savedSq) parts.push(`Excellent defense (${played}): moved the threatened piece off ${savedSq} to preserve stability.`);
+      else if (ctx.flyingKingMove) parts.push(`Excellent flying king maneuver (${played}) expanding diagonal pressure.`);
+      else if (ctx.centerControl && destSq) parts.push(`Excellent central move (${played}) claiming strong presence on ${destSq}.`);
+      else if (capN === 1) parts.push(`Clean, accurate capture (${played}) maintaining the advantage.`);
+      else parts.push(`Excellent move (${played}), matching the top engine evaluation very closely.`);
+    } else if (rating === 'Solid') {
+      if (ctx.forced) parts.push(capN >= 2 ? `Forced multi-capture (${played}, ${capN} captures) — the only legal move in this position.` : (capN === 1 ? `Forced capture (${played}) — the only legal move in this position.` : `Forced — ${played} was the only legal move in this position.`));
+      else if (capN === 1) parts.push(`A solid capture (${played}) keeping material balanced.`);
+      else if (ctx.centerControl && destSq) parts.push(`A solid step (${played}) reinforcing the key square ${destSq}.`);
+      else parts.push(`A sound, balanced move (${played}) without allowing an immediate tactical shot.`);
+    } else if (rating === 'Mistake') {
+      if (ctx.missedMultiCapture && best) parts.push(`Mistake (${played}): missed a stronger multi-capture (${bestCapN} pieces) starting with ${best}.`);
+      else if (ctx.threatAllowed && oppCapNot) parts.push(`Mistake (${played}): allows the opponent to capture via ${oppCapNot}${oppVictim ? ` targeting ${oppVictim}` : ''}.`);
+      else if (best && best !== played) parts.push(`Mistake (${played}): drops about ${(delta / 100).toFixed(1)} points compared to ${best}.`);
+      else parts.push(`Inaccurate move (${played}) improving the opponent’s position.`);
+    } else if (rating === 'Blunder') {
+      if (ctx.threatAllowed && oppCapNot) parts.push(`Blunder (${played}): hangs material — opponent can immediately play ${oppCapNot}${oppVictim ? ` taking ${oppVictim}` : ''}.`);
+      else if (ctx.bestScore >= 50000 && ctx.playedScore < 50000 && best) parts.push(`Blunder (${played}): throws away a forced win available via ${best}.`);
+      else if (best && best !== played) parts.push(`Blunder (${played}): loses ${(delta / 100).toFixed(1)} points relative to ${best}.`);
+      else parts.push(`Serious blunder (${played}) leading to heavy material or positional loss.`);
+    }
+
+    if (ctx.threatCreated && rating !== 'Blunder' && rating !== 'Mistake') {
+      parts.push('It also creates an immediate tactical threat.');
+    } else if (ctx.promote && rating !== 'Royal' && rating !== 'Masterpiece') {
+      parts.push('The man promotes immediately to a flying king.');
+    }
+    if ((rating === 'Mistake' || rating === 'Blunder') && best && best !== played && !parts.some(p => p.includes(best))) {
+      parts.push(`Better was ${best}.`);
+    }
+    return parts.join(' ');
+  }
+
+  function reasonText(rating, isOpening, ctx, lang) {
+    const merged = Object.assign({}, ctx || {});
+    if (rating === 'Opening' || isOpening) {
+      return buildExplanation('Opening', merged, lang);
+    }
+    return buildExplanation(rating || 'Solid', merged, lang);
   }
 
   /**
-   * Analyze a single completed move record.
-   * moveRec: { moveNumber, turn, from, path, captures, promote, boardBefore, boardAfter, notation? }
-   * options.prefixNotations: array of notations from move 1 up to plyIndex (required for continuous Opening book lookup).
+   * Analyze a single completed move record under pure Checkers Royale rules.
    */
   function analyzeMove(moveRec, plyIndex, opts) {
     const options = opts || {};
     const bBefore = moveRec.boardBefore;
+    const bAfter = moveRec.boardAfter;
     const mover = moveRec.turn;
-    const dest = moveRec.path[moveRec.path.length - 1];
+    const fromSq = moveRec.from.slice();
+    const dest = moveRec.path[moveRec.path.length - 1].slice();
+    const fromName = Engine.squareName(fromSq[0], fromSq[1]);
+    const destSq = Engine.squareName(dest[0], dest[1]);
     const playedNotation = moveRec.notation || Engine.formatMoveNotation(moveRec);
+    const movedPieceBefore = bBefore[fromSq[0]] ? bBefore[fromSq[0]][fromSq[1]] : mover;
+    const isKingMove = Math.abs(movedPieceBefore) === 2;
 
-    // 1. Check strict continuous checkers opening book as independent stage/context metadata
-    //    (NEVER cancels or overrides the real engine quality rating below!)
+    // 1. Check strict continuous opening book + board development state
     const prefix = Array.isArray(options.prefixNotations)
       ? options.prefixNotations
       : (plyIndex === 0 ? [playedNotation] : null);
     const bookHit = prefix ? lookupOpening(prefix, plyIndex) : { inBook: false, name: null };
+    const inOpeningPhase = isOpeningBoardState(bBefore, plyIndex);
 
-    // 2. Always compute real Checkers Royale engine quality evaluation (Royal..Blunder)
+    // 2. Real Checkers Royale engine scoring across all legal moves
     const depth = options.depth || 3;
     const maxMs = options.maxMs || 260;
     const legal = Engine.generateMoves(bBefore, mover);
     const scored = Engine.scoreAllMoves(bBefore, mover, depth, maxMs);
-    if (!scored.length) {
-      return null;
-    }
+    if (!scored.length) return null;
 
     const bestEntry = scored[0];
     const secondEntry = scored.length > 1 ? scored[1] : null;
     let playedEntry = scored.find(s => Engine.movesEqual(s.move, moveRec));
     if (!playedEntry) {
-      const val = Engine.evaluate(moveRec.boardAfter, mover);
-      playedEntry = { move: moveRec, score: val };
+      playedEntry = { move: moveRec, score: Engine.evaluate(bAfter, mover) };
     }
 
     const bestScore = bestEntry.score;
     const playedScore = playedEntry.score;
     const evalBefore = Engine.evaluate(bBefore, mover);
-    const evalAfter = Engine.evaluate(moveRec.boardAfter, mover);
+    const evalAfter = Engine.evaluate(bAfter, mover);
     const evalGain = evalAfter - evalBefore;
-    const delta = bestScore - playedScore; // >= 0 loss relative to best move
+    const delta = bestScore - playedScore;
     const gapToSecond = secondEntry ? (bestScore - secondEntry.score) : 0;
     const forced = legal.length === 1;
     const captures = moveRec.captures ? moveRec.captures.length : 0;
-    const oppThreatAfter = hasImmediateThreat(moveRec.boardAfter, -mover);
+    const bestCaptures = bestEntry.move.captures ? bestEntry.move.captures.length : 0;
     const isBest = Engine.movesEqual(bestEntry.move, moveRec);
 
-    // Calibrated pure-checkers rating scale (man=100, king=205, forced win=±100000)
-    let rating = 'Solid';
+    // 3. Extract concrete board facts (zero guesswork)
+    const oppThreatBefore = getCapturedSquaresBySide(bBefore, -mover);
+    const oppThreatAfter = getCapturedSquaresBySide(bAfter, -mover);
+    const oppThreatAfterFlag = oppThreatAfter.hasCapture;
+    const ownThreatAfter = getCapturedSquaresBySide(bAfter, mover);
+    const savedSq = oppThreatBefore.victims.includes(fromName) && !oppThreatAfter.victims.includes(destSq)
+      ? fromName
+      : (oppThreatBefore.hasCapture && !oppThreatAfterFlag ? oppThreatBefore.victims[0] : '');
+    const pieceSaved = !!savedSq;
+    const threatAllowed = oppThreatAfterFlag && (!oppThreatBefore.hasCapture || oppThreatAfter.maxLen > oppThreatBefore.maxLen || delta >= 35);
+    const oppThreatNotation = oppThreatAfter.firstMove ? Engine.formatMoveNotation(oppThreatAfter.firstMove) : '';
+    const missedMultiCapture = bestCaptures >= 2 && captures < bestCaptures;
+    const dist = Math.max(Math.abs(dest[0] - fromSq[0]), Math.abs(dest[1] - fromSq[1]));
+    const flyingKingMove = isKingMove && dist >= 2;
+    const centerControl = CENTER_SQUARES.has(destSq);
+    const threatCreated = ownThreatAfter.hasCapture && !moveRec.promote;
+
+    // 4. Compute pure engine quality rating (Royal..Blunder)
+    let qualityRating = 'Solid';
     if (forced) {
-      rating = 'Solid';
+      qualityRating = 'Solid';
     } else if (
       delta >= 150 ||
       (bestScore > 50000 && playedScore < 50000) ||
       (playedScore < -50000 && bestScore > -50000) ||
-      (delta >= 115 && oppThreatAfter)
+      (delta >= 115 && oppThreatAfterFlag)
     ) {
-      rating = 'Blunder';
-    } else if (delta >= 55 || (delta >= 40 && oppThreatAfter)) {
-      rating = 'Mistake';
+      qualityRating = 'Blunder';
+    } else if (delta >= 55 || (delta >= 40 && oppThreatAfterFlag)) {
+      qualityRating = 'Mistake';
     } else if (
       isBest &&
       legal.length >= 3 &&
       (
         (bestScore > 50000 && (!secondEntry || secondEntry.score < 50000)) ||
-        (gapToSecond >= 195 && (captures >= 2 || moveRec.promote || (evalGain >= 90 && !oppThreatAfter)))
+        (gapToSecond >= 195 && (captures >= 2 || moveRec.promote || (evalGain >= 90 && !oppThreatAfterFlag)))
       )
     ) {
-      rating = 'Royal';
+      qualityRating = 'Royal';
     } else if (
       isBest &&
       legal.length >= 2 &&
@@ -381,57 +515,127 @@
         (moveRec.promote && gapToSecond >= 60)
       )
     ) {
-      rating = 'Masterpiece';
+      qualityRating = 'Masterpiece';
     } else if (delta <= 8 && legal.length >= 2 && (isBest || gapToSecond <= 20)) {
-      rating = 'Excellent';
-    } else if (delta < 55) {
-      rating = 'Solid';
+      qualityRating = 'Excellent';
+    } else {
+      qualityRating = 'Solid';
     }
 
-    const r = RATINGS[rating];
-    const opR = RATINGS.Opening;
+    // 5. Exclusive Opening classification:
+    //    When move is in the opening book AND board is in opening phase AND move is NOT a Mistake/Blunder,
+    //    it is rated SOLELY "Opening" (never combined with Excellent or Solid!).
+    const qualifiesOpening = !!bookHit.inBook && inOpeningPhase && qualityRating !== 'Mistake' && qualityRating !== 'Blunder';
+    const finalRating = qualifiesOpening ? 'Opening' : qualityRating;
+    const r = RATINGS[finalRating];
     const bestNotation = Engine.formatMoveNotation(bestEntry.move);
-    const isOpening = !!bookHit.inBook;
-    const openingName = isOpening ? bookHit.name : null;
-    const ctx = { forced, captures, promote: !!moveRec.promote, openingName };
+    const openingName = bookHit.inBook ? bookHit.name : null;
+
+    // 6. Compute real legal PV bestLine for step-through (up to 4 plies)
+    const shouldComputeLine = options.withBestLine !== false;
+    const bestLine = shouldComputeLine
+      ? computeBestLine(bBefore, mover, bestEntry.move, 4, depth, 50)
+      : [];
+
+    const whiteEvalBefore = mover === 1 ? Math.round(evalBefore) : Math.round(-evalBefore);
+    const whiteEvalAfter = mover === 1 ? Math.round(evalAfter) : Math.round(-evalAfter);
+    const whitePlayedScore = mover === 1 ? Math.round(playedScore) : Math.round(-playedScore);
+    const whiteBestScore = mover === 1 ? Math.round(bestScore) : Math.round(-bestScore);
+
+    const ctx = {
+      forced,
+      captures,
+      bestCaptures,
+      promote: !!moveRec.promote,
+      openingName,
+      playedNotation,
+      bestNotation,
+      fromSq: fromName,
+      destSq,
+      delta: Math.round(delta),
+      gapToSecond: Math.round(gapToSecond),
+      bestScore: Math.round(bestScore),
+      playedScore: Math.round(playedScore),
+      pieceSaved,
+      savedSq,
+      threatAllowed,
+      threatCreated,
+      oppThreatNotation,
+      oppThreatVictims: oppThreatAfter.victims,
+      missedMultiCapture,
+      flyingKingMove,
+      centerControl
+    };
 
     return {
       moveIndex: plyIndex,
       turn: mover,
-      dest: dest.slice(),
+      from: fromSq,
+      dest,
       rating: r.key,
+      qualityRating,
       symbol: r.symbol,
       color: r.color,
       badgeBg: r.badgeBg,
+      badgeRing: r.badgeRing,
+      badgeTint: r.badgeTint,
       badgeText: r.badgeText,
       squareBg: r.squareBg,
-      isOpening,
+      isOpening: qualifiesOpening,
+      inBook: !!bookHit.inBook,
       openingName,
-      openingMeta: isOpening ? {
+      openingMeta: qualifiesOpening ? {
         key: 'Opening',
-        symbol: opR.symbol,
-        color: opR.color,
-        badgeBg: opR.badgeBg,
-        badgeText: opR.badgeText,
-        squareBg: opR.squareBg
+        symbol: RATINGS.Opening.symbol,
+        color: RATINGS.Opening.color,
+        badgeBg: RATINGS.Opening.badgeBg,
+        badgeRing: RATINGS.Opening.badgeRing,
+        badgeTint: RATINGS.Opening.badgeTint,
+        badgeText: RATINGS.Opening.badgeText,
+        squareBg: RATINGS.Opening.squareBg
       } : null,
       score: Math.round(playedScore),
       bestScore: Math.round(bestScore),
+      whiteEvalBefore,
+      whiteEvalAfter,
+      whitePlayedScore,
+      whiteBestScore,
       evalBefore: Math.round(evalBefore),
       evalAfter: Math.round(evalAfter),
       evalGain: Math.round(evalGain),
       delta: Math.round(delta),
       gapToSecond: Math.round(gapToSecond),
       forced,
+      isBest,
+      captures,
+      bestCaptures,
+      promote: !!moveRec.promote,
+      pieceSaved,
+      threatAllowed,
+      threatCreated,
+      oppThreatNotation,
+      oppThreatVictims: oppThreatAfter.victims,
+      missedMultiCapture,
+      flyingKingMove,
+      centerControl,
       playedNotation,
       bestNotation,
-      reason: reasonText(rating, isOpening, ctx, options.lang),
-      reasonKey: { rating, isOpening, forced, captures, promote: !!moveRec.promote, openingName }
+      bestMove: {
+        from: bestEntry.move.from.slice(),
+        to: bestEntry.move.path[bestEntry.move.path.length - 1].slice(),
+        path: bestEntry.move.path.map(p => p.slice()),
+        captures: bestEntry.move.captures ? bestEntry.move.captures.map(c => c.slice()) : [],
+        promote: !!bestEntry.move.promote,
+        notation: bestNotation
+      },
+      bestLine,
+      reason: buildExplanation(finalRating, ctx, options.lang),
+      reasonKey: ctx
     };
   }
 
   function summarizeAnalyses(list) {
-    const counts = {
+    const emptyCounts = () => ({
       Royal: 0,
       Masterpiece: 0,
       Excellent: 0,
@@ -439,28 +643,255 @@
       Mistake: 0,
       Blunder: 0,
       Opening: 0
-    };
+    });
+    const counts = emptyCounts();
     const bySide = {
-      white: { ...counts },
-      black: { ...counts }
+      white: emptyCounts(),
+      black: emptyCounts()
     };
+    const sideLoss = { white: 0, black: 0 };
+    const sideCount = { white: 0, black: 0 };
+    const sideBest = { white: 0, black: 0 };
+    const keyMoments = [];
+    const evalCurve = [];
+    const sideMoves = { white: [], black: [] };
+
     for (const a of list) {
       if (!a) continue;
-      // Count quality rating AND independently count Opening stage tag when present
-      if (counts[a.rating] !== undefined && a.rating !== 'Opening') counts[a.rating]++;
-      const s = a.turn === 1 ? bySide.white : bySide.black;
-      if (s[a.rating] !== undefined && a.rating !== 'Opening') s[a.rating]++;
-      if (a.isOpening || a.rating === 'Opening') {
-        counts.Opening++;
-        s.Opening++;
+      // Count each move EXACTLY ONCE under its exclusive final rating
+      if (counts[a.rating] !== undefined) counts[a.rating]++;
+      const sideKey = a.turn === 1 ? 'white' : 'black';
+      if (bySide[sideKey][a.rating] !== undefined) bySide[sideKey][a.rating]++;
+      sideMoves[sideKey].push(a);
+
+      if (!a.forced && a.rating !== 'Opening') {
+        sideLoss[sideKey] += Math.min(300, Math.max(0, a.delta || 0));
+        sideCount[sideKey]++;
+      }
+      if (a.isBest) sideBest[sideKey]++;
+
+      const clampedEval = Number.isFinite(a.whitePlayedScore) ? a.whitePlayedScore : (a.whiteEvalAfter || 0);
+      evalCurve.push({
+        moveIndex: a.moveIndex,
+        turn: a.turn,
+        whiteScore: clampedEval,
+        barPct: evalToBarPct(clampedEval),
+        rating: a.rating
+      });
+
+      const swing = Math.abs(a.evalGain || 0) + Math.max(0, a.delta || 0);
+      if (
+        a.rating === 'Royal' ||
+        a.rating === 'Masterpiece' ||
+        a.rating === 'Blunder' ||
+        a.rating === 'Mistake' ||
+        a.captures >= 2 ||
+        a.promote
+      ) {
+        keyMoments.push({
+          moveIndex: a.moveIndex,
+          turn: a.turn,
+          notation: a.playedNotation,
+          bestNotation: a.bestNotation,
+          rating: a.rating,
+          symbol: a.symbol,
+          badgeBg: a.badgeBg,
+          delta: a.delta,
+          swing
+        });
       }
     }
-    return { total: counts, bySide };
+
+    keyMoments.sort((x, y) => {
+      const rank = { Blunder: 5, Royal: 5, Masterpiece: 4, Mistake: 3, Excellent: 2, Solid: 1, Opening: 0 };
+      const diff = (rank[y.rating] || 0) - (rank[x.rating] || 0);
+      return diff !== 0 ? diff : (y.swing - x.swing);
+    });
+
+    const calcAccuracy = (key) => {
+      if (!sideCount[key]) return null;
+      const avg = sideLoss[key] / sideCount[key];
+      return Math.max(0, Math.min(100, Math.round(100 * Math.exp(-avg / 105))));
+    };
+
+    const buildSideDetails = (key) => {
+      const arr = sideMoves[key];
+      const bestRank = { Royal: 5, Masterpiece: 4, Excellent: 3, Solid: 1, Opening: 0, Mistake: -1, Blunder: -2 };
+      const bestMovesList = arr
+        .filter(a => a.rating === 'Royal' || a.rating === 'Masterpiece' || a.rating === 'Excellent' || (a.isBest && a.rating !== 'Opening'))
+        .slice()
+        .sort((x, y) => {
+          const rDiff = (bestRank[y.rating] || 0) - (bestRank[x.rating] || 0);
+          if (rDiff !== 0) return rDiff;
+          return (y.evalGain || 0) - (x.evalGain || 0);
+        })
+        .slice(0, 3)
+        .map(a => ({
+          moveIndex: a.moveIndex,
+          turn: a.turn,
+          notation: a.playedNotation,
+          rating: a.rating,
+          symbol: a.symbol,
+          badgeBg: a.badgeBg,
+          delta: a.delta,
+          evalGain: a.evalGain
+        }));
+
+      const worstMovesList = arr
+        .filter(a => a.rating === 'Blunder' || a.rating === 'Mistake')
+        .slice()
+        .sort((x, y) => {
+          const rDiff = (y.rating === 'Blunder' ? 2 : 1) - (x.rating === 'Blunder' ? 2 : 1);
+          if (rDiff !== 0) return rDiff;
+          return (y.delta || 0) - (x.delta || 0);
+        })
+        .slice(0, 3)
+        .map(a => ({
+          moveIndex: a.moveIndex,
+          turn: a.turn,
+          notation: a.playedNotation,
+          bestNotation: a.bestNotation,
+          rating: a.rating,
+          symbol: a.symbol,
+          badgeBg: a.badgeBg,
+          delta: a.delta
+        }));
+
+      return {
+        moveCount: arr.length,
+        scoredCount: sideCount[key],
+        bestMovesCount: sideBest[key],
+        counts: bySide[key],
+        avgLoss: sideCount[key] ? Math.round(sideLoss[key] / sideCount[key]) : 0,
+        accuracy: calcAccuracy(key),
+        bestMovesList,
+        worstMovesList
+      };
+    };
+
+    return {
+      total: counts,
+      bySide,
+      perSide: {
+        white: buildSideDetails('white'),
+        black: buildSideDetails('black')
+      },
+      avgLoss: {
+        white: sideCount.white ? Math.round(sideLoss.white / sideCount.white) : 0,
+        black: sideCount.black ? Math.round(sideLoss.black / sideCount.black) : 0
+      },
+      accuracy: {
+        white: calcAccuracy('white'),
+        black: calcAccuracy('black')
+      },
+      bestMoves: sideBest,
+      evalCurve,
+      keyMoments: keyMoments.slice(0, 6)
+    };
   }
 
   /**
-   * Non-blocking progressive analysis runner (browser & Node friendly).
+   * Evaluate any arbitrary sandbox board position for the current side to move.
    */
+  function evaluatePosition(board, turn, opts) {
+    const options = opts || {};
+    const depth = options.depth || 2;
+    const maxMs = options.maxMs || 140;
+    const legal = Engine.generateMoves(board, turn);
+    const whiteEval = Math.round(Engine.evaluate(board, 1));
+    if (!legal.length) {
+      return {
+        turn,
+        legalCount: 0,
+        whiteEval: turn === 1 ? -100000 : 100000,
+        bestMove: null,
+        bestNotation: null,
+        bestLine: [],
+        threats: getCapturedSquaresBySide(board, turn),
+        oppThreats: getCapturedSquaresBySide(board, -turn),
+        hasPromotionMove: false,
+        gameOver: true
+      };
+    }
+    const scored = Engine.scoreAllMoves(board, turn, depth, maxMs);
+    const bestEntry = scored[0] || { move: legal[0], score: Engine.evaluate(Engine.applyMove(board, legal[0]), turn) };
+    const whiteBestScore = turn === 1 ? Math.round(bestEntry.score) : Math.round(-bestEntry.score);
+    const bestMoveObj = {
+      from: bestEntry.move.from.slice(),
+      to: bestEntry.move.path[bestEntry.move.path.length - 1].slice(),
+      path: bestEntry.move.path.map(p => p.slice()),
+      captures: bestEntry.move.captures ? bestEntry.move.captures.map(c => c.slice()) : [],
+      promote: !!bestEntry.move.promote,
+      notation: Engine.formatMoveNotation(bestEntry.move)
+    };
+    const bestLine = computeBestLine(board, turn, bestEntry.move, 4, depth, 45);
+    const hasPromotionMove = legal.some(m => !!m.promote);
+    return {
+      turn,
+      legalCount: legal.length,
+      whiteEval: Number.isFinite(whiteBestScore) ? whiteBestScore : whiteEval,
+      bestMove: bestMoveObj,
+      bestNotation: bestMoveObj.notation,
+      bestLine,
+      threats: getCapturedSquaresBySide(board, turn),
+      oppThreats: getCapturedSquaresBySide(board, -turn),
+      hasPromotionMove,
+      gameOver: false
+    };
+  }
+
+  /**
+   * Analyze an experimental sandbox move played from boardBefore -> boardAfter.
+   * Uses pure Checkers Royale engine evaluation with zero mutation of match history.
+   */
+  function analyzeSandboxMove(boardBefore, mover, moveRec, boardAfter, opts) {
+    const options = opts || {};
+    const depth = options.depth || 2;
+    const maxMs = options.maxMs || 150;
+    const lang = options.lang || 'en';
+    const rec = {
+      turn: mover,
+      from: moveRec.from.slice(),
+      path: moveRec.path.map(p => p.slice()),
+      captures: moveRec.captures ? moveRec.captures.map(c => c.slice()) : [],
+      promote: !!moveRec.promote,
+      notation: moveRec.notation || Engine.formatMoveNotation(moveRec),
+      boardBefore,
+      boardAfter
+    };
+    // Analyze the played move itself (no opening-book masking in sandbox so user sees true quality!)
+    const moveAna = analyzeMove(rec, 99, {
+      depth,
+      maxMs,
+      lang,
+      prefixNotations: null,
+      withBestLine: false
+    });
+    // Analyze resulting position for the NEXT player (best reply, threats, promotions, PV line)
+    const nextTurn = -mover;
+    const nextPos = evaluatePosition(boardAfter, nextTurn, { depth, maxMs: 120 });
+    const ownThreatAfter = getCapturedSquaresBySide(boardAfter, mover);
+    const hasPromoOpportunity = nextPos.hasPromotionMove || Engine.generateMoves(boardAfter, mover).some(m => !!m.promote);
+    return {
+      move: moveAna,
+      nextPos,
+      mover,
+      nextTurn,
+      whiteEvalAfter: nextPos.whiteEval,
+      whiteEvalBefore: moveAna ? moveAna.whiteEvalBefore : Math.round(Engine.evaluate(boardBefore, 1)),
+      moverEvalDelta: moveAna ? Math.round(moveAna.evalGain) : 0,
+      deltaFromBest: moveAna ? Math.round(moveAna.delta) : 0,
+      bestAlternative: moveAna ? moveAna.bestMove : null,
+      bestReply: nextPos.bestMove,
+      bestLine: nextPos.bestLine,
+      ownCapturesAvailable: ownThreatAfter.hasCapture ? ownThreatAfter.maxLen : 0,
+      oppCapturesAvailable: nextPos.threats.hasCapture ? nextPos.threats.maxLen : 0,
+      promotionAchieved: !!rec.promote,
+      promotionOpportunity: hasPromoOpportunity,
+      gameOver: nextPos.gameOver
+    };
+  }
+
   function analyzeGameAsync(history, opts, onProgress, onDone) {
     const options = opts || {};
     const token = options.token;
@@ -478,24 +909,25 @@
       }
       const rec = history[idx];
       const prefixKey = prefixNotations.slice(0, idx + 1).join(',');
-      const cacheKey = 'v3|' + prefixKey + '|' + Engine.posKey(rec.boardBefore, rec.turn);
+      const cacheKey = 'v4|' + prefixKey + '|' + Engine.posKey(rec.boardBefore, rec.turn);
       let entry = cache.get(cacheKey);
       if (!entry) {
         entry = analyzeMove(rec, idx, {
           depth: options.depth || 3,
           maxMs: options.maxMs || 220,
-          lang: options.lang || 'ar',
-          prefixNotations
+          lang: options.lang || 'en',
+          prefixNotations,
+          withBestLine: options.withBestLine !== false
         });
         if (entry) cache.set(cacheKey, entry);
       }
       results[idx] = entry;
       if (onProgress) onProgress(idx, entry, results);
       idx++;
-      setTimeout(step, 24);
+      setTimeout(step, 20);
     }
 
-    setTimeout(step, 16);
+    setTimeout(step, 12);
   }
 
   return {
@@ -503,6 +935,12 @@
     RATING_ORDER,
     OPENING_BOOK,
     lookupOpening,
+    isOpeningBoardState,
+    formatEvalScore,
+    evalToBarPct,
+    computeBestLine,
+    evaluatePosition,
+    analyzeSandboxMove,
     reasonText,
     analyzeMove,
     summarizeAnalyses,

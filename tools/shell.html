@@ -31,6 +31,7 @@
 
         <div class="board-wrap">
           <div class="board" id="board" role="group" aria-label="Checkers Board"></div>
+          <svg class="rv-arrow-svg" id="rvArrowSvg" viewBox="0 0 800 800" aria-hidden="true"></svg>
           <div class="coords" id="coords" aria-hidden="true"></div>
           <div class="overlay hidden" id="overlay">
             <div class="end-card">
@@ -73,23 +74,61 @@
       <!-- Post-game Game Review Panel -->
       <aside class="review-panel" id="reviewPanel" aria-label="Review">
         <div class="rv-head">
-          <h3 data-m="reviewTitle"></h3>
+          <div class="rv-head-title">
+            <h3 data-m="reviewTitle"></h3>
+            <span class="rv-eval-readout" id="rvEvalReadout">0.0</span>
+          </div>
           <button type="button" class="mini-btn" id="rvCloseBtn" data-m="close"></button>
         </div>
         <div class="rv-result-banner" id="rvResultBanner">
           <strong id="rvResultTitle"></strong>
           <span id="rvResultSub"></span>
         </div>
+        <div class="rv-eval-label" id="rvEvalLabel"></div>
+        <div class="rv-eval-wrap" id="rvEvalWrap">
+          <svg class="rv-eval-svg" id="rvEvalGraph" viewBox="0 0 320 64" preserveAspectRatio="none" role="img" aria-label="Evaluation graph"></svg>
+        </div>
         <div class="rv-nav">
-          <button type="button" id="rvFirst" title="⏮">⏮</button>
+          <button type="button" id="rvFirst" title="First" aria-label="First">⏮</button>
           <button type="button" id="rvBack" data-m="navBack"></button>
+          <button type="button" id="rvPlayBtn" title="Play" aria-label="Play">▶</button>
           <button type="button" id="rvFwd" data-m="navForward"></button>
-          <button type="button" id="rvLast" title="⏭">⏭</button>
+          <button type="button" id="rvLast" title="Last" aria-label="Last">⏭</button>
+        </div>
+        <div class="rv-line-bar" id="rvLineBar">
+          <button type="button" class="mini-btn" id="rvBestBtn"></button>
+          <button type="button" class="mini-btn" id="rvLineBtn"></button>
+          <button type="button" class="mini-btn teal" id="rvSandboxToggle"></button>
+          <button type="button" class="mini-btn pri" id="rvReturnOrigBtn" hidden></button>
+        </div>
+        <div class="rv-sb-bar" id="rvSandboxBar" hidden>
+          <div class="rv-sb-top">
+            <span class="rv-sb-turn" id="rvSbTurnPill"></span>
+            <span class="rv-sb-plies" id="rvSbPlies"></span>
+          </div>
+          <div class="rv-sb-controls">
+            <button type="button" class="mini-btn" id="rvSbUndo" disabled></button>
+            <button type="button" class="mini-btn" id="rvSbRedo" disabled></button>
+            <button type="button" class="mini-btn" id="rvSbBestBtn"></button>
+            <button type="button" class="mini-btn" id="rvSbLineBtn"></button>
+            <button type="button" class="mini-btn pri" id="rvSbReset"></button>
+          </div>
+          <div class="rv-sb-legend" id="rvSbLegend"></div>
+          <div class="rv-sb-compare" id="rvSbCompare" hidden></div>
         </div>
         <div class="m-sub" id="rvProgress"></div>
-        <div class="rv-summary" id="rvSummary"></div>
         <div class="rv-reason" id="rvReason"></div>
+        <div class="rv-tabs" role="tablist">
+          <button type="button" class="rv-tab active" id="rvTabMoves" role="tab" aria-selected="true"></button>
+          <button type="button" class="rv-tab" id="rvTabSummary" role="tab" aria-selected="false"></button>
+        </div>
         <div class="rv-moves" id="rvMoves"></div>
+        <div class="rv-summary-pane" id="rvSummaryPane" hidden>
+          <div class="rv-side-stats" id="rvSideStats"></div>
+          <div class="rv-moments-title" id="rvMatchTotalLabel"></div>
+          <div class="rv-summary" id="rvSummary"></div>
+          <div class="rv-moments" id="rvKeyMoments"></div>
+        </div>
       </aside>
     </div>
   </section>
@@ -398,8 +437,8 @@
 
           <!-- Navigate to Dedicated Top 100 Global Leaderboard Screen -->
           <div class="m-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-              <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+              <div style="min-width:0;flex:1 1 160px">
                 <h3 class="section-title" data-m="leaderboardBtn"></h3>
                 <div class="m-sub" data-m="leaderboardSub"></div>
               </div>
@@ -705,7 +744,7 @@
 
           <!-- Friends Section inside Account (Current accepted friends + Add Friends button ONLY — no search or suggestions here!) -->
           <div class="m-card" id="friendsSectionCard">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
               <h3 class="section-title" data-m="friendsBtn"></h3>
               <button type="button" class="mini-btn pri" id="btnOpenAddFriend" data-m="addFriendsBtn"></button>
             </div>

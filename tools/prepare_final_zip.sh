@@ -14,7 +14,7 @@ if os.path.exists(out_zip):
 
 exclude_dirs = {
     "node_modules", ".git", ".aistudio", "data", "backup",
-    "dist_windows", "build_android", "__pycache__"
+    "dist_windows", "dist_linux", "dist_mac", "build_android", "__pycache__"
 }
 exclude_files = {
     ".env",
@@ -23,9 +23,12 @@ exclude_files = {
     "CheckersRoyale_2_0_project.zip",
     "CheckersRoyale.apk",
     "CheckersRoyale.exe",
+    "CheckersRoyale-2.0-x64.AppImage",
+    "CheckersRoyale-2.0.dmg",
+    "CheckersRoyale-2.0-unsigned.ipa",
     "tests/results_2_00.json",
 }
-exclude_exts = {".keystore", ".jks", ".sqlite", ".sqlite-wal", ".sqlite-shm", ".db", ".log"}
+exclude_exts = {".keystore", ".jks", ".sqlite", ".sqlite-wal", ".sqlite-shm", ".db", ".log", ".dmg", ".appimage", ".ipa"}
 
 count = 0
 with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
@@ -36,6 +39,8 @@ with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslev
             d for d in dirs
             if d not in exclude_dirs
             and not (rel_root == "windows" and d == "assets")
+            and not (rel_root == "ios" and d == "build")
+            and not (rel_root == "ios/CheckersRoyale" and d == "www")
         )
         for fname in sorted(files):
             rel_path = fname if rel_root == "." else f"{rel_root}/{fname}"
