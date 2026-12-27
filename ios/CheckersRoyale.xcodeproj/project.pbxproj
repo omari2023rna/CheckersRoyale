@@ -228,6 +228,27 @@
 		};
 /* End XCBuildConfiguration section */
 
+/* Begin XCConfigurationList section */
+		CR0000000000000000000070 /* Build configuration list for PBXNativeTarget "CheckersRoyale" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CR0000000000000000000092 /* Debug */,
+				CR0000000000000000000093 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CR0000000000000000000071 /* Build configuration list for PBXProject "CheckersRoyale" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CR0000000000000000000090 /* Debug */,
+				CR0000000000000000000091 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
 	};
 	rootObject = CR0000000000000000000080 /* Project object */;
 }
