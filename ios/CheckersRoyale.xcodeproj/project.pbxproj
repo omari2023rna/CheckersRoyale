@@ -150,7 +150,7 @@
 
 /* Begin XCBuildConfiguration section */
 		CR0000000000000000000090 /* Debug */ = {
-			isa = PBXBuildConfiguration;
+			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
@@ -167,7 +167,7 @@
 			name = Debug;
 		};
 		CR0000000000000000000091 /* Release */ = {
-			isa = PBXBuildConfiguration;
+			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
@@ -184,7 +184,7 @@
 			name = Release;
 		};
 		CR0000000000000000000092 /* Debug */ = {
-			isa = PBXBuildConfiguration;
+			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGNING_ALLOWED = NO;
@@ -207,7 +207,7 @@
 			name = Debug;
 		};
 		CR0000000000000000000093 /* Release */ = {
-			isa = PBXBuildConfiguration;
+			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGNING_ALLOWED = NO;
