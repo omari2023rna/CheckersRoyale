@@ -1,0 +1,4 @@
+{
+  "apiBase": "https://checkers-royale-server.YOUR_SUBDOMAIN.workers.dev",
+  "note": "Public HTTPS server URL only. NEVER place API tokens, secrets, or keystore passwords here."
+}

@@ -1,0 +1,51 @@
+{
+ "easy": {
+  "viol": [],
+  "aiMoves": 183,
+  "humanSteps": 186,
+  "multi": 3,
+  "ended": 10,
+  "guard": 0
+ },
+ "normal": {
+  "viol": [],
+  "aiMoves": 164,
+  "humanSteps": 164,
+  "multi": 0,
+  "ended": 8,
+  "guard": 0
+ },
+ "hard": {
+  "viol": [],
+  "aiMoves": 111,
+  "humanSteps": 113,
+  "multi": 2,
+  "ended": 5,
+  "guard": 0
+ },
+ "veryhard": {
+  "viol": [],
+  "aiMoves": 56,
+  "humanSteps": 56,
+  "multi": 0,
+  "ended": 3,
+  "guard": 0
+ },
+ "extreme": {
+  "viol": [],
+  "aiMoves": 44,
+  "humanSteps": 45,
+  "multi": 1,
+  "ended": 2,
+  "guard": 0
+ },
+ "legendary": {
+  "viol": [],
+  "aiMoves": 41,
+  "humanSteps": 41,
+  "multi": 0,
+  "ended": 2,
+  "guard": 0
+ },
+ "errors": []
+}

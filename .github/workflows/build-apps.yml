@@ -1,0 +1,175 @@
+name: Checkers Royale 2.0 — Build APK, Windows x64 EXE & Deploy Cloudflare
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_base:
+        description: "Public HTTPS Cloudflare Worker URL (e.g. https://checkers-royale-server.SUBDOMAIN.workers.dev)"
+        required: true
+        type: string
+      deploy_cloudflare:
+        description: "Also run D1 migrations & deploy Cloudflare Worker?"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Run Core & Cloudflare Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: npm ci || npm install
+      - run: python3 tools/build_html.py
+      - run: node tests/verify_2_00.mjs
+      - run: node cloudflare/tests/verify_cloudflare.mjs
+      - name: Check live Cloudflare Worker registration flow compatibility
+        if: ${{ inputs.deploy_cloudflare != true }}
+        env:
+          CHECK_API_BASE: ${{ inputs.api_base }}
+        run: |
+          node -e '
+            const base = (process.env.CHECK_API_BASE || "").trim().replace(/\/$/, "");
+            if (!base) process.exit(0);
+            fetch(base + "/api/health", { signal: AbortSignal.timeout(8000) })
+              .then(r => r.json())
+              .then(d => {
+                if (d && d.registrationFlow !== "placement-then-country") {
+                  console.log("::warning title=Outdated Cloudflare Worker::Live server at " + base + " does not report registrationFlow=placement-then-country. Re-run this workflow with deploy_cloudflare=true so signup works without premature COUNTRY_REQUIRED errors.");
+                } else {
+                  console.log("Live server supports placement-then-country registration flow.");
+                }
+              })
+              .catch(e => {
+                console.log("::warning title=Health Check Skipped::Could not reach " + base + "/api/health (" + (e && e.message || e) + "). Verify the Worker is deployed with deploy_cloudflare=true.");
+              });
+          '
+
+  deploy-cloudflare:
+    name: Deploy Cloudflare Worker + D1
+    needs: verify
+    if: ${{ inputs.deploy_cloudflare == true }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Wrangler
+        working-directory: cloudflare
+        run: npm install
+      - name: Apply D1 Migrations (remote)
+        working-directory: cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler d1 migrations apply checkers-royale-db --remote
+      - name: Deploy Worker
+        working-directory: cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy
+
+  build-android:
+    name: Build Android APK
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Setup Android Build Tools
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;35.0.0"
+          echo "SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+      - name: Build HTML bundle with production HTTPS server URL
+        env:
+          CR_API_BASE: ${{ inputs.api_base }}
+        run: python3 tools/build_html.py
+      - name: Package & Sign APK
+        env:
+          CR_KEYSTORE_PASS: ${{ secrets.CR_KEYSTORE_PASS }}
+          CR_KEY_ALIAS: ${{ secrets.CR_KEY_ALIAS }}
+        run: |
+          SDK_ROOT="${SDK_ROOT:-${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}}"
+          ANDROID_JAR="$SDK_ROOT/platforms/android-34/android.jar"
+          BUILD_TOOLS="$SDK_ROOT/build-tools/35.0.0"
+          java -version
+          javac -version
+          "$BUILD_TOOLS/d8" --version
+          if [ -n "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then
+            echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            export CR_KEYSTORE="$RUNNER_TEMP/release.keystore"
+          fi
+          rm -rf build_android
+          mkdir -p build_android/classes build_android/gen build_android/dex
+          "$BUILD_TOOLS/aapt" package -f -m -J build_android/gen -M app/src/main/AndroidManifest.xml -S app/src/main/res -I "$ANDROID_JAR"
+          javac --release 11 -cp "$ANDROID_JAR" -d build_android/classes \
+            build_android/gen/com/checkersroyale/app/R.java \
+            app/src/main/java/com/checkersroyale/app/MainActivity.java
+          find build_android/classes -name '*.class' -print0 | xargs -0 "$BUILD_TOOLS/d8" --release --min-api 24 --output build_android/dex --lib "$ANDROID_JAR"
+          "$BUILD_TOOLS/aapt" package -f -M app/src/main/AndroidManifest.xml -S app/src/main/res -A app/src/main/assets \
+            -I "$ANDROID_JAR" -F build_android/unsigned.apk
+          (cd build_android/dex && zip -uj ../unsigned.apk classes*.dex)
+          "$BUILD_TOOLS/zipalign" -f 4 build_android/unsigned.apk build_android/aligned.apk
+          if [ -n "${CR_KEYSTORE:-}" ] && [ -f "$CR_KEYSTORE" ]; then
+            "$BUILD_TOOLS/apksigner" sign --ks "$CR_KEYSTORE" --ks-pass "env:CR_KEYSTORE_PASS" \
+              --ks-key-alias "${CR_KEY_ALIAS:-checkersroyale}" --out CheckersRoyale.apk build_android/aligned.apk
+            "$BUILD_TOOLS/apksigner" verify --verbose CheckersRoyale.apk
+            echo "ARTIFACT=CheckersRoyale.apk" >> "$GITHUB_ENV"
+          else
+            cp build_android/aligned.apk CheckersRoyale-unsigned.apk
+            echo "ARTIFACT=CheckersRoyale-unsigned.apk" >> "$GITHUB_ENV"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CheckersRoyale-Android-APK
+          path: ${{ env.ARTIFACT }}
+
+  build-windows:
+    name: Build Windows 10/11 x64 EXE
+    needs: verify
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build HTML bundle with production HTTPS server URL
+        env:
+          CR_API_BASE: ${{ inputs.api_base }}
+        run: python tools/build_html.py
+      - name: Install Windows wrapper deps & build portable x64 EXE
+        working-directory: windows
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "icon.ico")) { throw "Missing windows/icon.ico required for EXE and taskbar icon" }
+          $icoLen = (Get-Item "icon.ico").Length
+          Write-Host "Using windows/icon.ico ($icoLen bytes)"
+          if ($icoLen -lt 1024) { throw "windows/icon.ico is unexpectedly small ($icoLen bytes)" }
+          npm install
+          npm run dist:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CheckersRoyale-Windows-x64-EXE
+          path: dist_windows/CheckersRoyale.exe

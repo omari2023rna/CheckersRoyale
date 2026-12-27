@@ -1,0 +1,36 @@
+{
+  "name": "checkers-royale-windows",
+  "version": "2.0.0",
+  "description": "Checkers Royale 2.0 desktop client for Windows 10/11 64-bit",
+  "main": "main.js",
+  "scripts": {
+    "start": "node sync_assets.js && electron .",
+    "sync:assets": "node sync_assets.js",
+    "dist:win": "node sync_assets.js && electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "com.checkersroyale.desktop",
+    "productName": "Checkers Royale",
+    "directories": {
+      "output": "../dist_windows"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "icon.ico",
+      "icon.png",
+      "assets/**/*"
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "artifactName": "CheckersRoyale.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  }
+}

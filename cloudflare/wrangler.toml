@@ -1,0 +1,35 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "checkers-royale-server"
+main = "src/worker.js"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Workers Free Tier friendly: no paid services, no queues, no R2 required.
+# Permanent relational storage: Cloudflare D1 (Free plan: 5 GB total, 5M reads/day, 100k writes/day).
+[[d1_databases]]
+binding = "DB"
+database_name = "checkers-royale-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# SQLite-backed Durable Object (available on Workers Free plan!).
+# Uses WebSocket Hibernation API + event-driven Alarms (zero idle polling).
+[[durable_objects.bindings]]
+name = "LOBBY_HUB"
+class_name = "LobbyHubDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LobbyHubDO"]
+
+[vars]
+# Exact comma-separated web origins allowed to call /api with cookies (NEVER use *).
+# Leave blank if only native Android/Windows clients call this Worker.
+ALLOWED_ORIGINS = ""
+# Allow native app WebView/Electron file:// Bearer-token requests (never enables cookie credentials on null origin).
+ALLOW_NATIVE_CLIENTS = "true"
+# Optional label returned in /api/health
+APP_ENV = "production"
+
+[observability]
+enabled = true
