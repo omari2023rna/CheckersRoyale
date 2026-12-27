@@ -9,7 +9,7 @@ compatibility_flags = ["nodejs_compat"]
 [[d1_databases]]
 binding = "DB"
 database_name = "checkers-royale-db"
-database_id = "c5d795d9-3a3f-494a-90ac-8e4bbb6598de"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
 migrations_dir = "migrations"
 
 # SQLite-backed Durable Object (available on Workers Free plan!).

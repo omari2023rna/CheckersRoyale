@@ -14,6 +14,18 @@ try {
 } catch (_e) {}
 
 const STATE_FILE = path.join(PERSIST_DIR, 'cr_state.json');
+const DIAG_LOG_FILE = path.join(PERSIST_DIR, 'cr_diag.log');
+const DIAG_MAX_BYTES = 64 * 1024;
+const DIAG_VERBOSE = process.env.CR_DIAGNOSTICS === '1';
+const ALLOWED_DIAG_TYPES = new Set([
+  'ui:init',
+  'ui:wired',
+  'ui:screen',
+  'ui:click',
+  'ui:error',
+  'ui:rejection',
+  'preload:error'
+]);
 const ALLOWED_KEYS = new Set([
   'checkersRoyale.prefs.v2',
   'checkersRoyale.onboarding.v2',
@@ -21,6 +33,55 @@ const ALLOWED_KEYS = new Set([
 ]);
 const SECRET_KEYS = new Set(['checkersRoyale.session.v2']);
 const MAX_VALUE_LEN = 16384;
+
+function sanitizeDiagText(input, maxLen = 240) {
+  let s = String(input == null ? '' : input)
+    .replace(/[\r\n\t]+/g, ' ')
+    .replace(/Bearer\s+[A-Za-z0-9._~+/=-]+/gi, 'Bearer [redacted]')
+    .replace(/("?(?:token|password|secret|authorization|cookie|email)"?\s*[:=]\s*)"?[^"\s,&}]{3,}"?/gi, '$1[redacted]')
+    .trim();
+  if (s.length > maxLen) s = s.slice(0, maxLen) + '...';
+  return s;
+}
+
+function logDiag(event, detail = '') {
+  try {
+    fs.mkdirSync(PERSIST_DIR, { recursive: true });
+    const line = `${new Date().toISOString()} [${sanitizeDiagText(event, 40)}] ${sanitizeDiagText(detail)}\n`;
+    try {
+      const st = fs.statSync(DIAG_LOG_FILE);
+      if (st.size + Buffer.byteLength(line, 'utf8') > DIAG_MAX_BYTES) {
+        const prev = fs.readFileSync(DIAG_LOG_FILE, 'utf8');
+        const tail = prev.slice(Math.floor(prev.length / 2));
+        fs.writeFileSync(DIAG_LOG_FILE, tail, { encoding: 'utf8', mode: 0o600 });
+      }
+    } catch (_statErr) {
+      // File does not exist yet.
+    }
+    fs.appendFileSync(DIAG_LOG_FILE, line, { encoding: 'utf8', mode: 0o600 });
+  } catch (_e) {
+    // Diagnostics must never crash the game window.
+  }
+}
+
+function getSafeRuntimeApiBase() {
+  const raw = (process.env.CR_API_BASE || '').trim().replace(/\/$/, '');
+  if (
+    raw &&
+    (raw.startsWith('https://') || raw.startsWith('http://localhost') || raw.startsWith('http://127.0.0.1'))
+  ) {
+    return raw;
+  }
+  return '';
+}
+
+process.on('uncaughtException', (err) => {
+  logDiag('main:uncaughtException', err && err.message ? err.message : err);
+});
+
+process.on('unhandledRejection', (reason) => {
+  logDiag('main:unhandledRejection', reason && reason.message ? reason.message : reason);
+});
 
 function readStateMap() {
   try {
@@ -111,19 +172,23 @@ function decodeValue(key, entry) {
 
 let stateCache = readStateMap();
 
-function buildStoreSnapshot() {
-  const snap = {};
+function buildBootstrapPayload() {
+  const store = {};
   for (const key of ALLOWED_KEYS) {
     if (Object.prototype.hasOwnProperty.call(stateCache, key)) {
       const val = decodeValue(key, stateCache[key]);
-      if (val !== null) snap[key] = val;
+      if (val !== null) store[key] = val;
     }
   }
-  return snap;
+  return {
+    store,
+    apiBase: getSafeRuntimeApiBase(),
+    diagVerbose: DIAG_VERBOSE
+  };
 }
 
 ipcMain.on('cr-store:bootstrap', (event) => {
-  event.returnValue = buildStoreSnapshot();
+  event.returnValue = buildBootstrapPayload();
 });
 
 ipcMain.on('cr-store:get', (event, key) => {
@@ -152,6 +217,12 @@ ipcMain.on('cr-store:remove', (_event, key) => {
   scheduleStateWrite(SECRET_KEYS.has(key) ? 0 : 120);
 });
 
+ipcMain.on('cr-diag:event', (_event, type, detail) => {
+  if (typeof type !== 'string' || !ALLOWED_DIAG_TYPES.has(type)) return;
+  if ((type === 'ui:screen' || type === 'ui:click') && !DIAG_VERBOSE) return;
+  logDiag(type, detail);
+});
+
 function resolveAppIcon() {
   const candidates = process.platform === 'win32'
     ? [path.join(__dirname, 'icon.ico'), path.join(__dirname, 'icon.png')]
@@ -164,9 +235,45 @@ function resolveAppIcon() {
   return null;
 }
 
+function commitWindowsHitTestBounds(win) {
+  if (process.platform !== 'win32' || win.isDestroyed() || win.isMinimized() || win.isMaximized() || win.isFullScreen()) {
+    return;
+  }
+  // One-shot width -1/+1 recomposition forces Windows DWM/DirectComposition to sync
+  // HWND hit-test bounds after transitioning from show:false -> visible.
+  try {
+    const b = win.getBounds();
+    if (b && b.width > 420) {
+      win.setBounds({ x: b.x, y: b.y, width: b.width - 1, height: b.height }, false);
+      win.setBounds(b, false);
+      logDiag('win:bounds-sync', `${b.width}x${b.height}`);
+    }
+  } catch (e) {
+    logDiag('win:bounds-sync-err', e && e.message ? e.message : e);
+  }
+}
+
+function focusGameSurface(win, reason) {
+  if (!win || win.isDestroyed()) return;
+  try {
+    if (win.isVisible() && !win.isMinimized()) {
+      win.focus();
+      win.webContents.focus();
+      if (DIAG_VERBOSE) logDiag('win:focus', reason);
+    }
+  } catch (e) {
+    logDiag('win:focus-err', `${reason}: ${e && e.message ? e.message : e}`);
+  }
+}
+
 function createWindow() {
   const resolvedIcon = resolveAppIcon();
   Menu.setApplicationMenu(null);
+
+  logDiag(
+    'app:start',
+    `platform=${process.platform} arch=${process.arch} electron=${process.versions.electron || '?'} chrome=${process.versions.chrome || '?'}`
+  );
 
   const win = new BrowserWindow({
     width: 1120,
@@ -194,10 +301,85 @@ function createWindow() {
     }
   }
 
-  win.once('ready-to-show', () => {
+  let readyToShow = false;
+  let pageLoaded = false;
+  let shownOnce = false;
+  let fallbackShowTimer = null;
+
+  const showWindowNow = (trigger) => {
+    if (shownOnce || win.isDestroyed()) return;
+    shownOnce = true;
+    if (fallbackShowTimer) {
+      clearTimeout(fallbackShowTimer);
+      fallbackShowTimer = null;
+    }
     win.show();
-    win.focus();
-    win.webContents.focus();
+    commitWindowsHitTestBounds(win);
+    focusGameSurface(win, trigger);
+    logDiag('win:shown', `trigger=${trigger}`);
+    if (process.env.CR_OPEN_DEVTOOLS === '1') {
+      win.webContents.openDevTools({ mode: 'detach' });
+    }
+  };
+
+  win.once('ready-to-show', () => {
+    readyToShow = true;
+    logDiag('win:ready-to-show', `pageLoaded=${pageLoaded}`);
+    if (pageLoaded) {
+      showWindowNow('ready+loaded');
+    } else if (!fallbackShowTimer) {
+      fallbackShowTimer = setTimeout(() => showWindowNow('ready-fallback'), 1500);
+    }
+  });
+
+  win.webContents.once('did-finish-load', () => {
+    pageLoaded = true;
+    logDiag('win:did-finish-load', `readyToShow=${readyToShow}`);
+    if (readyToShow) {
+      showWindowNow('loaded+ready');
+    } else if (!fallbackShowTimer) {
+      fallbackShowTimer = setTimeout(() => showWindowNow('loaded-fallback'), 1500);
+    } else {
+      focusGameSurface(win, 'did-finish-load');
+    }
+  });
+
+  win.on('restore', () => focusGameSurface(win, 'restore'));
+  win.on('focus', () => focusGameSurface(win, 'focus'));
+  win.on('unresponsive', () => logDiag('win:unresponsive', 'renderer unresponsive'));
+  win.on('responsive', () => logDiag('win:responsive', 'renderer responsive again'));
+  win.on('closed', () => {
+    if (fallbackShowTimer) {
+      clearTimeout(fallbackShowTimer);
+      fallbackShowTimer = null;
+    }
+  });
+
+  win.webContents.on('did-fail-load', (_event, errorCode, errorDescription, _url, isMainFrame) => {
+    logDiag('win:did-fail-load', `code=${errorCode} main=${isMainFrame} desc=${errorDescription}`);
+  });
+
+  win.webContents.on('preload-error', (_event, preloadPath, error) => {
+    logDiag('win:preload-error', `${path.basename(String(preloadPath || ''))}: ${error && error.message ? error.message : error}`);
+  });
+
+  win.webContents.on('render-process-gone', (_event, details) => {
+    logDiag('win:render-process-gone', `reason=${details && details.reason} exitCode=${details && details.exitCode}`);
+  });
+
+  win.webContents.on('console-message', (event, level, message, line, sourceId) => {
+    // Electron 35 emits an Event object with level/message/lineNumber/sourceId; older builds pass positional args.
+    const isObj = event && typeof event === 'object' && typeof event.level === 'string';
+    const lvl = isObj
+      ? ({ verbose: 0, debug: 0, info: 1, warning: 2, error: 3 }[event.level] ?? 1)
+      : Number(level);
+    const msg = isObj ? event.message : message;
+    const ln = isObj ? (event.lineNumber ?? 0) : line;
+    const srcRaw = isObj ? event.sourceId : sourceId;
+    if (lvl >= 2) {
+      const src = srcRaw ? path.basename(String(srcRaw)) : '';
+      logDiag(lvl >= 3 ? 'renderer:error' : 'renderer:warn', `${src}:${ln} ${msg}`);
+    }
   });
 
   // Never open arbitrary external URLs inside the game window
@@ -208,7 +390,11 @@ function createWindow() {
 
   const bundledPath = path.join(__dirname, 'assets', 'index.html');
   const fallbackPath = path.join(__dirname, '..', 'app', 'src', 'main', 'assets', 'index.html');
-  win.loadFile(fs.existsSync(bundledPath) ? bundledPath : fallbackPath);
+  const targetPath = fs.existsSync(bundledPath) ? bundledPath : fallbackPath;
+  logDiag('win:loadFile', `bundled=${targetPath === bundledPath}`);
+  win.loadFile(targetPath).catch((err) => {
+    logDiag('win:loadFile-reject', err && err.message ? err.message : err);
+  });
 }
 
 app.whenReady().then(() => {

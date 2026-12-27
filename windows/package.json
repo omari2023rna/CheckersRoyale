@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node sync_assets.js && electron .",
     "sync:assets": "node sync_assets.js",
-    "dist:win": "node sync_assets.js && electron-builder --win portable --x64"
+    "test:electron": "node sync_assets.js && electron verify_electron.js",
+    "dist:win": "node sync_assets.js && node -e \"require('node:fs').rmSync('../dist_windows',{recursive:true,force:true})\" && electron-builder --win portable --x64"
   },
   "build": {
     "appId": "com.checkersroyale.desktop",

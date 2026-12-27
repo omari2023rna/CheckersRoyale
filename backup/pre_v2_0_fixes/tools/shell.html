@@ -1,0 +1,762 @@
+<div class="app" id="app">
+  <!-- ========== GAME SCREEN ========== -->
+  <section id="screen-game" aria-label="Game">
+    <header class="topbar">
+      <div class="top-start">
+        <button type="button" class="tb-btn" id="exitBtn"></button>
+      </div>
+      <div class="gname">
+        <span>Checkers Royale</span>
+        <span class="mode-sep" aria-hidden="true">·</span>
+        <span class="mode-tag" id="modeBadge"></span>
+      </div>
+      <div class="top-end"></div>
+    </header>
+
+    <div class="stage">
+      <div class="col">
+        <div class="pbar" id="topPlayer">
+          <div class="av"><i id="topAv" class="b"></i></div>
+          <div class="pinfo">
+            <div class="prow"><div class="pname" id="topName"></div><div class="psub" id="topSub"></div></div>
+            <div class="trow"><div class="tray" id="topTray"></div><span class="diff" id="topDiff"></span></div>
+          </div>
+          <div class="clock" id="topClock" role="timer">--:--</div>
+        </div>
+
+        <div class="view-banner" id="viewBanner">
+          <span id="viewBannerText"></span>
+          <button type="button" class="mini-btn pri" id="btnReturnLive" data-m="returnLive"></button>
+        </div>
+
+        <div class="board-wrap">
+          <div class="board" id="board" role="group" aria-label="رقعة الداما"></div>
+          <div class="coords" id="coords" aria-hidden="true"></div>
+          <div class="overlay hidden" id="overlay">
+            <div class="end-card">
+              <div class="end-title" id="endTitle"></div>
+              <div class="end-sub" id="endSub"></div>
+              <div class="end-elo" id="endElo" hidden></div>
+              <button class="btn primary" id="overlayReview" type="button" data-m="reviewGame"></button>
+              <button class="btn" id="overlayNew" type="button" data-m="newGame"></button>
+              <button class="btn" id="overlayMenu" type="button" data-m="backToMenu"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pbar" id="botPlayer">
+          <div class="av"><i id="botAv" class="w"></i></div>
+          <div class="pinfo">
+            <div class="prow"><div class="pname" id="botName"></div><div class="psub" id="botSub"></div></div>
+            <div class="trow"><div class="tray" id="botTray"></div><span class="diff" id="botDiff"></span></div>
+          </div>
+          <div class="clock" id="botClock" role="timer">--:--</div>
+        </div>
+
+        <!-- Read-only move history navigation -->
+        <div class="nav-strip" id="navStrip" aria-label="Move navigation">
+          <button type="button" id="liveFirst" title="⏮">⏮</button>
+          <button type="button" id="liveBack" data-m="navBack"></button>
+          <button type="button" id="liveFwd" data-m="navForward"></button>
+          <button type="button" id="liveLast" title="⏭">⏭</button>
+        </div>
+
+        <div class="game-footer">
+          <div class="conn-pill" id="gameStatus"></div>
+          <div class="g-acts">
+            <button type="button" class="mini-btn pri" id="openReviewBtn" hidden></button>
+            <button type="button" class="mini-btn danger" id="resignBtn" hidden></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post-game Game Review Panel -->
+      <aside class="review-panel" id="reviewPanel" aria-label="Review">
+        <div class="rv-head">
+          <h3 data-m="reviewTitle"></h3>
+          <button type="button" class="mini-btn" id="rvCloseBtn" data-m="close"></button>
+        </div>
+        <div class="rv-result-banner" id="rvResultBanner">
+          <strong id="rvResultTitle"></strong>
+          <span id="rvResultSub"></span>
+        </div>
+        <div class="rv-nav">
+          <button type="button" id="rvFirst" title="⏮">⏮</button>
+          <button type="button" id="rvBack" data-m="navBack"></button>
+          <button type="button" id="rvFwd" data-m="navForward"></button>
+          <button type="button" id="rvLast" title="⏭">⏭</button>
+        </div>
+        <div class="m-sub" id="rvProgress"></div>
+        <div class="rv-summary" id="rvSummary"></div>
+        <div class="rv-reason" id="rvReason"></div>
+        <div class="rv-moves" id="rvMoves"></div>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<!-- ========== TOP-RIGHT CIRCULAR ACCOUNT BUTTON (Opens Dedicated #s-account Screen) ========== -->
+<button type="button" class="account-fab" id="accountFab" aria-label="الحساب">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="8" r="4"></circle>
+    <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+  </svg>
+  <span class="account-dot" id="accountDot" hidden></span>
+</button>
+
+<!-- ========== ENTRY CHOICE MODAL ========== -->
+<div id="entryChoiceModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+  <div class="dlg">
+    <img class="m-logo" src="logo.png" alt="Checkers Royale" style="width:74px;margin:0 auto">
+    <h3 id="entryTitle" data-m="entryTitle"></h3>
+    <p data-m="entrySub"></p>
+    <div class="entry-grid">
+      <button type="button" class="entry-choice online" id="entryOnlineBtn">
+        <strong data-m="playOnline"></strong>
+        <small data-m="entryOnlineDesc"></small>
+      </button>
+      <button type="button" class="entry-choice" id="entryOfflineBtn">
+        <strong data-m="playOffline"></strong>
+        <small data-m="entryOfflineDesc"></small>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== EXIT CONFIRMATION MODAL ========== -->
+<div id="exitModal" class="modal" role="dialog" aria-modal="true">
+  <div class="dlg">
+    <h3 id="xTitle"></h3>
+    <p id="xText"></p>
+    <button class="btn danger" id="xLeave" type="button"></button>
+    <button class="btn primary" id="xStay" type="button"></button>
+  </div>
+</div>
+
+<!-- ========== RATING DETAIL MODAL ========== -->
+<div id="ratingModal" class="modal" role="dialog" aria-modal="true">
+  <div class="dlg">
+    <h3 id="rmTitle"></h3>
+    <p id="rmReason"></p>
+    <p id="rmMeta" style="font-size:12px;direction:ltr;text-align:center"></p>
+    <button class="btn primary" id="rmClose" type="button" data-m="close"></button>
+  </div>
+</div>
+
+<!-- ========== PLAYER PROFILE MODAL (From Global Leaderboard) ========== -->
+<div id="playerProfileModal" class="modal" role="dialog" aria-modal="true">
+  <div class="dlg">
+    <div class="profile-banner" style="justify-content:center">
+      <div class="profile-avatar gold-av" id="ppAvatar">?</div>
+      <div class="profile-meta">
+        <strong id="ppName">-</strong>
+        <span id="ppStatus">-</span>
+      </div>
+    </div>
+    <div class="ranked-kpi">
+      <div class="kpi-box">
+        <strong id="ppElo">-</strong>
+        <span data-m="eloLbl"></span>
+      </div>
+      <div class="kpi-box">
+        <strong id="ppRank">#-</strong>
+        <span data-m="globalRankLbl"></span>
+      </div>
+    </div>
+    <div class="stat-grid" id="ppWdlGrid"></div>
+    <button class="btn primary" id="ppClose" type="button" data-m="close"></button>
+  </div>
+</div>
+
+<!-- ========== MENU & FULL-SCREEN PAGES ========== -->
+<div id="menu">
+  <div class="m-wrap">
+
+    <!-- 1. MAIN MENU (NO tagline, Play Online PRIMARY, Play Offline SECONDARY) -->
+    <div id="s-main" class="m-screen show">
+      <img class="m-logo" src="logo.png" alt="Checkers Royale" width="108" height="108">
+      <h1 class="m-title">Checkers Royale</h1>
+
+      <button class="m-btn online-hero" id="mPlayOnline" type="button" data-m="playOnline"></button>
+      <button class="m-btn offline-sub" id="mPlayOffline" type="button" data-m="playOffline"></button>
+
+      <div class="m-sec-grid">
+        <button class="m-btn sm" id="mSettings" type="button" data-m="settings"></button>
+        <button class="m-btn sm" id="mHow" type="button" data-m="how"></button>
+        <button class="m-btn sm" id="mAbout" type="button" data-m="about"></button>
+      </div>
+    </div>
+
+    <!-- 2. OFFLINE SETTINGS (Scrollable settings + FIXED Sticky Bottom "ابدأ اللعبة" Bar) -->
+    <div id="s-offline" class="m-screen fixed-layout">
+      <header class="scr-head">
+        <button type="button" class="head-back" data-back data-m="back"></button>
+        <h2 data-m="playOffline"></h2>
+        <span style="width:1px"></span>
+      </header>
+
+      <div class="scr-scroll">
+        <div class="scr-inner">
+          <div class="m-card" style="gap:8px">
+            <div class="m-sub" data-m="chooseOfflineMode"></div>
+            <button type="button" class="m-opt" data-off-mode="ai">
+              <span data-m="modeAI"></span>
+              <small data-m="modeAId"></small>
+            </button>
+            <button type="button" class="m-opt" data-off-mode="pvp">
+              <span data-m="modePvP"></span>
+              <small data-m="modePvPd"></small>
+            </button>
+          </div>
+
+          <div class="m-card" id="offLvlCard">
+            <div class="m-sub" data-m="level"></div>
+            <div class="m-chips" id="lvlChips"></div>
+          </div>
+
+          <div class="m-card">
+            <div class="m-sub" data-m="colorLabel"></div>
+            <div class="m-chips" id="offColorChips">
+              <button type="button" class="m-chip" data-c="white" data-m="colorWhite"></button>
+              <button type="button" class="m-chip" data-c="black" data-m="colorBlack"></button>
+              <button type="button" class="m-chip" data-c="random" data-m="colorRandom"></button>
+            </div>
+          </div>
+
+          <div class="m-card">
+            <div class="m-sub" data-m="time"></div>
+            <div class="m-chips" id="offTimeChips"></div>
+            <div id="offCustomBox" style="display:none">
+              <input id="offCustomMin" class="m-input center" type="text" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="minutes">
+              <div class="m-sub" id="offCustomHint"></div>
+            </div>
+          </div>
+
+          <button class="m-btn sm" id="offlineSwitchOnline" type="button" data-m="switchToOnline"></button>
+        </div>
+      </div>
+
+      <footer class="sticky-bar">
+        <div class="sticky-inner">
+          <button class="btn primary lg" id="mStartOfflineMatch" type="button" data-m="startGameBtn"></button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- 3. ONLINE HUB (Strict hierarchy: 1. Casual Match, 2. GOLD Ranked Match, 3. Casual Rooms, 4. Play with Friends) -->
+    <div id="s-online" class="m-screen fixed-layout">
+      <header class="scr-head">
+        <button type="button" class="head-back" data-back data-m="back"></button>
+        <h2 data-m="playOnline"></h2>
+        <span style="width:1px"></span>
+      </header>
+
+      <div class="scr-scroll center-content">
+        <div class="scr-inner">
+          <div class="m-sub" style="text-align:center" data-m="chooseOnlineMode"></div>
+
+          <!-- #1 PRIMARY: Casual Match (Direct instant matchmaking — NO settings screen!) -->
+          <button type="button" class="on-hero-btn" id="openCasualMatchBtn">
+            <strong data-m="modeCasualMatch"></strong>
+            <small data-m="modeCasualMatchd"></small>
+          </button>
+
+          <!-- #2 SECOND & GOLD: Ranked Match -->
+          <button type="button" class="on-ranked-btn" id="openRankedMatchBtn">
+            <strong data-m="modeRanked"></strong>
+            <small data-m="modeRankedd"></small>
+          </button>
+
+          <!-- #3 & #4 SECONDARY: Casual Rooms & Play with Friends -->
+          <div class="on-sec-row">
+            <button type="button" class="on-sec-btn" id="openCasualRoomsBtn">
+              <strong data-m="modeCasualRooms"></strong>
+              <small data-m="modeCasualRoomsd"></small>
+            </button>
+            <button type="button" class="on-sec-btn" id="openPlayFriendsBtn">
+              <strong data-m="modeFriend"></strong>
+              <small data-m="modeFriendd"></small>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3A. CASUAL MATCH SCREEN (Direct matchmaking — NO settings, centered waiting view!) -->
+    <div id="s-casual-match" class="m-screen fixed-layout">
+      <header class="scr-head">
+        <button type="button" class="head-back" id="cmBackBtn" data-m="back"></button>
+        <h2 data-m="modeCasualMatch"></h2>
+        <span style="width:1px"></span>
+      </header>
+
+      <div class="scr-scroll center-content">
+        <div class="scr-inner center-group">
+          <div class="wait-box" id="casualWaitBox" style="width:100%;padding:26px 20px">
+            <div class="spinner" aria-hidden="true"></div>
+            <strong style="font-size:16px" data-m="searchingCasualMsg"></strong>
+            <span class="conn-badge" id="cmConnStatus"></span>
+            <div class="m-sub" style="text-align:center" data-m="casualMatchDefaultNote"></div>
+          </div>
+          <button type="button" class="btn danger lg" id="btnCancelCasualQueue" data-m="cancelSearch" style="width:100%"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3B. RANKED MATCH SCREEN (Gold, ELO, Rank, Stats, Button to Dedicated Leaderboard, Ranked History) -->
+    <div id="s-ranked" class="m-screen fixed-layout">
+      <header class="scr-head">
+        <button type="button" class="head-back" data-back data-m="back"></button>
+        <h2 data-m="modeRanked"></h2>
+        <span style="width:1px"></span>
+      </header>
+
+      <div class="scr-scroll">
+        <div class="scr-inner">
+          <div class="m-card gold-edge" id="rankedGuestNotice" style="display:none">
+            <div class="m-sub" data-m="needAccountRanked"></div>
+            <button type="button" class="btn primary" id="rankedGoLoginBtn" data-m="loginBtn"></button>
+          </div>
+
+          <div class="m-card gold-edge" id="rankedStatsCard">
+            <div class="ranked-kpi">
+              <div class="kpi-box">
+                <strong id="rkElo">1200</strong>
+                <span data-m="eloLbl"></span>
+              </div>
+              <div class="kpi-box">
+                <strong id="rkRank">#-</strong>
+                <span data-m="globalRankLbl"></span>
+              </div>
+            </div>
+            <div class="stat-grid" id="rkWdlGrid"></div>
+            <div class="m-sub" data-m="rankedRulesNote"></div>
+          </div>
+
+          <div class="wait-box" id="rankedWaitBox" style="display:none">
+            <div class="spinner gold-sp" aria-hidden="true"></div>
+            <div class="m-sub" style="text-align:center" data-m="searchingMsg"></div>
+          </div>
+
+          <!-- Navigate to Dedicated Top 100 Global Leaderboard Screen -->
+          <div class="m-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <div>
+                <h3 class="section-title" data-m="leaderboardBtn"></h3>
+                <div class="m-sub" data-m="leaderboardSub"></div>
+              </div>
+              <button type="button" class="mini-btn pri" id="btnOpenLeaderboard" data-m="viewLeaderboard"></button>
+            </div>
+          </div>
+
+          <!-- Ranked Match History -->
+          <div class="m-card" id="rankedHistoryCard">
+            <h3 class="section-title" data-m="rankedHistoryTitle"></h3>
+            <div class="list" id="rkHistoryList"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="sticky-bar">
+        <div class="sticky-inner">
+          <button type="button" class="btn gold lg" id="btnFindRanked" data-m="findOpponent"></button>
+          <button type="button" class="btn danger lg" id="btnCancelQueue" data-m="cancelSearch" style="display:none"></button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- 3B-2. DEDICATED GLOBAL LEADERBOARD SCREEN (Top 100 REAL Players — Opens from Ranked Match!) -->
+    <div id="s-leaderboard" class="m-screen fixed-layout">
+      <header class="scr-head">
+        <button type="button" class="head-back" id="lbBackBtn" data-m="back"></button>
+        <h2 data-m="leaderboardBtn"></h2>
+        <button type="button" class="mini-btn" id="btnRefreshLeaderboard" data-m="refreshBtn"></button>
+      </header>
+
+      <div class="scr-scroll">
+        <div class="scr-inner">
+          <div class="m-sub" id="lbCountNote" style="text-align:center"></div>
+          <div class="list" id="lbTopList"></div>
+        </div>
+      </div>
+
+      <div class="lb-my-pin" id="lbMyRankPin" style="display:none">
+        <div class="scr-inner" id="lbMyRankContent"></div>
+      </div>
+    </div>
+
+    <!-- 3C. CASUAL ROOMS — STEP 1: SEPARATE CHOICE SCREEN (Create vs Join, centered!) -->
+    <div id="s-casual-rooms" class="m-screen fixed-layout">
+      <header class="scr-head">
+        <button type="button" class="head-back" data-back data-m="back"></button>
+        <h2 data-m="modeCasualRooms"></h2>
+        <span style="width:1px"></span>
+      </header>
+
+      <div class="scr-scroll center-content">
+        <div class="scr-inner">
+          <div class="m-sub" style="text-align:center" data-m="casualRoomsChoiceSub"></div>
+          <button type="button" class="choice-card-btn primary-choice" id="openCreateRoomBtn">
+            <strong data-m="createRoom"></strong>
+            <small data-m="createRoomDesc"></small>
+          </button>
+          <button type="button" class="choice-card-btn" id="openJoinRoomBtn">
+            <strong data-m="joinRoom"></strong>
+            <small data-m="joinRoomDesc"></small>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3C-1. CASUAL ROOMS — CREATE ROOM FLOW (Settings + Public Waiting Room) -->
+    <div id="s-casual-room-create" class="m-screen fixed-layout">
+      <header class="scr-head">
+        <button type="button" class="head-back" id="crCreateBackBtn" data-m="back"></button>
+        <h2 data-m="createRoom"></h2>
+        <span style="width:1px"></span>
+      </header>
+
+      <div class="scr-scroll" id="crCreateScroll">
+        <div class="scr-inner">
+          <div id="crCreateSettingsWrap" style="display:flex;flex-direction:column;gap:12px">
+            <div class="m-card">
+              <div class="m-sub" data-m="colorLabel"></div>
+              <div class="m-chips" id="crColorChips">
+                <button type="button" class="m-chip" data-c="white" data-m="colorWhite"></button>
+                <button type="button" class="m-chip" data-c="black" data-m="colorBlack"></button>
+                <button type="button" class="m-chip" data-c="random" data-m="colorRandom"></button>
+              </div>
+            </div>
+
+            <div class="m-card">
+              <div class="m-sub" data-m="time"></div>
+              <div class="m-chips" id="crTimeChips"></div>
+              <div id="crCustomBox" style="display:none">
+                <input id="crCustomMin" class="m-input center" type="text" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="minutes">
+                <div class="m-sub" id="crCustomHint"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wait-box" id="waitingRoomBox" style="display:none;padding:24px 18px">
+            <div class="spinner" aria-hidden="true"></div>
+            <strong id="roomWaitText" style="font-size:15px;text-align:center"></strong>
+            <span class="conn-badge ok" id="crHostConnStatus"></span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="sticky-bar">
+        <div class="sticky-inner" id="crCreateActionWrap">
+          <button type="button" class="btn primary lg" id="btnCreateRoom" data-m="createRoom"></button>
+        </div>
+        <div class="sticky-inner" id="crCancelWaitingWrap" style="display:none">
+          <button type="button" class="btn danger lg" id="btnCancelRoom" data-m="cancel"></button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- 3C-2. CASUAL ROOMS — AUTO-JOIN PUBLIC ROOM FLOW (NO room code, centered!) -->
+    <div id="s-casual-room-join" class="m-screen fixed-layout">
+      <header class="scr-head">
+        <button type="button" class="head-back" id="crJoinBackBtn" data-m="back"></button>
+        <h2 data-m="joinRoom"></h2>
+        <span style="width:1px"></span>
+      </header>
+
+      <div class="scr-scroll center-content">
+        <div class="scr-inner center-group">
+          <div class="wait-box" id="seekingRoomBox" style="width:100%;padding:26px 20px">
+            <div class="spinner" aria-hidden="true"></div>
+            <strong style="font-size:15.5px" data-m="seekingRoomMsg"></strong>
+            <span class="conn-badge" id="crJoinConnStatus"></span>
+          </div>
+          <button type="button" class="btn danger lg" id="btnCancelSeekRoom" data-m="cancelSearch" style="width:100%"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3d. ONE-TIME EXPERIENCE PLACEMENT SCREEN (NO ELO numbers shown!) -->
+    <div id="s-placement" class="m-screen fixed-layout">
+      <header class="scr-head">
+        <span style="width:1px"></span>
+        <h2 data-m="placementScreenTitle"></h2>
+        <span style="width:1px"></span>
+      </header>
+
+      <div class="scr-scroll">
+        <div class="scr-inner">
+          <div style="text-align:center;display:flex;flex-direction:column;gap:6px;margin-bottom:4px">
+            <h3 style="margin:0;font-size:18px;font-weight:900;color:var(--text)" data-m="placementTitle"></h3>
+            <p class="m-sub" style="margin:0" data-m="placementDesc"></p>
+          </div>
+          <div class="exp-list" id="placementList" role="radiogroup"></div>
+          <div class="m-sub" id="placementErr" style="color:#fca5a5;text-align:center"></div>
+        </div>
+      </div>
+
+      <footer class="sticky-bar">
+        <button type="button" class="btn primary lg" id="btnConfirmPlacement" data-m="placementConfirm" disabled></button>
+      </footer>
+    </div>
+
+    <!-- 3e. STANDALONE PLAY WITH FRIENDS SCREEN (Direct from Play Online -> Play with Friends) -->
+    <div id="s-play-friends" class="m-screen fixed-layout">
+      <header class="scr-head">
+        <button type="button" class="head-back" data-back data-m="back"></button>
+        <h2 data-m="modeFriends"></h2>
+        <span style="width:1px"></span>
+      </header>
+
+      <div class="scr-scroll" id="pfScroll">
+        <div class="scr-inner">
+          <div class="m-sub" style="text-align:center" data-m="pfSubtitle"></div>
+
+          <div class="m-card" id="pfInvitesCard" hidden>
+            <h3 class="section-title" data-m="invitesTitle"></h3>
+            <div class="list" id="pfIncomingInvites"></div>
+          </div>
+
+          <div id="pfGuestBox" class="empty-box" hidden>
+            <div data-m="needAccountFriends"></div>
+            <button type="button" class="btn primary" id="pfGoLoginBtn" data-m="loginBtn" style="width:auto;padding:10px 22px"></button>
+          </div>
+
+          <div id="pfEmptyBox" class="empty-box" hidden>
+            <div data-m="noFriendsYet"></div>
+            <button type="button" class="btn primary" id="pfAddFriendsBtn" data-m="addFriendsBtn" style="width:auto;padding:10px 22px"></button>
+          </div>
+
+          <div class="list" id="pfFriendsList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3f. STANDALONE ADD FRIENDS SCREEN (Search + People You May Know) -->
+    <div id="s-add-friends" class="m-screen fixed-layout">
+      <header class="scr-head">
+        <button type="button" class="head-back" id="afBackBtn" data-m="back"></button>
+        <h2 data-m="addFriendsBtn"></h2>
+        <span style="width:1px"></span>
+      </header>
+
+      <div class="scr-scroll">
+        <div class="scr-inner" id="afInner">
+          <section class="m-card" id="afSearchSection">
+            <h3 class="section-title" data-m="searchSectionTitle"></h3>
+            <div class="m-row" style="grid-template-columns:1fr auto">
+              <div class="search-wrap">
+                <input id="friendSearchInput" class="m-input" type="text" autocomplete="off" data-ph="searchUserPh">
+                <button type="button" class="search-clear" id="btnClearFriendSearch" aria-label="Clear">×</button>
+              </div>
+              <button type="button" class="btn teal" id="btnFriendSearch" data-m="searchBtn" style="width:auto;padding:10px 16px"></button>
+            </div>
+            <div class="list" id="friendSearchResults"></div>
+          </section>
+
+          <section class="m-card" id="pymkSection" hidden></section>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. DEDICATED FULL-SCREEN ACCOUNT, PROFILE & FRIENDS PAGE -->
+    <div id="s-account" class="m-screen fixed-layout">
+      <header class="scr-head">
+        <button type="button" class="head-back" data-back data-m="back"></button>
+        <h2 id="authScreenHeading" data-m="accountScreenTitle"></h2>
+        <span style="width:1px"></span>
+      </header>
+
+      <div class="scr-scroll" id="accountScroll">
+        <div class="scr-inner">
+
+          <!-- One-time Recovery Code display -->
+          <div class="m-card gold-edge" id="recoveryShowCard" style="display:none">
+            <div class="m-sub" data-m="saveRecCodeWarning"></div>
+            <div class="code-box" id="recCodeDisplay"></div>
+            <button type="button" class="btn primary" id="btnConfirmRecSaved" data-m="savedRecCodeBtn"></button>
+          </div>
+
+          <!-- Account Header Card (for logged-in Registered OR Guest) -->
+          <div class="m-card" id="accountSummaryCard" style="display:none">
+            <div class="profile-banner">
+              <div class="profile-avatar" id="profAvatar">👤</div>
+              <div class="profile-meta">
+                <strong id="profName"></strong>
+                <span id="profStatusLine"></span>
+              </div>
+            </div>
+            <div class="stat-grid" id="profStats"></div>
+            <div id="guestUpgradeRow" style="display:none;flex-direction:column;gap:8px">
+              <div class="m-row">
+                <button type="button" class="btn primary" id="guestShowLoginBtn" data-m="loginBtn"></button>
+                <button type="button" class="btn" id="guestShowRegBtn" data-m="registerBtn"></button>
+              </div>
+              <button type="button" class="btn danger" id="btnExitGuest" data-m="exitGuest"></button>
+            </div>
+            <div id="regAccountActions" style="display:none;flex-direction:column;gap:8px">
+              <div id="profChangePwBox" style="display:none;flex-direction:column;gap:7px">
+                <input id="cpOld" class="m-input" type="password" data-ph="oldPasswordPh">
+                <input id="cpNew" class="m-input" type="password" data-ph="newPasswordPh">
+                <button type="button" class="btn primary" id="btnChangePwSubmit" data-m="saveBtn"></button>
+              </div>
+              <div class="m-row">
+                <button type="button" class="btn" id="btnToggleCp" data-m="changePwBtn"></button>
+                <button type="button" class="btn danger" id="btnLogout" data-m="logoutBtn"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Auth Forms (Logged Out OR Guest choosing to Sign In / Create Account) -->
+          <div class="m-card" id="authLoggedOut">
+            <!-- Login -->
+            <div id="authFormLogin" style="display:flex;flex-direction:column;gap:9px">
+              <h3 class="section-title" data-m="loginHeading"></h3>
+              <input id="loginUser" class="m-input" type="text" autocomplete="username" data-ph="usernamePh">
+              <input id="loginPass" class="m-input" type="password" autocomplete="current-password" data-ph="passwordPh">
+              <button type="button" class="btn primary" id="btnLogin" data-m="loginBtn"></button>
+              <div class="auth-links">
+                <button type="button" class="auth-link" id="linkToRegister" data-m="noAccountLink"></button>
+                <button type="button" class="auth-link" id="linkToRecover" data-m="forgotPwLink"></button>
+              </div>
+              <button type="button" class="btn" id="btnGuest" data-m="guestBtn" style="margin-top:4px"></button>
+            </div>
+
+            <!-- Register -->
+            <div id="authFormReg" style="display:none;flex-direction:column;gap:9px">
+              <h3 class="section-title" data-m="registerHeading"></h3>
+              <input id="regUser" class="m-input" type="text" autocomplete="username" data-ph="usernamePh">
+              <input id="regPass" class="m-input" type="password" autocomplete="new-password" data-ph="passwordPh">
+              <input id="regPassConfirm" class="m-input" type="password" autocomplete="new-password" data-ph="confirmPasswordPh">
+              <div class="m-sub" data-m="authHint"></div>
+              <button type="button" class="btn primary" id="btnRegister" data-m="registerBtn"></button>
+              <div class="auth-links">
+                <button type="button" class="auth-link" id="linkRegToLogin" data-m="haveAccountLink"></button>
+              </div>
+            </div>
+
+            <!-- Forgot Password / Recovery -->
+            <div id="authFormRec" style="display:none;flex-direction:column;gap:9px">
+              <h3 class="section-title" data-m="recoverHeading"></h3>
+              <div class="m-sub" data-m="recoverHint"></div>
+              <input id="recUser" class="m-input" type="text" autocomplete="username" data-ph="usernamePh">
+              <input id="recCode" class="m-input center" type="text" autocomplete="off" data-ph="recCodePh">
+              <input id="recNewPass" class="m-input" type="password" autocomplete="new-password" data-ph="newPasswordPh">
+              <input id="recNewPassConfirm" class="m-input" type="password" autocomplete="new-password" data-ph="confirmNewPasswordPh">
+              <button type="button" class="btn primary" id="btnRecover" data-m="resetPwBtn"></button>
+              <div class="auth-links">
+                <button type="button" class="auth-link" id="linkRecToLogin" data-m="backToLoginLink"></button>
+              </div>
+            </div>
+
+            <div class="m-sub" id="authMsg"></div>
+          </div>
+
+          <!-- Friends Section inside Account (Current accepted friends + Add Friends button ONLY — no search or suggestions here!) -->
+          <div class="m-card" id="friendsSectionCard">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <h3 class="section-title" data-m="friendsBtn"></h3>
+              <button type="button" class="mini-btn pri" id="btnOpenAddFriend" data-m="addFriendsBtn"></button>
+            </div>
+
+            <div id="friendsGuestNote" class="m-sub" style="display:none" data-m="needAccountFriends"></div>
+
+            <div id="friendsControls" style="display:flex;flex-direction:column;gap:10px">
+              <div id="invitesSubBox" style="display:none;flex-direction:column;gap:6px">
+                <div class="m-sub" data-m="invitesTitle"></div>
+                <div class="list" id="invitesList"></div>
+              </div>
+
+              <div id="friendReqSubBox" style="display:none;flex-direction:column;gap:6px">
+                <div class="m-sub" data-m="requestsTitle"></div>
+                <div class="list" id="friendReqList"></div>
+              </div>
+
+              <div class="list" id="friendsList"></div>
+            </div>
+          </div>
+
+          <!-- Privacy & Account Notes -->
+          <div class="m-card" id="privacyCard">
+            <h3 class="section-title" data-m="privacyTitle"></h3>
+            <div class="privacy-row" id="privacySuggestRow" style="display:none">
+              <span data-m="showInSuggestionsLbl"></span>
+              <button type="button" class="m-chip" id="btnToggleSuggestions" style="min-width:86px"></button>
+            </div>
+            <div class="m-sub" data-m="privacyNote"></div>
+          </div>
+
+          <!-- Match History (registered accounts) -->
+          <div class="m-card" id="accountHistoryCard" style="display:none">
+            <h3 class="section-title" data-m="historyTitle"></h3>
+            <div class="list" id="profHistory"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. SETTINGS (SFX ONLY — ZERO MUSIC!) -->
+    <div id="s-settings" class="m-screen fixed-layout">
+      <header class="scr-head">
+        <button type="button" class="head-back" data-back data-m="back"></button>
+        <h2 data-m="settings"></h2>
+        <span style="width:1px"></span>
+      </header>
+
+      <div class="scr-scroll">
+        <div class="scr-inner">
+          <div class="m-card">
+            <div class="m-sub" data-m="language"></div>
+            <div class="m-chips" id="langChips">
+              <button type="button" class="m-chip" data-l="ar">العربية</button>
+              <button type="button" class="m-chip" data-l="en">English</button>
+              <button type="button" class="m-chip" data-l="fr">Français</button>
+            </div>
+          </div>
+          <div class="m-card">
+            <div class="m-sub" data-m="audioSection"></div>
+            <div class="m-set"><span data-m="sfxLabel"></span><button type="button" class="m-chip" id="setSfxOn" style="min-width:96px"></button></div>
+            <div class="m-set"><span data-m="sfxVol"></span><input id="setSfxVol" class="m-range" type="range" min="0" max="100"></div>
+            <div class="m-set"><span data-m="sfxMute"></span><button type="button" class="m-chip" id="setSfxMute" style="min-width:96px"></button></div>
+            <div class="m-set"><span data-m="lowTimeAlert"></span><button type="button" class="m-chip" id="setLowTime" style="min-width:96px"></button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. HOW TO PLAY -->
+    <div id="s-how" class="m-screen fixed-layout">
+      <header class="scr-head">
+        <button type="button" class="head-back" data-back data-m="back"></button>
+        <h2 data-m="how"></h2>
+        <span style="width:1px"></span>
+      </header>
+      <div class="scr-scroll">
+        <div class="scr-inner">
+          <div class="ht-scroll" id="howText"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. ABOUT -->
+    <div id="s-about" class="m-screen fixed-layout">
+      <header class="scr-head">
+        <button type="button" class="head-back" data-back data-m="back"></button>
+        <h2 data-m="about"></h2>
+        <span style="width:1px"></span>
+      </header>
+      <div class="scr-scroll center-content">
+        <div class="scr-inner center-group">
+          <img class="m-logo" src="logo.png" alt="Checkers Royale" style="width:92px">
+          <h2 class="m-h">Checkers Royale</h2>
+          <div class="m-card" id="aboutText" style="text-align:center;line-height:1.9;font-size:14px"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="ver-badge" id="verBadge">2.00</div>
+<div class="toast" id="toast"></div>

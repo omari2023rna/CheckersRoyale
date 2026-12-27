@@ -1,0 +1,172 @@
+{
+  "passed": 33,
+  "failed": 0,
+  "total": 33,
+  "results": [
+    {
+      "name": "E-01 Initial board 12 white vs 12 black dark squares only",
+      "ok": true,
+      "detail": "12v12, bad=0"
+    },
+    {
+      "name": "E-02 Multi-capture root-cause fix (no phantom piece on intermediate square)",
+      "ok": true,
+      "detail": "phantom(4,3)=0, total=2, guard=OK"
+    },
+    {
+      "name": "E-03 Three-capture chain AI (black) and Conservation Guard",
+      "ok": true,
+      "detail": "3-cap clean, total=2"
+    },
+    {
+      "name": "E-04 Flying king long-range capture with multiple landing squares",
+      "ok": true,
+      "detail": "landings=0,5|1,4|2,3"
+    },
+    {
+      "name": "E-05 Flying king multi-capture AI (no phantom pieces)",
+      "ok": true,
+      "detail": "caps=2, guard=OK"
+    },
+    {
+      "name": "E-06 Promotion during capture ends turn immediately",
+      "ok": true,
+      "detail": "promoted=2, enemy(1,4)=-1"
+    },
+    {
+      "name": "E-07 Mandatory capture without longest-capture rule",
+      "ok": true,
+      "detail": "selectablePieces=2 (1-cap & 2-cap)"
+    },
+    {
+      "name": "E-08 Conservation Guard detects corrupted applyMove",
+      "ok": true,
+      "detail": "detected phantom diff cleanly"
+    },
+    {
+      "name": "E-09 posKey includes active turn & 80-half-move draw rule",
+      "ok": true,
+      "detail": "79=live, 80=draw"
+    },
+    {
+      "name": "E-10 Exact 6 AI levels preserved & AI works as BOTH White and Black",
+      "ok": true,
+      "detail": "whiteAI & blackAI valid"
+    },
+    {
+      "name": "A-01 Analyzer: 7 exclusive ratings, verified 19-line Opening book & continuous prefix rule",
+      "ok": true,
+      "detail": "19 legal lines, exclusive Opening ◇ gray verified"
+    },
+    {
+      "name": "A-02 Analyzer catches Blunder/Mistake when giving away a piece",
+      "ok": true,
+      "detail": "rating=Mistake (delta=113)"
+    },
+    {
+      "name": "A-03 Glicko-2 formula sanity (win/loss/draw, RD & vol, ±19 cap, floor 100, no upper cap)",
+      "ok": true,
+      "detail": "evenWin=+19/-19, upset=+19/-19, floor=100, high=2367"
+    },
+    {
+      "name": "S-01 Register accounts, case-insensitive uniqueness, hashed pw & recovery code",
+      "ok": true,
+      "detail": "hashed, unique & needsPlacement=true"
+    },
+    {
+      "name": "S-02 Login generic errors & Guest blocked from Ranked/Friends",
+      "ok": true,
+      "detail": "Guest_62336"
+    },
+    {
+      "name": "S-03 Recovery Code atomic rotation revokes old code & old sessions",
+      "ok": true,
+      "detail": "rotated, old session & code invalidated"
+    },
+    {
+      "name": "S-04 Friends search, request, duplicate block, accept & live presence",
+      "ok": true,
+      "detail": "accepted & online=true"
+    },
+    {
+      "name": "G-01 One-time Onboarding Placement: all 7 levels, no client ELO spoof, blocked Ranked before placement, repeat=409, legacy preserved",
+      "ok": true,
+      "detail": "7/7 mappings, spoof ignored, repeat=409, gate enforced, legacy=1200 safe, zero UI numbers"
+    },
+    {
+      "name": "S-05 Casual Online room: inspect settings, join locks settings, no ELO change",
+      "ok": true,
+      "detail": "locked on join, ELO & rating_history unchanged"
+    },
+    {
+      "name": "S-06 Ranked Matchmaking, authoritative moves, duplicate/illegal rejection, ELO update",
+      "ok": true,
+      "detail": "paired, verified, deduped, Glicko-2 +19/-19, rd=290.3"
+    },
+    {
+      "name": "G-02 Glicko-2 persistence, audit trail & rating floor/draw integration",
+      "ok": true,
+      "detail": "rating_history API & UNIQUE constraint verified"
+    },
+    {
+      "name": "S-07 Play with Friend invite flow (no ELO change)",
+      "ok": true,
+      "detail": "color=black honored, no ELO change"
+    },
+    {
+      "name": "F-01 Play with Friends invites: Offline=409, duplicate=409, decline, cancel & expiry",
+      "ok": true,
+      "detail": "OFFLINE=409, DUP=409, decline, expire & cancel verified"
+    },
+    {
+      "name": "F-02 Mutual friend request atomic auto-accept & People You May Know (friends-of-friends ONLY, dedupe, privacy, block, empty)",
+      "ok": true,
+      "detail": "mutual auto-accept, FoF-only, deduped(2->1), privacy, block & cleanup verified"
+    },
+    {
+      "name": "S-08 Built HTML files contain zero syntax errors & exact version 2.00",
+      "ok": true,
+      "detail": "3 built HTML bundles verified"
+    },
+    {
+      "name": "S-09 UI overhaul: classic board, main-screen-only Account/Version, settings-free Casual Match, Top 100 Leaderboard, split Casual Rooms & smart centering",
+      "ok": true,
+      "detail": "all 9 UI/UX fixes verified cleanly"
+    },
+    {
+      "name": "S-13 SFX-only audio engine (ZERO music, all 24 Chess.com-inspired cues present)",
+      "ok": true,
+      "detail": "0 music refs, all 24 SFX cues verified"
+    },
+    {
+      "name": "S-14 Complete Arabic localization, approved rating names & DOM ID integrity",
+      "ok": true,
+      "detail": "11 AR phrases, Ranked Match EN/FR & 194 DOM IDs verified"
+    },
+    {
+      "name": "S-10 HttpOnly session cookie & Friends search relation status",
+      "ok": true,
+      "detail": "HttpOnly cookie restore + relation=friends OK"
+    },
+    {
+      "name": "S-11 Public Casual Rooms auto-join (NO room code) & seeker auto-pairing",
+      "ok": true,
+      "detail": "both auto-join & waiting-seeker auto-pair OK"
+    },
+    {
+      "name": "S-12 Casual Match queue (Guest allowed, fixed fair 5m ignoring client timeMinutes, zero ELO impact)",
+      "ok": true,
+      "detail": "mode=casual_match, forced 5m, Guest paired, ELO=481 unchanged"
+    },
+    {
+      "name": "S-15 Top 100 Leaderboard (in-memory only): cap=100, exact sort, outside-Top-100 myRank & profile modal API",
+      "ok": true,
+      "detail": "cap=100/118, #1=1990, outside=#104 (inTop100=false), profile API OK"
+    },
+    {
+      "name": "S-16 Game Review starts at END, read-only guards, multi-capture & promotion history analysis",
+      "ok": true,
+      "detail": "start-at-end verified, 3-move book+multiCap+promo analyzed cleanly"
+    }
+  ]
+}

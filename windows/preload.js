@@ -1,31 +1,65 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
-// Production HTTPS/WSS server URL override at runtime via CR_API_BASE (never overwrites build-time URL when empty)
-const runtimeBase = (process.env.CR_API_BASE || '').trim().replace(/\/$/, '');
-if (
-  runtimeBase &&
-  (runtimeBase.startsWith('https://') || runtimeBase.startsWith('http://localhost') || runtimeBase.startsWith('http://127.0.0.1'))
-) {
-  contextBridge.exposeInMainWorld('CR_API_BASE', runtimeBase);
-}
-
-// Bootstrap allowlisted store ONCE at startup so runtime reads/writes NEVER block the renderer thread
+// Bootstrap allowlisted store + runtime config ONCE from main process
+// so sandboxed preload never depends on restricted process.env shims.
 const ALLOWED_KEYS = new Set([
   'checkersRoyale.prefs.v2',
   'checkersRoyale.onboarding.v2',
   'checkersRoyale.session.v2'
 ]);
+const ALLOWED_DIAG_TYPES = new Set([
+  'ui:init',
+  'ui:wired',
+  'ui:screen',
+  'ui:click',
+  'ui:error',
+  'ui:rejection',
+  'preload:error'
+]);
 const cache = new Map();
+let runtimeBase = '';
+let diagVerbose = false;
+
+function reportDiag(type, detail) {
+  if (typeof type !== 'string' || !ALLOWED_DIAG_TYPES.has(type)) return false;
+  if ((type === 'ui:screen' || type === 'ui:click') && !diagVerbose) return false;
+  try {
+    const safe = String(detail == null ? '' : detail).slice(0, 240);
+    ipcRenderer.send('cr-diag:event', type, safe);
+    return true;
+  } catch (_e) {
+    return false;
+  }
+}
+
 try {
-  const snap = ipcRenderer.sendSync('cr-store:bootstrap');
-  if (snap && typeof snap === 'object') {
+  const payload = ipcRenderer.sendSync('cr-store:bootstrap');
+  if (payload && typeof payload === 'object') {
+    const store = (payload.store && typeof payload.store === 'object') ? payload.store : payload;
     for (const key of ALLOWED_KEYS) {
-      if (Object.prototype.hasOwnProperty.call(snap, key) && typeof snap[key] === 'string') {
-        cache.set(key, snap[key]);
+      if (Object.prototype.hasOwnProperty.call(store, key) && typeof store[key] === 'string') {
+        cache.set(key, store[key]);
       }
     }
+    if (typeof payload.apiBase === 'string') {
+      const candidate = payload.apiBase.trim().replace(/\/$/, '');
+      if (
+        candidate &&
+        (candidate.startsWith('https://') || candidate.startsWith('http://localhost') || candidate.startsWith('http://127.0.0.1'))
+      ) {
+        runtimeBase = candidate;
+      }
+    }
+    diagVerbose = payload.diagVerbose === true;
   }
-} catch (_e) {}
+} catch (err) {
+  reportDiag('preload:error', err && err.message ? err.message : err);
+}
+
+// Production HTTPS/WSS server URL override at runtime (never overwrites build-time URL when empty)
+if (runtimeBase) {
+  contextBridge.exposeInMainWorld('CR_API_BASE', runtimeBase);
+}
 
 // Persistent, non-blocking allowlisted desktop storage (survives portable EXE restarts & path changes)
 contextBridge.exposeInMainWorld('DesktopStore', {
@@ -49,4 +83,10 @@ contextBridge.exposeInMainWorld('DesktopStore', {
     ipcRenderer.send('cr-store:remove', k);
     return true;
   }
+});
+
+// Minimal non-sensitive diagnostics bridge for Electron main log (no user data, tokens, or secrets)
+contextBridge.exposeInMainWorld('DesktopDiag', {
+  verbose: diagVerbose,
+  report: reportDiag
 });

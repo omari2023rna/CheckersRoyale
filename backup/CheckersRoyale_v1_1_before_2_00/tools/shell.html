@@ -1,0 +1,35 @@
+<div class="app" id="app">
+<section id="screen-game" aria-label="Game">
+ <header class="topbar"><button type="button" class="exit" id="exitBtn"></button><div class="gname">Checkers Royale</div><span></span></header>
+ <div class="stage"><div class="col">
+  <div class="pbar" id="blackPlayer"><div class="av"><i class="b"></i></div><div class="pinfo"><div class="prow"><div class="pname" id="blackName"></div><div class="psub" id="blackSub"></div></div><div class="trow"><div class="tray" id="blackTray"></div><span class="diff" id="blackDiff"></span></div></div><div class="clock" id="blackClock" role="timer">--:--</div></div>
+  <div class="board-wrap"><div class="board" id="board" role="group" aria-label="Checkers board"></div><div class="coords" id="coords" aria-hidden="true"></div>
+   <div class="overlay hidden" id="overlay"><div class="end-card"><div class="end-title" id="endTitle"></div><div class="end-sub" id="endSub"></div><button class="btn primary" id="overlayNew" data-t="newGame">New game</button></div></div></div>
+  <div class="pbar" id="redPlayer"><div class="av"><i class="w"></i></div><div class="pinfo"><div class="prow"><div class="pname" id="redName"></div><div class="psub" id="redSub"></div></div><div class="trow"><div class="tray" id="redTray"></div><span class="diff" id="redDiff"></span></div></div><div class="clock" id="redClock" role="timer">--:--</div></div>
+ </div></div>
+</section>
+<div id="engine" hidden>
+ <select id="mode"><option value="ai">ai</option><option value="pvp">pvp</option></select>
+ <div id="difficultyField"><select id="difficulty"><option value="easy" data-t="easy"></option><option value="normal" data-t="normal"></option><option value="hard" data-t="hard"></option><option value="veryhard" data-t="veryHard"></option><option value="extreme" data-t="extreme"></option><option value="legendary" selected data-t="legendary"></option></select></div>
+ <select id="language"><option value="ar">ar</option><option value="en">en</option><option value="fr">fr</option></select>
+ <button id="newGame" type="button"></button><button id="undo" type="button"></button><button id="flip" type="button"></button><button id="sound" type="button" data-t="soundOn"></button>
+ <span id="statusDot"></span><span id="statusText"></span><span id="redCaptures"></span><span id="blackCaptures"></span>
+ <button id="rulesToggle" type="button"><span></span><span id="rulesArrow"></span></button><div id="rulesContent"></div>
+</div>
+</div>
+<div id="exitModal" role="dialog" aria-modal="true"><div class="dlg"><h3 id="xTitle"></h3><p id="xText"></p><button class="btn" id="xLeave" type="button"></button><button class="btn primary" id="xStay" type="button"></button></div></div>
+<div id="menu"><div class="m-wrap">
+ <div id="s-main" class="m-screen show"><img class="m-logo" src="logo.png" alt="" width="140" height="140"><h1 class="m-title">Checkers Royale</h1>
+  <button class="m-btn main" id="mStart" data-m="start"></button><button class="m-btn" id="mSettings" data-m="settings"></button><button class="m-btn" id="mHow" data-m="how"></button><button class="m-btn" id="mAbout" data-m="about"></button></div>
+ <div id="s-setup" class="m-screen"><h2 class="m-h" data-m="setupTitle"></h2>
+  <button class="m-opt" id="oAI"><span data-m="vsAI"></span><small data-m="vsAId"></small></button><button class="m-opt" id="oPVP"><span data-m="pvp"></span><small data-m="pvpd"></small></button>
+  <div class="m-card" id="lvlCard"><div class="m-sub" data-m="level"></div><div class="m-chips" id="lvlChips"></div></div>
+  <div class="m-card"><div class="m-sub" data-m="time"></div><div class="m-chips" id="timeChips"></div><div id="customBox" style="display:none"><input id="customMin" class="m-input" type="text" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="minutes"><div class="m-sub" id="customHint"></div></div></div>
+  <button class="m-btn main" id="mPlay" data-m="play"></button><button class="m-btn sm" data-back data-m="back"></button></div>
+ <div id="s-settings" class="m-screen"><h2 class="m-h" data-m="settings"></h2>
+  <div class="m-card"><div class="m-sub" data-m="language"></div><div class="m-chips" id="langChips"><button class="m-chip" data-l="ar">العربية</button><button class="m-chip" data-l="en">English</button><button class="m-chip" data-l="fr">Français</button></div></div>
+  <div class="m-card"><div class="m-set"><span data-m="sound"></span><button class="m-chip" id="mSound" style="min-width:110px"></button></div></div>
+  <button class="m-btn sm" data-back data-m="back"></button></div>
+ <div id="s-how" class="m-screen"><h2 class="m-h" data-m="how"></h2><div class="m-text" id="howText"></div><button class="m-btn sm" data-back data-m="back"></button></div>
+ <div id="s-about" class="m-screen"><img class="m-logo" src="logo.png" alt="" style="width:88px"><h2 class="m-h">Checkers Royale</h2><div class="m-text" id="aboutText" style="text-align:center"></div><button class="m-btn sm" data-back data-m="back"></button></div>
+</div></div>

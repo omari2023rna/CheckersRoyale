@@ -31,6 +31,7 @@ jobs:
       - run: npm ci || npm install
       - run: python3 tools/build_html.py
       - run: node tests/verify_2_00.mjs
+      - run: node tests/verify_buttons_vm.mjs
       - run: node cloudflare/tests/verify_cloudflare.mjs
       - name: Check live Cloudflare Worker registration flow compatibility
         if: ${{ inputs.deploy_cloudflare != true }}
@@ -159,7 +160,7 @@ jobs:
         env:
           CR_API_BASE: ${{ inputs.api_base }}
         run: python tools/build_html.py
-      - name: Install Windows wrapper deps & build portable x64 EXE
+      - name: Install Windows wrapper deps, run real Electron button test & build portable x64 EXE
         working-directory: windows
         shell: pwsh
         run: |
@@ -168,7 +169,13 @@ jobs:
           Write-Host "Using windows/icon.ico ($icoLen bytes)"
           if ($icoLen -lt 1024) { throw "windows/icon.ico is unexpectedly small ($icoLen bytes)" }
           npm install
+          npm run test:electron
           npm run dist:win
+          $exePath = "..\dist_windows\CheckersRoyale.exe"
+          if (-not (Test-Path $exePath)) { throw "Missing built EXE at $exePath" }
+          $exeLen = (Get-Item $exePath).Length
+          Write-Host "Verified built CheckersRoyale.exe ($exeLen bytes)"
+          if ($exeLen -lt 1000000) { throw "Built CheckersRoyale.exe is unexpectedly small ($exeLen bytes)" }
       - uses: actions/upload-artifact@v4
         with:
           name: CheckersRoyale-Windows-x64-EXE

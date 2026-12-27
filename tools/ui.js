@@ -50,6 +50,14 @@
     's-about': 's-settings'
   };
 
+  function diagReport(type, detail) {
+    try {
+      if (window.DesktopDiag && typeof window.DesktopDiag.report === 'function') {
+        window.DesktopDiag.report(type, detail);
+      }
+    } catch (_e) {}
+  }
+
   function storeGet(key) {
     try {
       if (window.DesktopStore && typeof window.DesktopStore.get === 'function') {
@@ -3147,10 +3155,6 @@
     }
     document.body.dataset.screen = id;
     document.body.dataset.sticky = FIXED_SCREENS.has(id) ? '1' : '0';
-    if (prevScreen !== id) {
-      const nextEl = $(id);
-      if (nextEl) void nextEl.offsetHeight;
-    }
 
     if (id === 's-offline') updateOfflineVisibility();
     else if (id === 's-placement') renderPlacementScreen();
@@ -3195,6 +3199,12 @@
       loadPrivacyScreen();
     } else if (id === 's-how') renderHowTo();
     else if (id === 's-about') renderAbout();
+
+    if (prevScreen !== id) {
+      const nextEl = $(id);
+      if (nextEl) void nextEl.offsetHeight;
+      diagReport('ui:screen', `${prevScreen || '-'}->${id}`);
+    }
   }
 
   function goBack() {
@@ -5857,6 +5867,26 @@
     });
   })();
 
+  // Renderer diagnostic hooks (active only inside Electron DesktopDiag bridge)
+  if (window.DesktopDiag && typeof window.DesktopDiag.report === 'function') {
+    window.addEventListener('error', (ev) => {
+      const loc = ev && ev.filename ? `${ev.filename.split('/').pop()}:${ev.lineno || 0}` : '';
+      diagReport('ui:error', `${loc} ${(ev && ev.message) || 'error'}`);
+    });
+    window.addEventListener('unhandledrejection', (ev) => {
+      const reason = ev && ev.reason;
+      diagReport('ui:rejection', (reason && reason.message) ? reason.message : String(reason || 'rejection'));
+    });
+    if (window.DesktopDiag.verbose) {
+      document.addEventListener('click', (ev) => {
+        const el = ev && ev.target && typeof ev.target.closest === 'function' ? ev.target.closest('button,[role="button"]') : null;
+        if (el) {
+          diagReport('ui:click', `id=${el.id || '-'} screen=${currentScreenId()} disabled=${!!el.disabled}`);
+        }
+      }, true);
+    }
+  }
+
   // Boot (non-blocking: never traps first-launch buttons behind a network request)
   (function boot() {
     document.body.dataset.view = 'menu';
@@ -5883,6 +5913,12 @@
         }
       });
     }
+    const allBtns = document.querySelectorAll('button[id]');
+    let wiredCount = 0;
+    allBtns.forEach(b => { if (typeof b.onclick === 'function') wiredCount++; });
+    const backCount = document.querySelectorAll('[data-back]').length;
+    diagReport('ui:wired', `buttons=${allBtns.length} onclick=${wiredCount} back=${backCount}`);
+    diagReport('ui:init', `version=${APP_VERSION} screen=${currentScreenId()}`);
   })();
 
   window.__cr = {
