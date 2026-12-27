@@ -11,7 +11,6 @@
 		CR0000000000000000000002 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = CR0000000000000000000012 /* SceneDelegate.swift */; };
 		CR0000000000000000000003 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CR0000000000000000000013 /* ViewController.swift */; };
 		CR0000000000000000000004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CR0000000000000000000014 /* Assets.xcassets */; };
-		CR0000000000000000000005 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = CR0000000000000000000015 /* LaunchScreen.storyboard */; };
 		CR0000000000000000000006 /* www in Resources */ = {isa = PBXBuildFile; fileRef = CR0000000000000000000017 /* www */; };
 /* End PBXBuildFile section */
 
@@ -128,7 +127,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				CR0000000000000000000004 /* Assets.xcassets in Resources */,
-				CR0000000000000000000005 /* LaunchScreen.storyboard in Resources */,
 				CR0000000000000000000006 /* www in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -155,7 +153,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
-				COPY_PHASE_STRIP = NO;
+				COPY_FILE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
@@ -172,8 +170,8 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				COPY_FILE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf-with-dsym;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_STRINGS = NO;
@@ -229,27 +227,6 @@
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
-
-/* Begin XCConfigurationList section */
-		CR0000000000000000000070 /* Build configuration list for PBXNativeTarget "CheckersRoyale" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				CR0000000000000000000092 /* Debug */,
-				CR0000000000000000000093 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		CR0000000000000000000071 /* Build configuration list for PBXProject "CheckersRoyale" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				CR0000000000000000000090 /* Debug */,
-				CR0000000000000000000091 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-/* End XCConfigurationList section */
 
 	};
 	rootObject = CR0000000000000000000080 /* Project object */;
