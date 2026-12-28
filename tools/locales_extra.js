@@ -1602,7 +1602,7 @@
         Blunder: '导致重大子力或局面损失的失着。',
         Opening: '仅标记为理论开局，不覆盖着法质量评级。'
       },
-      modeLabels: { ai: 'Bot', pvp: '本地双人', ranked: '排位赛', casual_match: '休闲赛', casual: '公共房间', friend: '好友' },
+      modeLabels: { ai: '机器人', pvp: '本地双人', ranked: '排位赛', casual_match: '休闲赛', casual: '公共房间', friend: '好友' },
       statsW: '胜', statsL: '负', statsD: '和', eloLbl: 'ELO', globalRankLbl: '全球排名',
       pwUpdated: '密码已更新。',
       changeDisplayNameBtn: '修改显示名称',
@@ -1949,7 +1949,7 @@
         Blunder: '大きな駒損や敗勢につながる失着。',
         Opening: '定跡タグのみ — 評価自体は上書きしません。'
       },
-      modeLabels: { ai: 'Bot', pvp: 'ローカル2人', ranked: 'ランク', casual_match: 'カジュアル', casual: '公開ルーム', friend: 'フレンド' },
+      modeLabels: { ai: 'ボット', pvp: 'ローカル2人', ranked: 'ランク', casual_match: 'カジュアル', casual: '公開ルーム', friend: 'フレンド' },
       statsW: '勝', statsL: '敗', statsD: '分', eloLbl: 'ELO', globalRankLbl: '世界順位',
       pwUpdated: 'パスワードを更新しました。',
       changeDisplayNameBtn: '表示名を変更',
@@ -2296,7 +2296,7 @@
         Blunder: '큰 기물 손실이나 패배로 이어지는 실책.',
         Opening: '오프닝 태그일 뿐이며 품질 평가를 덮어쓰지 않습니다.'
       },
-      modeLabels: { ai: 'Bot', pvp: '로컬2인', ranked: '랭크', casual_match: '캐주얼', casual: '공개 방', friend: '친구' },
+      modeLabels: { ai: '봇', pvp: '로컬2인', ranked: '랭크', casual_match: '캐주얼', casual: '공개 방', friend: '친구' },
       statsW: '승', statsL: '패', statsD: '무', eloLbl: 'ELO', globalRankLbl: '글로벌 순위',
       pwUpdated: '비밀번호가 변경되었습니다.',
       changeDisplayNameBtn: '표시 이름 변경',
