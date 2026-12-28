@@ -841,7 +841,7 @@
       roomJoinedMsg: 'Opponent joined — match started!',
       matchFoundMsg: 'Opponent found — match started!',
       inviteSentMsg: 'Invite sent.',
-      aboutDesc: '8×8 checkers with flying kings, mandatory capture, forward-first man captures with 4-direction multi-capture chains, six Bot levels, online & offline play.',
+      aboutDesc: '8×8 checkers with flying kings, mandatory capture, forward-first man captures with 4-direction multi-capture chains, six Bot difficulty levels, online & offline play.',
       versionLabel: 'Version', copyrightLabel: '© 2026 Checkers Royale',
       rNames: { Royal: 'Royal', Masterpiece: 'Masterpiece', Excellent: 'Excellent', Solid: 'Solid', Mistake: 'Mistake', Blunder: 'Blunder', Opening: 'Opening' },
       rDescs: {
