@@ -5187,7 +5187,14 @@
         'Départ : le pion blanc est prêt à démarrer une rafle légale vers l’avant.',
         'Étape 1 : le pion effectue sa première prise en diagonale vers l’avant (seul départ autorisé).',
         'Étape 2 : après la première prise, il continue en diagonale vers l’arrière dans la même rafle !'
-      ]
+      ],
+es: ["Inicio: la ficha blanca está lista para iniciar una secuencia legal de capturas hacia adelante.","Paso 1: la ficha realiza su primera captura en diagonal hacia adelante (la única forma permitida de comenzar).","Paso 2: después de la primera captura, continúa capturando en diagonal hacia atrás dentro de la misma secuencia."],
+de: ["Start: Der weiße Stein kann eine legale Schlagfolge mit einem Schlag nach vorne beginnen.","Schritt 1: Der Stein schlägt zum ersten Mal diagonal nach vorne (nur so darf die Schlagfolge beginnen).","Schritt 2: Nach dem ersten Schlag setzt er dieselbe Schlagfolge diagonal rückwärts fort."],
+pt: ["Início: a peça branca está pronta para começar uma sequência legal de capturas para frente.","Etapa 1: a peça faz sua primeira captura na diagonal para frente (a única forma permitida de iniciar).","Etapa 2: depois da primeira captura, continua capturando na diagonal para trás na mesma sequência."],
+ru: ["Начало: белая шашка готова начать допустимую цепочку взятий ходом вперёд.","Шаг 1: шашка выполняет первое взятие по диагонали вперёд — это единственный разрешённый способ начать.","Шаг 2: после первого взятия она продолжает ту же цепочку, выполняя взятие по диагонали назад."],
+zh: ["开始：白色棋子准备先向前开始合法的连续吃子。","第 1 步：棋子首次沿对角线向前吃子（这是唯一允许的起始方向）。","第 2 步：首次吃子后，棋子在同一连续吃子中继续沿对角线向后吃子。"],
+ja: ["開始：白い駒は前方向から合法な連続取りを始める準備ができています。","ステップ1：駒が斜め前方向へ最初の取りを行います（開始時に許される唯一の方向です）。","ステップ2：最初の取りの後、同じ連続取りの中で斜め後ろ方向へ進みます。"],
+ko: ["시작: 흰 말이 앞으로 시작하는 합법적인 연속 잡기를 준비합니다.","1단계: 말이 대각선 앞으로 첫 잡기를 합니다(허용되는 유일한 시작 방향).","2단계: 첫 잡기 후 같은 연속 잡기에서 대각선 뒤쪽으로 계속 잡습니다."]
     };
 
     const cards = [
@@ -5196,70 +5203,140 @@
         ar: ['1. مقدمة وهدف اللعبة', 'هدفك في Checkers Royale هو أسر جميع قطع الخصم، أو حصره بلا أي نقلة قانونية، أو الفوز عند انتهاء وقته، أو عند استسلامه.'],
         en: ['1. Intro & Goal of the Game', 'Your goal in Checkers Royale is to capture all opponent pieces, leave them with no legal moves, win on time, or force a resignation.'],
         fr: ['1. Introduction et objectif', 'Votre objectif dans Checkers Royale est de capturer toutes les pièces adverses, bloquer tout coup légal, gagner au temps ou provoquer l’abandon.']
-      },
+      ,
+        es: ["1. Introducción y objetivo","El objetivo es capturar todas las piezas rivales, dejar al rival sin movimientos legales, ganar por tiempo o provocar su rendición."],
+        de: ["1. Einführung und Spielziel","Ziel ist es, alle gegnerischen Steine zu schlagen, dem Gegner alle legalen Züge zu nehmen, auf Zeit zu gewinnen oder seine Aufgabe zu erreichen."],
+        pt: ["1. Introdução e objetivo","O objetivo é capturar todas as peças adversárias, deixar o adversário sem jogadas legais, vencer pelo tempo ou provocar sua desistência."],
+        ru: ["1. Введение и цель игры","Цель — взять все шашки соперника, лишить его допустимых ходов, победить по времени или добиться его сдачи."],
+        zh: ["1. 游戏简介与目标","目标是吃掉对手的所有棋子、使对手无合法走法、通过超时获胜或迫使对手认输。"],
+        ja: ["1. ゲームの概要と目的","相手の駒をすべて取る、相手の合法手をなくす、時間切れで勝つ、または相手の投了によって勝利することが目的です。"],
+        ko: ["1. 게임 소개 및 목표","상대의 말을 모두 잡거나, 상대에게 합법적인 수가 없게 하거나, 시간 초과 또는 상대의 기권으로 승리하는 것이 목표입니다."]},
       {
         ch: 'basics',
         ar: ['2. رقعة 8×8 والمربعات الداكنة والوضعية الابتدائية', 'تُقام المباراة على المربعات الداكنة فقط من رقعة 8×8. يبدأ كل لاعب بـ 12 قطعة موزعة على أول 3 صفوف داكنة، والأبيض يبدأ اللعب أولاً.'],
         en: ['2. 8×8 Board, Dark Squares & Starting Setup', 'Play takes place strictly on the dark squares of an 8×8 board. Each side starts with 12 pieces on the first 3 dark rows, and White moves first.'],
         fr: ['2. Damier 8×8, cases foncées et position initiale', 'Le jeu se joue uniquement sur les cases foncées d’un damier 8×8. Chaque joueur démarre avec 12 pièces sur les 3 premières rangées foncées ; les Blancs jouent en premier.'],
         svg: typeof HT.startingBoard === 'function' ? HT.startingBoard() : ''
-      },
+      ,
+        es: ["2. Tablero 8×8, casillas oscuras y posición inicial","La partida se juega únicamente en las casillas oscuras de un tablero de 8×8. Cada jugador comienza con 12 piezas en las tres primeras filas oscuras y las Blancas mueven primero."],
+        de: ["2. 8×8-Brett, dunkle Felder und Ausgangsstellung","Gespielt wird nur auf den dunklen Feldern eines 8×8-Bretts. Beide Seiten beginnen mit 12 Steinen auf den ersten drei dunklen Reihen; Weiß zieht zuerst."],
+        pt: ["2. Tabuleiro 8×8, casas escuras e posição inicial","A partida ocorre somente nas casas escuras de um tabuleiro 8×8. Cada lado começa com 12 peças nas três primeiras fileiras escuras, e as Brancas jogam primeiro."],
+        ru: ["2. Доска 8×8, тёмные клетки и начальная расстановка","Игра проходит только на тёмных клетках доски 8×8. У каждой стороны по 12 шашек на первых трёх тёмных рядах; первыми ходят белые."],
+        zh: ["2. 8×8 棋盘、深色格与初始布局","对局只在 8×8 棋盘的深色格上进行。双方各有 12 枚棋子，摆在最初的三排深色格上，白方先行。"],
+        ja: ["2. 8×8盤・暗いマス・初期配置","対局は8×8盤の暗いマスだけを使います。双方は最初の3段の暗いマスに12個ずつ駒を置き、白が先手です。"],
+        ko: ["2. 8×8 보드, 어두운 칸 및 초기 배치","8×8 보드의 어두운 칸에서만 경기합니다. 양쪽은 처음 세 줄의 어두운 칸에 말 12개씩 배치하며 백이 먼저 둡니다."]},
       {
         ch: 'basics',
         ar: ['3. حركة الجندي العادي', 'يتحرك الجندي العادي مربعاً واحداً قطرياً إلى الأمام نحو مربع فارغ. لا يتحرك للخلف في النقلات العادية دون أسر.'],
         en: ['3. Man Movement', 'A regular man moves one diagonal square forward into an empty dark square. It cannot move backward on a normal non-capture move.'],
         fr: ['3. Déplacement du pion', 'Un pion avance d’une case en diagonale vers une case foncée libre. Il ne recule jamais lors d’un déplacement simple.'],
         svg: HT.manMove()
-      },
+      ,
+        es: ["3. Movimiento de la ficha normal","Una ficha normal avanza una casilla en diagonal hacia adelante hasta una casilla oscura vacía. No puede retroceder en un movimiento normal sin captura."],
+        de: ["3. Zug eines normalen Steins","Ein normaler Stein zieht ein Feld diagonal vorwärts auf ein freies dunkles Feld. Bei einem normalen Zug ohne Schlag darf er nicht rückwärts ziehen."],
+        pt: ["3. Movimento da peça comum","Uma peça comum avança uma casa na diagonal para uma casa escura vazia. Em um movimento normal sem captura, ela não pode andar para trás."],
+        ru: ["3. Ход простой шашки","Простая шашка перемещается на одну клетку по диагонали вперёд на свободное тёмное поле. При обычном ходе без взятия назад ходить нельзя."],
+        zh: ["3. 普通棋子的移动","普通棋子沿对角线向前移动一格，落在空的深色格上。普通移动时不能向后走。"],
+        ja: ["3. 通常駒の動き","通常駒は斜め前の空いている暗いマスへ1マス進みます。通常移動では後ろに進めません。"],
+        ko: ["3. 일반 말의 이동","일반 말은 대각선 앞으로 한 칸 이동해 비어 있는 어두운 칸에 놓습니다. 일반 이동에서는 뒤로 갈 수 없습니다."]},
       {
         ch: 'captures',
         ar: ['4. الأسر العادي (الأول للأمام فقط)', 'للأسر يقفز الجندي فوق قطعة الخصم المجاورة إلى مربع فارغ خلفها. يجب أن يكون الأسر الأول إلى الأمام فقط؛ بدء الأسر للخلف ممنوع.'],
         en: ['4. Capture (Forward-First for Men)', 'To capture, a man jumps diagonally over an adjacent opponent piece into an empty square behind it. A man’s FIRST capture must also be diagonally forward only — starting backward is forbidden.'],
         fr: ['4. Prise simple (avant en premier pour le pion)', 'Pour capturer, un pion saute par-dessus une pièce adverse adjacente vers une case vide derrière. Sa PREMIÈRE prise doit obligatoirement se faire vers l’avant.'],
         svg: HT.capture()
-      },
+      ,
+        es: ["4. Captura (primero hacia adelante)","Para capturar, una ficha salta en diagonal sobre una pieza rival adyacente y cae en una casilla vacía detrás de ella. La PRIMERA captura de una ficha normal debe ser hacia adelante; no se puede iniciar hacia atrás."],
+        de: ["4. Schlagen (bei normalen Steinen zuerst vorwärts)","Zum Schlagen springt ein Stein diagonal über einen benachbarten gegnerischen Stein auf ein freies Feld dahinter. Der ERSTE Schlag eines normalen Steins muss vorwärts erfolgen; rückwärts darf er nicht beginnen."],
+        pt: ["4. Captura (primeiro para frente)","Para capturar, a peça salta na diagonal sobre uma peça adversária adjacente e cai em uma casa vazia atrás dela. A PRIMEIRA captura de uma peça comum deve ser para frente; não pode começar para trás."],
+        ru: ["4. Взятие (первое — только вперёд)","Для взятия шашка перепрыгивает по диагонали через соседнюю шашку соперника на свободную клетку за ней. ПЕРВОЕ взятие простой шашкой разрешено только вперёд; начинать назад нельзя."],
+        zh: ["4. 吃子（普通棋子首次只能向前）","吃子时，棋子沿对角线跳过相邻的对方棋子，落在其后方的空格。普通棋子的第一次吃子必须向前，不能从向后吃子开始。"],
+        ja: ["4. 駒を取る（通常駒の初回は前方向のみ）","斜め隣の相手駒を飛び越え、その後ろの空きマスに着地すると取れます。通常駒の最初の取りは必ず前方向で、後ろ向きから始めることはできません。"],
+        ko: ["4. 잡기 (일반 말의 첫 잡기는 전진만 가능)","대각선으로 인접한 상대 말을 뛰어넘어 그 뒤의 빈칸에 착지하면 잡습니다. 일반 말의 첫 잡기는 반드시 앞으로 해야 하며 뒤로 시작할 수 없습니다."]},
       {
         ch: 'captures',
-        ar: ['5. الأسر الإجباري وعدم وجود قاعدة أطول سلسلة', 'إذا توفرت أي فرصة أسر قانونية وجب تنفيذها ولا يُسمح بنقلة عادية. لا توجد قاعدة إجبار أطول سلسلة (no longest-capture rule) — يمكنك اختيار أي قطعة ومسار أسر قانوني.'],
+        ar: ['5. الأسر الإجباري وعدم وجود قاعدة أطول سلسلة', 'إذا توفرت أي فرصة أسر قانونية وجب تنفيذها ولا يُسمح بنقلة عادية. لا توجد قاعدة تُلزمك باختيار أطول سلسلة أسر؛ يمكنك اختيار أي قطعة وأي مسار أسر قانوني.'],
         en: ['5. Mandatory Capture (No Longest-Capture Rule)', 'Whenever a legal capture is available, you must capture. There is no longest-capture rule — you may choose any piece that has a legal capture sequence.'],
-        fr: ['5. Prise obligatoire (pas de prise majoritaire)', 'Lorsqu’une prise légale existe, elle est obligatoire. Il n’y a pas de règle de prise majoritaire (no longest-capture rule) : choisissez toute pièce pouvant capturer.'],
+        fr: ['5. Prise obligatoire (pas de prise majoritaire)', 'Lorsqu’une prise légale existe, elle est obligatoire. Il n’y a pas de règle de prise majoritaire  : vous pouvez choisir toute pièce disposant d’une prise légale, sans obligation de choisir la plus longue rafle.'],
         svg: HT.multiCapture()
-      },
+      ,
+        es: ["5. Captura obligatoria (sin regla de captura máxima)","Si existe una captura legal, debes realizarla. No hay una regla que obligue a elegir la secuencia más larga: puedes elegir cualquier pieza que tenga una captura legal."],
+        de: ["5. Schlagzwang (keine Pflicht zur längsten Schlagfolge)","Wenn ein legaler Schlag möglich ist, musst du schlagen. Es gibt keine Pflicht, die längste Schlagfolge zu wählen; du darfst jeden Stein mit einer legalen Schlagmöglichkeit auswählen."],
+        pt: ["5. Captura obrigatória (sem regra da maior captura)","Se houver uma captura legal, ela deve ser feita. Não é obrigatório escolher a sequência mais longa: você pode escolher qualquer peça que tenha uma captura legal."],
+        ru: ["5. Обязательное взятие (без правила максимального взятия)","Если доступно допустимое взятие, его необходимо выполнить. Выбирать самую длинную цепочку не требуется: можно выбрать любую шашку с допустимым взятием."],
+        zh: ["5. 强制吃子（没有最长吃子规则）","只要存在合法吃子，就必须吃子。没有必须选择最长吃子路线的规则；可以选择任何能够合法吃子的棋子。"],
+        ja: ["5. 強制取り（最多取りの規則なし）","合法な取りがあれば必ず実行します。最も多く取れる手を選ぶ義務はなく、合法な取りができる駒を自由に選べます。"],
+        ko: ["5. 강제 잡기 (최대 잡기 규칙 없음)","합법적인 잡기가 가능하면 반드시 잡아야 합니다. 가장 많이 잡는 연속 잡기를 선택할 의무는 없으며, 잡을 수 있는 말 중 하나를 선택하면 됩니다."]},
       {
         ch: 'captures',
         ar: ['6. الأسر المتعدد وتغيير الاتجاه (تجربة تفاعلية)', 'بعد الأسر الأول للأمام، تواصل القطعة نفسها الأسر في أي من الاتجاهات القطرية الأربعة (للأمام أو للخلف) وتغيّر اتجاهها بحرية ما دامت هناك فرصة أسر أخرى. جرّب الخطوات أدناه:'],
         en: ['6. Multi-Capture Chains (Interactive)', 'After the first forward capture, the same piece must continue jumping in any of the 4 diagonal directions (forward or backward, changing direction freely) as long as another legal jump exists. Step through below:'],
         fr: ['6. Rafle et changement de direction (Interactif)', 'Après la première prise vers l’avant, la même pièce poursuit dans les 4 diagonales (avant ou arrière) tant qu’une autre prise légale existe. Testez les étapes ci-dessous :'],
         interactiveChain: true
-      },
+      ,
+        es: ["6. Capturas múltiples y cambio de dirección (interactivo)","Después de la primera captura hacia adelante, la misma pieza debe seguir capturando en cualquiera de las cuatro diagonales, hacia adelante o atrás, y puede cambiar de dirección mientras exista otra captura legal. Prueba los pasos siguientes:"],
+        de: ["6. Mehrfachschläge und Richtungswechsel (interaktiv)","Nach dem ersten Schlag vorwärts muss derselbe Stein weiter in einer der vier Diagonalen schlagen, vorwärts oder rückwärts. Er darf die Richtung wechseln, solange ein weiterer legaler Schlag möglich ist. Probiere die Schritte aus:"],
+        pt: ["6. Capturas múltiplas e mudança de direção (interativo)","Após a primeira captura para frente, a mesma peça deve continuar capturando em qualquer uma das quatro diagonais, para frente ou para trás, podendo mudar de direção enquanto houver outra captura legal. Experimente as etapas:"],
+        ru: ["6. Серия взятий и смена направления (интерактивно)","После первого взятия вперёд та же шашка должна продолжать брать по любой из четырёх диагоналей — вперёд или назад — и может менять направление, пока доступно следующее допустимое взятие. Попробуйте шаги ниже:"],
+        zh: ["6. 连续吃子与改变方向（互动演示）","首次向前吃子后，同一棋子必须继续沿四个对角方向之一吃子，可以向前或向后，并可在仍有合法吃子时改变方向。请尝试下面的步骤："],
+        ja: ["6. 連続取りと方向転換（操作デモ）","最初に前方向へ取った後、同じ駒は合法な取りが残っている限り、前後を含む4方向の斜めへ連続して取ります。途中で方向を変えることもできます。下の手順を試してください："],
+        ko: ["6. 연속 잡기 및 방향 전환 (대화형)","첫 번째 전진 잡기 후 같은 말은 합법적인 잡기가 남아 있는 동안 앞뒤 네 대각선 방향으로 계속 잡아야 하며, 진행 중 방향을 바꿀 수 있습니다. 아래 단계를 확인해 보세요:"]},
       {
         ch: 'captures',
         ar: ['7. منع أسر نفس القطعة مرتين في السلسلة', 'لا يُسمح للقطعة بالقفز فوق نفس قطعة الخصم أكثر من مرة خلال سلسلة أسر واحدة. تُزال القطع المأسورة فوراً، ولا ينتقل الدور والساعة إلا بعد انتهاء السلسلة كاملة.'],
         en: ['7. No Capturing the Same Piece Twice', 'You may never jump over the same opponent piece twice inside a single multi-capture chain. Captured pieces are removed immediately, and the turn/clock switches only when the full chain finishes.'],
         fr: ['7. Interdiction de reprendre la même pièce', 'Une pièce ne peut jamais sauter deux fois par-dessus la même pièce adverse durant une rafle. Les pièces prises sont retirées immédiatement et le tour change à la fin de la chaîne.'],
         svg: typeof HT.noRepeatCapture === 'function' ? HT.noRepeatCapture() : ''
-      },
+      ,
+        es: ["7. No capturar la misma pieza dos veces","No puedes saltar sobre la misma pieza rival más de una vez durante una cadena de capturas. Las piezas capturadas se retiran de inmediato y el turno y el reloj solo cambian cuando termina toda la cadena."],
+        de: ["7. Keine Figur zweimal schlagen","Du darfst innerhalb einer Schlagfolge nicht zweimal über denselben gegnerischen Stein springen. Geschlagene Steine werden sofort entfernt; Zug und Uhr wechseln erst, wenn die gesamte Schlagfolge beendet ist."],
+        pt: ["7. Não capturar a mesma peça duas vezes","Você não pode saltar sobre a mesma peça adversária mais de uma vez na mesma sequência. As peças capturadas são removidas imediatamente, e a vez e o relógio só mudam quando toda a sequência termina."],
+        ru: ["7. Нельзя брать одну и ту же шашку дважды","В одной цепочке взятий нельзя перепрыгивать через одну и ту же шашку соперника более одного раза. Взятые шашки удаляются сразу, а ход и часы переключаются только после завершения всей цепочки."],
+        zh: ["7. 不得重复吃同一枚棋子","在同一连续吃子过程中，不能重复跳过同一枚对方棋子。被吃的棋子会立即移除，只有整条连续吃子结束后才换手并切换棋钟。"],
+        ja: ["7. 同じ駒を二度取らない","一連の連続取りの中で、同じ相手駒を二度飛び越えて取ることはできません。取られた駒はすぐに取り除かれ、連続取り全体が終わってから手番と時計が切り替わります。"],
+        ko: ["7. 같은 말을 두 번 잡지 않기","하나의 연속 잡기에서 같은 상대 말을 두 번 뛰어넘어 잡을 수 없습니다. 잡힌 말은 즉시 제거되며, 전체 연속 잡기가 끝난 뒤에만 차례와 시계가 바뀝니다."]},
       {
         ch: 'kings',
-        ar: ['8. الترقية إلى الملك الطائر', 'عندما يصل الجندي إلى آخر صف في جهة الخصم يترقّى فوراً إلى ملك طائر وتنتهي النقلـة فوراً (ends immediately)، حتى لو كانت هناك فرصة أسر إضافية بعد الترقية.'],
+        ar: ['8. الترقية إلى الملك الطائر', 'عندما يصل الجندي إلى آخر صف في جهة الخصم يترقّى فوراً إلى ملك طائر وتنتهي النقلـة فوراً ، حتى لو كانت هناك فرصة أسر إضافية بعد الترقية.'],
         en: ['8. Promotion to Flying King', 'When a man reaches the opponent’s back row, it promotes into a flying king and the turn ends immediately — even if another jump would have been available.'],
-        fr: ['8. Promotion en dame volante', 'Lorsqu’un pion atteint la dernière rangée adverse, il devient une dame volante et le tour s’arrête immédiatement (ends immediately), même si une autre prise était possible.'],
+        fr: ['8. Promotion en dame volante', 'Lorsqu’un pion atteint la dernière rangée adverse, il devient une dame volante et le tour s’arrête immédiatement même si une autre prise était possible.'],
         svg: HT.promotion()
-      },
+      ,
+        es: ["8. Promoción a dama voladora","Cuando una ficha llega a la última fila del rival, se convierte inmediatamente en dama voladora y el turno termina al instante, aunque hubiera otra captura disponible."],
+        de: ["8. Umwandlung zur fliegenden Dame","Erreicht ein Stein die letzte Reihe des Gegners, wird er sofort zur fliegenden Dame und der Zug endet unmittelbar, auch wenn ein weiterer Schlag möglich wäre."],
+        pt: ["8. Promoção a dama voadora","Quando uma peça alcança a última fileira do adversário, ela se transforma imediatamente em dama voadora e a vez termina na mesma hora, mesmo que houvesse outra captura possível."],
+        ru: ["8. Превращение в летающую дамку","Когда шашка достигает последнего ряда соперника, она сразу становится летающей дамкой, а ход немедленно заканчивается, даже если было возможно ещё одно взятие."],
+        zh: ["8. 升变为飞王","普通棋子到达对方底线时会立即升变为飞王，并马上结束本回合，即使当时还存在其他吃子机会。"],
+        ja: ["8. フライングキングへの昇格","駒が相手側の最終段に到達すると、すぐにフライングキングへ昇格し、その時点で手番が終了します。追加の取りが可能でも続けません。"],
+        ko: ["8. 플라잉 킹으로 승급","말이 상대편 마지막 줄에 도달하면 즉시 플라잉 킹으로 승급하고 차례가 끝납니다. 추가로 잡을 수 있는 말이 있어도 계속하지 않습니다."]},
       {
         ch: 'kings',
         ar: ['9. حركة الملك الطائر والأسر عن بُعد', 'يتحرك الملك الطائر قطرياً لأي عدد من المربعات الفارغة للأمام أو للخلف، كما يأسر عن بُعد في جميع الاتجاهات القطرية الأربعة ويهبط على أي مربع فارغ خلف القطعة المأسورة.'],
         en: ['9. Flying King Movement & Long-Range Capture', 'A flying king glides any number of empty diagonal squares forward or backward, and captures from a distance in all 4 diagonal directions, landing on any empty square behind the captured piece.'],
         fr: ['9. Dame volante : déplacement et prise à distance', 'La dame volante glisse librement sur toute diagonale avant ou arrière et capture à distance dans les 4 directions en s’arrêtant sur n’importe quelle case vide derrière la pièce prise.'],
         svg: HT.flyingCapture()
-      },
+      ,
+        es: ["9. Movimiento de la dama voladora y captura a distancia","La dama voladora se desplaza cualquier número de casillas diagonales vacías hacia adelante o atrás y captura a distancia en las cuatro diagonales. Puede aterrizar en cualquier casilla vacía detrás de la pieza capturada."],
+        de: ["9. Zug der fliegenden Dame und Schlagen aus der Distanz","Die fliegende Dame zieht beliebig weit diagonal vorwärts oder rückwärts und schlägt aus der Distanz in allen vier Diagonalen. Sie darf auf jedem freien Feld hinter dem geschlagenen Stein landen."],
+        pt: ["9. Movimento da dama voadora e captura à distância","A dama voadora percorre qualquer quantidade de casas diagonais vazias para frente ou para trás e captura à distância nas quatro diagonais. Ela pode parar em qualquer casa vazia atrás da peça capturada."],
+        ru: ["9. Ход летающей дамки и взятие на расстоянии","Летающая дамка перемещается на любое число свободных клеток по диагонали вперёд или назад и берёт на расстоянии во всех четырёх диагоналях. После взятия она может остановиться на любой свободной клетке за снятой шашкой."],
+        zh: ["9. 飞王移动与远距离吃子","飞王可以沿任意对角线向前或向后移动任意数量的空格，也可以沿四个对角方向远距离吃子，并落在被吃棋子后方的任意空格。"],
+        ja: ["9. フライングキングの移動と遠距離取り","フライングキングは前後どの斜め方向にも空きマスを好きな数だけ進めます。4方向すべてで遠距離から取り、取った駒の後ろにある任意の空きマスへ着地できます。"],
+        ko: ["9. 플라잉 킹 이동 및 원거리 잡기","플라잉 킹은 앞뒤 대각선 방향으로 빈칸을 원하는 만큼 이동하며 네 대각선 방향 모두에서 원거리 잡기를 할 수 있습니다. 잡은 말 뒤쪽의 빈칸 어디에나 착지할 수 있습니다."]},
       {
         ch: 'kings',
         ar: ['10. حركة الملك الطائر الحرة على القطر', 'تُستخدم سرعة الملك الطائر في الهجوم والسيطرة على الأقطار الرئيسية ومنع خصمك من الوصول إلى صف الترقية.'],
         en: ['10. Diagonal Control with Flying Kings', 'Flying kings control long diagonals across the entire board, defending your back row and cutting off opponent promotions.'],
         fr: ['10. Contrôle des diagonales avec la dame', 'La dame volante contrôle les grandes diagonales pour défendre votre camp et bloquer les promotions adverses.'],
         svg: HT.kingMove()
-      },
+      ,
+        es: ["10. Control de las diagonales con damas voladoras","Las damas voladoras dominan las diagonales largas de todo el tablero, protegen tu última fila y pueden impedir que el rival alcance la fila de promoción."],
+        de: ["10. Diagonalen mit fliegenden Damen kontrollieren","Fliegende Damen beherrschen lange Diagonalen über das ganze Brett, schützen die eigene Grundreihe und können gegnerische Umwandlungen verhindern."],
+        pt: ["10. Controle das diagonais com damas voadoras","As damas voadoras controlam as diagonais longas do tabuleiro, defendem sua última fileira e podem impedir que o adversário alcance a fileira de promoção."],
+        ru: ["10. Контроль диагоналей летающими дамками","Летающие дамки контролируют длинные диагонали всей доски, защищают последний ряд и мешают сопернику добраться до ряда превращения."],
+        zh: ["10. 利用飞王控制对角线","飞王可以控制棋盘上的长对角线，保护己方底线，并阻止对手到达升变底线。"],
+        ja: ["10. フライングキングで斜めのラインを支配する","フライングキングは盤全体の長い斜めのラインを制圧し、自陣の最終段を守り、相手の昇格を阻止できます。"],
+        ko: ["10. 플라잉 킹으로 대각선 통제","플라잉 킹은 보드 전체의 긴 대각선을 장악하고 자기 진영의 마지막 줄을 지키며 상대의 승급을 막을 수 있습니다."]},
       {
         ch: 'kings',
         ar: ['11. شروط الفوز والتعادل', ''],
@@ -5268,7 +5345,7 @@
         bullets: {
           ar: [
             'الفوز: أسر جميع قطع الخصم، أو عدم وجود نقلة قانونية له، أو نفاد وقته، أو استسلامه، أو عدم عودته بعد انقطاع الاتصال.',
-            'التعادل: تكرار نفس الوضعية والدور ثلاث مرات، أو مرور 80 نصف نقلة (80 half-moves) دون أسر أو حركة جندي.'
+            'التعادل: تكرار نفس الوضعية والدور ثلاث مرات، أو مرور 80 نصف نقلة دون أسر أو تحريك جندي خلال 80 نصف نقلة.'
           ],
           en: [
             'Win: Capture all opponent pieces, leave them with no legal moves, win on time, opponent resignation, or disconnect forfeit.',
@@ -5276,16 +5353,37 @@
           ],
           fr: [
             'Victoire : capturer toutes les pièces adverses, bloquer tout coup légal, victoire au temps, abandon ou déconnexion.',
-            'Nulle : triple répétition de la même position et du même trait, ou 80 demi-coups (80 half-moves) sans prise ni mouvement de pion.'
+            'Nulle : triple répétition de la même position et du même trait, ou 80 demi-coups sans prise ni déplacement d’un pion pendant 80 demi-coups.'
           ]
-        }
-      },
+        ,
+          es: ["Victoria: capturar todas las piezas rivales, dejar al rival sin movimientos legales, ganar por tiempo, por abandono o por desconexión.","Tablas: repetir tres veces la misma posición y el mismo turno, o completar 80 medios movimientos sin captura ni movimiento de una ficha normal."],
+          de: ["Sieg: alle gegnerischen Steine schlagen, dem Gegner alle legalen Züge nehmen, auf Zeit gewinnen oder durch Aufgabe bzw. Verbindungsabbruch gewinnen.","Remis: dieselbe Stellung mit demselben Zugrecht dreimal wiederholen oder 80 Halbzüge ohne Schlag und ohne Zug eines normalen Steins."],
+          pt: ["Vitória: capturar todas as peças adversárias, deixar o adversário sem jogadas legais, vencer pelo tempo, por desistência ou por desconexão.","Empate: repetir três vezes a mesma posição e o mesmo lado a jogar, ou completar 80 meios-lances sem captura nem movimento de peça comum."],
+          ru: ["Победа: взять все шашки соперника, лишить его допустимых ходов, победить по времени, сдаче или отключению соперника.","Ничья: трижды повторить одну и ту же позицию и очередь хода либо выполнить 80 полуходов без взятия и хода простой шашкой."],
+          zh: ["获胜：吃掉对手所有棋子、使对手无合法走法、因对手超时、认输或断线而获胜。","和棋：相同局面和行棋方重复三次，或连续完成 80 个半回合且没有吃子或普通棋子移动。"],
+          ja: ["勝利：相手の駒をすべて取る、相手の合法手をなくす、時間切れ・投了・接続切断によって勝つ。","引き分け：同じ局面と手番が3回繰り返されるか、駒取りも通常駒の移動もないまま80半手が経過する。"],
+          ko: ["승리: 상대의 말을 모두 잡거나, 상대에게 합법적인 수가 없게 하거나, 시간 초과·기권·연결 끊김으로 승리합니다.","무승부: 같은 국면과 차례가 세 번 반복되거나, 잡기와 일반 말 이동 없이 80개의 반수가 진행되면 무승부입니다."]}
+      ,
+        es: ["11. Condiciones de victoria y tablas",""],
+        de: ["11. Sieg- und Remisbedingungen",""],
+        pt: ["11. Condições de vitória e empate",""],
+        ru: ["11. Условия победы и ничьей",""],
+        zh: ["11. 获胜与和棋条件",""],
+        ja: ["11. 勝利と引き分けの条件",""],
+        ko: ["11. 승리 및 무승부 조건",""]},
       {
         ch: 'kings',
         ar: ['12. الساعات وانتهاء الوقت', 'لكل لاعب ساعة مستقلة تتوقف عند انتهاء دوره (وبعد انتهاء سلسلة الأسر المتعدد كاملة). إذا وصل وقت لاعب إلى الصفر يخسر المباراة بالوقت.'],
         en: ['12. Clocks & Timeout', 'Each player has an independent match clock that switches only after a full move or multi-capture chain finishes. Running out of time loses the game immediately.'],
         fr: ['12. Pendules et dépassement de temps', 'Chaque joueur dispose d’une pendule indépendante qui bascule uniquement à la fin du coup ou de la rafle complète. Le joueur à 0 perd au temps.']
-      }
+      ,
+        es: ["12. Relojes y tiempo agotado","Cada jugador tiene su propio reloj, que solo cambia al terminar un movimiento completo o una cadena de capturas. Si el tiempo llega a cero, ese jugador pierde inmediatamente."],
+        de: ["12. Uhren und Zeitüberschreitung","Jeder Spieler hat eine eigene Uhr. Sie wechselt erst nach einem vollständigen Zug oder einer ganzen Schlagfolge. Erreicht die Zeit null, verliert dieser Spieler sofort."],
+        pt: ["12. Relógios e fim do tempo","Cada jogador tem seu próprio relógio, que só muda ao terminar um lance completo ou uma sequência de capturas. Quando o tempo chega a zero, esse jogador perde imediatamente."],
+        ru: ["12. Часы и окончание времени","У каждого игрока свои часы; они переключаются только после полного хода или завершения всей цепочки взятий. Когда время заканчивается, игрок немедленно проигрывает."],
+        zh: ["12. 棋钟与超时","每位玩家都有独立的棋钟，只有在完整一步或连续吃子结束后才会切换。时间归零的玩家立即判负。"],
+        ja: ["12. 対局時計と時間切れ","各プレイヤーには個別の時計があり、通常の一手または連続取り全体が終わった時点で切り替わります。時間がゼロになると、そのプレイヤーの負けです。"],
+        ko: ["12. 경기 시계와 시간 초과","각 플레이어에게 별도의 시계가 있으며 한 수 또는 연속 잡기 전체가 끝난 뒤에만 전환됩니다. 시간이 0이 되면 해당 플레이어가 즉시 패배합니다。"]}
     ];
 
     box.replaceChildren();
