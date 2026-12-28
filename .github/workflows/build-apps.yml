@@ -5,12 +5,13 @@ on:
     inputs:
       api_base:
         description: "Public HTTPS Cloudflare Worker URL (e.g. https://checkers-royale-server.SUBDOMAIN.workers.dev)"
-        required: true
+        required: false
+        default: "https://checkers-royale-server.noor-noor-omari16.workers.dev"
         type: string
       deploy_cloudflare:
         description: "Also run D1 migrations & deploy Cloudflare Worker?"
         required: false
-        default: false
+        default: true
         type: boolean
 
 permissions:
