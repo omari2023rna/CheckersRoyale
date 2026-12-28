@@ -1022,7 +1022,7 @@
       colorLabel: 'Couleur', colorWhite: 'Blanc', colorBlack: 'Noir', colorRandom: 'Aléatoire',
       time: 'Durée', min: 'min', custom: 'Perso',
       hint: 'Minutes entières de 1 à 180', errTime: 'Entrez un entier entre 1 et 180',
-      exit: 'Quitter', resign: 'Abandonner',
+      exit: 'Quitter', resign: 'Abandonner', resignConfirmTitle: 'Abandonner cette partie ?', resignConfirmText: 'Si vous abandonnez, votre adversaire remporte la partie.', confirmResign: 'Oui, abandonner', offerDraw: 'Proposer la nulle', drawOfferSent: 'Proposition de nulle envoyée.', drawOfferIncoming: 'Votre adversaire propose la nulle. Acceptez-vous ?', drawOfferAccept: 'Accepter la nulle', drawOfferReject: 'Refuser', drawAccepted: 'Votre adversaire a accepté la nulle.', drawDeclined: 'Votre adversaire a refusé la proposition de nulle.', playerActions: 'Actions du joueur',
       navBack: 'Précédent', navForward: 'Suivant',
       viewPastBanner: 'Lecture seule ({cur}/{total})', returnLive: 'Retour au direct',
       you: 'Vous', computer: 'Bot', player1: 'Joueur 1', player2: 'Joueur 2',
