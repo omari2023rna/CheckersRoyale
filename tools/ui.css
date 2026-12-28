@@ -163,7 +163,7 @@ body[data-view="menu"][data-screen="s-main"] .account-fab{display:grid}
 .pinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .prow{display:flex;align-items:center;gap:clamp(4px,1.2vw,6px);min-width:0;flex-wrap:nowrap}
 .pname-wrap{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:100%}
-.pname{font-size:clamp(12px,2.5vw,14px);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;color:var(--text)}
+.pname{font-size:clamp(12px,2.5vw,14px);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;color:var(--text);cursor:pointer}
 .p-handle{font-size:clamp(10px,2vw,11.5px);flex:0 1 auto;max-width:100%}
 .handle-row{display:flex;align-items:center;min-height:12px;line-height:1.1}
 .player-elo{font-size:clamp(10px,2vw,11.5px);font-weight:800;color:var(--text-dim);white-space:nowrap;direction:ltr;font-variant-numeric:tabular-nums}

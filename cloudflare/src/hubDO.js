@@ -97,6 +97,7 @@ export class LobbyHubDO {
         created_at INTEGER NOT NULL,
         PRIMARY KEY (match_id, event_id)
       );
+      CREATE TABLE IF NOT EXISTS draw_offers (match_id TEXT PRIMARY KEY, from_id INTEGER NOT NULL, to_id INTEGER NOT NULL, status TEXT NOT NULL, created_at INTEGER NOT NULL);
     `);
   }
 
@@ -185,6 +186,7 @@ export class LobbyHubDO {
       event === 'match:sync' || event === 'match:finished',
       presence
     );
+    if (event === 'match:finished') this.sql.exec("UPDATE draw_offers SET status = 'closed' WHERE match_id = ? AND status = 'pending'", matchId);
     const payload = { type: event, match: serialized, ...extra };
     const targets = new Set();
     if (m.white_id) targets.add(m.white_id);
@@ -783,6 +785,11 @@ export class LobbyHubDO {
       if (!m || (m.white_id !== user.id && m.black_id !== user.id && m.host_id !== user.id)) {
         return this._send(ws, { type: 'error', code: 'MATCH_NOT_FOUND', error: 'Match not found' });
       }
+      const pendingOffer = this.sql.exec("SELECT from_id, created_at FROM draw_offers WHERE match_id = ? AND to_id = ? AND status = 'pending'", m.id, user.id).toArray()[0];
+      if (pendingOffer && Date.now() - pendingOffer.created_at < 60000) {
+        const sender = await getUserById(this.env.DB, pendingOffer.from_id);
+        this._send(ws, { type: 'match:draw_offer', matchId: m.id, fromName: sender ? sender.username : 'Opponent', expiresAt: pendingOffer.created_at + 60000 });
+      }
       return this._send(ws, { type: 'match:sync', match: await serializeMatch(this.env.DB, m, true, this._buildPresence()) });
     }
 
@@ -813,6 +820,30 @@ export class LobbyHubDO {
       return this._send(ws, { type: 'move:accepted', moveNumber: result.lastMove.moveNumber });
     }
 
+    if (msg.type === 'match:draw_offer') {
+      const m = await getMatchById(this.env.DB, msg.matchId);
+      if (!m || m.status !== 'active') return this._send(ws, { type: 'match:draw_error', error: 'Match is not active.' });
+      const side = m.white_id === user.id ? 1 : (m.black_id === user.id ? -1 : 0);
+      if (!side) return this._send(ws, { type: 'match:draw_error', error: 'Only match players can offer a draw.' });
+      const opponentId = side === 1 ? m.black_id : m.white_id, now = Date.now();
+      const old = this.sql.exec('SELECT status, created_at FROM draw_offers WHERE match_id = ?', m.id).toArray()[0];
+      if (old && old.status === 'pending' && now - old.created_at < 60000) return this._send(ws, { type: 'match:draw_error', error: 'A draw offer is already pending.' });
+      this.sql.exec("INSERT INTO draw_offers (match_id, from_id, to_id, status, created_at) VALUES (?, ?, ?, 'pending', ?) ON CONFLICT(match_id) DO UPDATE SET from_id = excluded.from_id, to_id = excluded.to_id, status = 'pending', created_at = excluded.created_at", m.id, user.id, opponentId, now);
+      this._sendToUser(opponentId, { type: 'match:draw_offer', matchId: m.id, fromName: user.username, expiresAt: now + 60000 });
+      return this._send(ws, { type: 'match:draw_offer_sent', matchId: m.id });
+    }
+    if (msg.type === 'match:draw_respond') {
+      const m = await getMatchById(this.env.DB, msg.matchId);
+      const offer = this.sql.exec("SELECT from_id, to_id, status, created_at FROM draw_offers WHERE match_id = ?", msg.matchId).toArray()[0];
+      if (!m || m.status !== 'active' || !offer || offer.status !== 'pending' || offer.to_id !== user.id || Date.now() - offer.created_at >= 60000) return this._send(ws, { type: 'match:draw_error', error: 'This draw offer is no longer available.' });
+      const accept = msg.accept === true;
+      this.sql.exec("UPDATE draw_offers SET status = ? WHERE match_id = ? AND status = 'pending'", accept ? 'accepted' : 'declined', m.id);
+      if (accept) {
+        const fin = await finalizeMatchD1(this.env.DB, m.id, 0, 'agreement', Date.now());
+        if (fin) { this._clearMatchRuntimeState(m.id); await this._broadcastMatch(m.id, 'match:finished'); await this._scheduleNextAlarm(); }
+      } else this._sendToUser(offer.from_id, { type: 'match:draw_response', matchId: m.id, accepted: false });
+      return this._send(ws, { type: 'match:draw_response', matchId: m.id, accepted: accept, self: true });
+    }
     if (msg.type === 'match:resign') {
       const m = await getMatchById(this.env.DB, msg.matchId);
       if (!m || m.status !== 'active') return;

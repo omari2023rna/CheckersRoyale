@@ -72,6 +72,16 @@ const btnsWithoutType = btnTags.filter((m) => !/\btype=/.test(m[1]));
 assert.equal(btnsWithoutType.length, 0, 'Every <button> must declare an explicit type');
 console.log(`PASS HTML integrity (${btnTags.length} buttons, 0 duplicate IDs, 0 missing types)`);
 
+// Online match actions.
+assert.ok(shellHtml.includes('id="resignBtn"') && shellHtml.indexOf('id="resignBtn"') < shellHtml.indexOf('id="topPlayer"'), 'Resign must be in the top bar');
+assert.ok(!shellHtml.includes('class="mini-btn danger" id="resignBtn"'), 'Resign must not remain in the footer');
+for (const id of ['playerActionsModal','playerActionsAddFriend','playerActionsOfferDraw','drawOfferModal','drawOfferAccept','drawOfferReject']) assert.ok(shellHtml.includes(`id="${id}"`), `Missing #${id}`);
+const bundledJs = scripts.join('\n');
+for (const token of ['openOpponentActions','/api/friends/request','match:draw_offer','match:draw_respond','openResignConfirm']) assert.ok(bundledJs.includes(token), `Missing client action ${token}`);
+const hubSource = fs.readFileSync(path.join(ROOT, 'cloudflare', 'src', 'hubDO.js'), 'utf8');
+for (const token of ['CREATE TABLE IF NOT EXISTS draw_offers','match:draw_offer','match:draw_respond',"finalizeMatchD1(this.env.DB, m.id, 0, 'agreement'"]) assert.ok(hubSource.includes(token), `Missing server action ${token}`);
+console.log('PASS online match actions');
+
 // 5. Minimal faithful DOM stub to execute the bundled Windows app and click buttons across all screens
 function parseAttrs(str) {
   const attrs = {};

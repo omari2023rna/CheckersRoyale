@@ -4,6 +4,7 @@
     <header class="topbar">
       <div class="top-start">
         <button type="button" class="tb-btn" id="exitBtn"></button>
+        <button type="button" class="tb-btn danger" id="resignBtn" hidden></button>
       </div>
       <div class="gname">
         <span>Checkers Royale</span>
@@ -68,7 +69,7 @@
           <div class="conn-pill" id="gameStatus"></div>
           <div class="g-acts">
             <button type="button" class="mini-btn pri" id="openReviewBtn" hidden></button>
-            <button type="button" class="mini-btn danger" id="resignBtn" hidden></button>
+
           </div>
         </div>
       </div>
@@ -173,6 +174,10 @@
     <button class="btn primary" id="xStay" type="button"></button>
   </div>
 </div>
+
+<!-- ========== ONLINE PLAYER ACTIONS ========== -->
+<div id="playerActionsModal" class="modal" role="dialog" aria-modal="true"><div class="dlg"><h3 id="playerActionsName"></h3><p id="playerActionsHandle"></p><button class="btn" id="playerActionsAddFriend" type="button"></button><button class="btn primary" id="playerActionsOfferDraw" type="button"></button><button class="btn" id="playerActionsClose" type="button" data-m="close"></button></div></div>
+<div id="drawOfferModal" class="modal" role="dialog" aria-modal="true"><div class="dlg"><h3 data-m="offerDraw"></h3><p id="drawOfferFrom"></p><p data-m="drawOfferIncoming"></p><button class="btn primary" id="drawOfferAccept" type="button" data-m="drawOfferAccept"></button><button class="btn danger" id="drawOfferReject" type="button" data-m="drawOfferReject"></button></div></div>
 
 <!-- ========== RATING DETAIL MODAL ========== -->
 <div id="ratingModal" class="modal" role="dialog" aria-modal="true" hidden>

@@ -306,7 +306,7 @@
       time: 'مدة المباراة', min: 'د', custom: 'مخصص',
       hint: 'أعداد صحيحة من 1 إلى 180 دقيقة',
       errTime: 'أدخل عدداً صحيحاً بين 1 و180',
-      exit: 'خروج', resign: 'استسلام',
+      exit: 'خروج', resign: 'استسلام', resignConfirmTitle: 'تأكيد الاستسلام؟', resignConfirmText: 'إذا استسلمت فستنتهي المباراة بفوز خصمك.', confirmResign: 'نعم، أستسلم', offerDraw: 'طلب تعادل', drawOfferSent: 'أُرسل طلب التعادل.', drawOfferIncoming: 'يعرض عليك خصمك التعادل. هل تقبل؟', drawOfferAccept: 'قبول التعادل', drawOfferReject: 'رفض', drawAccepted: 'قبل الخصم التعادل.', drawDeclined: 'رفض الخصم طلب التعادل.', playerActions: 'إجراءات اللاعب',
       navBack: 'السابق', navForward: 'التالي',
       viewPastBanner: 'وضع المشاهدة فقط — لا يمكن تحريك القطع ({cur}/{total})',
       returnLive: 'العودة للحالية',
@@ -686,7 +686,7 @@
       time: 'Match Time', min: 'min', custom: 'Custom',
       hint: 'Whole minutes from 1 to 180',
       errTime: 'Enter a whole number between 1 and 180',
-      exit: 'Exit', resign: 'Resign',
+      exit: 'Exit', resign: 'Resign', resignConfirmTitle: 'Resign from this game?', resignConfirmText: 'If you resign, your opponent wins the match.', confirmResign: 'Yes, resign', offerDraw: 'Offer Draw', drawOfferSent: 'Draw offer sent.', drawOfferIncoming: 'Your opponent offered a draw. Do you accept?', drawOfferAccept: 'Accept Draw', drawOfferReject: 'Decline', drawAccepted: 'Your opponent accepted the draw.', drawDeclined: 'Your opponent declined the draw.', playerActions: 'Player actions',
       navBack: 'Back', navForward: 'Forward',
       viewPastBanner: 'Read-only history view ({cur}/{total})',
       returnLive: 'Back to live',
@@ -2742,8 +2742,8 @@
     const topSide = G.flipped ? 1 : -1;
     const botSide = G.flipped ? -1 : 1;
 
-    $('exitBtn').textContent = t('exit');
-    $('resignBtn').textContent = t('resign');
+    $('exitBtn').textContent = t('exit'); $('resignBtn').textContent = t('resign');
+    $('exitBtn').hidden = G.isOnline && !G.gameOver; $('resignBtn').hidden = !G.isOnline || G.gameOver;
     $('openReviewBtn').textContent = t('reviewGame');
     $('modeBadge').textContent = (t('modeLabels') && t('modeLabels')[G.mode]) || G.mode;
 
@@ -2850,6 +2850,7 @@
     $('botSub').textContent = (!G.gameOver && G.mode === 'ai' && botSide === -G.mySide) ? (G.thinking ? t('thinking') : t(G.difficulty)) : '';
 
     $('resignBtn').hidden = !G.isOnline || G.gameOver;
+    $('exitBtn').hidden = G.isOnline && !G.gameOver;
     $('openReviewBtn').hidden = true;
 
     const showOverlay = G.gameOver && !G.reviewOpen;
@@ -3948,7 +3949,14 @@
         else G.whiteConnected = true;
         paintConnArcsLive();
         break;
+      case 'match:draw_offer':
+        if (G.isOnline && !G.gameOver && msg.matchId === G.onlineMatchId) { $('drawOfferFrom').textContent = msg.fromName || ''; $('drawOfferModal').classList.add('show'); }
+        break;
+      case 'match:draw_offer_sent': toast(t('drawOfferSent')); break;
+      case 'match:draw_response': if (!msg.self) toast(msg.accepted ? t('drawAccepted') : t('drawDeclined')); break;
+      case 'match:draw_error': toast(trErr(msg.error || t('genericErr'))); break;
       case 'match:finished':
+        $('drawOfferModal').classList.remove('show'); $('playerActionsModal').classList.remove('show');
         G.viewIndex = null;
         syncOnlineMatch(msg.match);
         if (G.gameOver) {
@@ -6164,15 +6172,61 @@
   function openExitModal() {
     if (document.body.dataset.view !== 'game' || G.exitOpen) return;
     if (G.gameOver) { leaveMatchToMenu(); return; }
-    G.exitOpen = true;
-    clockPause();
+    G.exitOpen = true; clockPause();
+    $('xTitle').textContent = t('xTitle'); $('xText').textContent = t('xText');
+    $('xLeave').textContent = t('xLeave'); $('xStay').textContent = t('xStay');
+    $('xLeave').onclick = leaveMatchToMenu; $('xStay').onclick = closeExitModal;
     $('exitModal').classList.add('show');
   }
-
-  function closeExitModal() {
-    G.exitOpen = false;
-    $('exitModal').classList.remove('show');
-    clockResume();
+  function openResignConfirm() {
+    if (!G.isOnline || G.gameOver || G.exitOpen || document.body.dataset.view !== 'game') return;
+    G.exitOpen = true; clockPause();
+    $('xTitle').textContent = t('resignConfirmTitle'); $('xText').textContent = t('resignConfirmText');
+    $('xLeave').textContent = t('confirmResign'); $('xStay').textContent = t('cancel');
+    $('xLeave').onclick = confirmOnlineResign; $('xStay').onclick = closeExitModal;
+    $('exitModal').classList.add('show');
+  }
+  function confirmOnlineResign() {
+    if (!G.isOnline || G.gameOver) return closeExitModal();
+    if (!ws || ws.readyState !== 1) { toast(t('wsDisconn')); return; }
+    closeExitModal(); ws.send(JSON.stringify({ type: 'match:resign', matchId: G.onlineMatchId }));
+  }
+  function closeExitModal() { G.exitOpen = false; $('exitModal').classList.remove('show'); clockResume(); }
+  let selectedOpponentUsername = '';
+  function openOpponentActions(side) {
+    if (!G.isOnline || G.gameOver || side === G.mySide || G.exitOpen) return;
+    const username = side === 1 ? G.whiteUsername : G.blackUsername;
+    selectedOpponentUsername = username || '';
+    $('playerActionsName').textContent = side === 1 ? G.whiteName : G.blackName;
+    $('playerActionsHandle').textContent = username ? '@' + username : '';
+    $('playerActionsAddFriend').textContent = t('addFriendBtn'); $('playerActionsOfferDraw').textContent = t('offerDraw');
+    $('playerActionsAddFriend').hidden = !username || !currentUser || !!currentUser.isGuest;
+    $('playerActionsModal').classList.add('show');
+  }
+  async function sendOpponentFriendRequest() {
+    const username = selectedOpponentUsername;
+    if (!username || !currentUser || currentUser.isGuest) return;
+    await runButtonAction($('playerActionsAddFriend'), async () => {
+      try {
+        const result = await api('/api/friends/request', { method: 'POST', body: { username } });
+        $('playerActionsModal').classList.remove('show');
+        toast(result.status === 'accepted' ? t('alreadyFriends') : t('reqSent'));
+      } catch (e) {
+        const message = String(e.message || '');
+        toast(/already friends/i.test(message) ? t('alreadyFriends') : (/request already exists/i.test(message) ? t('reqSent') : trErr(message)));
+      }
+    });
+  }
+  function sendDrawOffer() {
+    if (!G.isOnline || G.gameOver || !G.onlineMatchId) return;
+    if (!ws || ws.readyState !== 1) { toast(t('wsDisconn')); return; }
+    $('playerActionsModal').classList.remove('show');
+    ws.send(JSON.stringify({ type: 'match:draw_offer', matchId: G.onlineMatchId }));
+  }
+  function respondDrawOffer(accept) {
+    if (!G.isOnline || G.gameOver || !G.onlineMatchId || !ws || ws.readyState !== 1) { $('drawOfferModal').classList.remove('show'); return; }
+    ws.send(JSON.stringify({ type: 'match:draw_respond', matchId: G.onlineMatchId, accept: !!accept }));
+    $('drawOfferModal').classList.remove('show');
   }
 
   function leaveMatchToMenu() {
@@ -7009,14 +7063,13 @@
   // Active Sessions are rendered directly at the bottom of #s-privacy.
 
   // Game controls
-  $('exitBtn').onclick = openExitModal;
-  $('xStay').onclick = closeExitModal;
-  $('xLeave').onclick = leaveMatchToMenu;
-  $('resignBtn').onclick = () => {
-    if (G.isOnline && !G.gameOver && ws && ws.readyState === 1) {
-      ws.send(JSON.stringify({ type: 'match:resign', matchId: G.onlineMatchId }));
-    }
-  };
+  $('exitBtn').onclick = openExitModal; $('xStay').onclick = closeExitModal; $('xLeave').onclick = leaveMatchToMenu;
+  $('resignBtn').onclick = openResignConfirm;
+  $('topName').addEventListener('click', () => openOpponentActions(G.flipped ? 1 : -1));
+  $('botName').addEventListener('click', () => openOpponentActions(G.flipped ? -1 : 1));
+  $('playerActionsAddFriend').onclick = sendOpponentFriendRequest; $('playerActionsOfferDraw').onclick = sendDrawOffer;
+  $('playerActionsClose').onclick = () => $('playerActionsModal').classList.remove('show');
+  $('drawOfferAccept').onclick = () => respondDrawOffer(true); $('drawOfferReject').onclick = () => respondDrawOffer(false);
   $('overlayNew').onclick = () => startLocalMatch(G.mode, { minutes: G.clock.limit / 60_000, color: prefs.color, difficulty: G.difficulty });
   $('overlayMenu').onclick = leaveMatchToMenu;
   $('overlayReview').onclick = openReview;
