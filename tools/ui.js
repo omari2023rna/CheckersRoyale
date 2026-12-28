@@ -1072,7 +1072,7 @@
       statusRegistered: 'Compte enregistré', statusGuest: 'Invité', statusSignedOut: 'Non connecté',
       needLogin: 'Connectez-vous pour continuer.',
       needAccountFriends: 'Les amis nécessitent un compte enregistré.',
-      needAccountRanked: 'Ranked Match exige un compte enregistré.',
+      needAccountRanked: 'Une partie classée nécessite un compte enregistré.',
       privacyTitle: 'Confidentialité et sécurité',
       privacySummarySub: 'Visibilité en ligne, demandes d’amis et sécurité',
       privAccountHeading: 'Confidentialité du compte',
