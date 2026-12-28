@@ -2754,7 +2754,7 @@
     const topElo = topSide === 1 ? G.whiteElo : G.blackElo;
     const botElo = botSide === 1 ? G.whiteElo : G.blackElo;
     $('topElo').textContent = topElo == null || !Number.isFinite(Number(topElo)) ? '' : `(${Math.round(Number(topElo))})`;
-    const showElo = G.isOnline && G.mode === 'ranked';
+    const showElo = G.isOnline;
     $('topElo').hidden = !showElo || topElo == null || !Number.isFinite(Number(topElo));
     $('botElo').textContent = botElo == null || !Number.isFinite(Number(botElo)) ? '' : `(${Math.round(Number(botElo))})`;
     $('botElo').hidden = !showElo || botElo == null || !Number.isFinite(Number(botElo));
