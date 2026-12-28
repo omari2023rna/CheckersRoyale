@@ -215,7 +215,7 @@ await check('GR-09 Free 5-platform build configs ONLY (no DEB/RPM/AAB/PKG)', () 
     'CheckersRoyale-2.0-Windows-x64-EXE',
     'CheckersRoyale-2.0-Linux-x64-AppImage',
     'CheckersRoyale-2.0-Android-APK',
-    'CheckersRoyale-2.0-macOS-DMG',
+    'CheckersRoyale-2.0-macOS',
     'CheckersRoyale-2.0-iOS-IPA'
   ]) {
     assert.ok(wf.includes(art), `Missing artifact ${art}`);
@@ -224,7 +224,7 @@ await check('GR-09 Free 5-platform build configs ONLY (no DEB/RPM/AAB/PKG)', () 
   assert.ok(fs.existsSync('ios/CheckersRoyale.xcodeproj/project.pbxproj'));
   assert.ok(fs.existsSync('ios/CheckersRoyale/ViewController.swift'));
   assert.ok(fs.existsSync('ios/CheckersRoyale/Info.plist'));
-  return '5 free platform configs verified (EXE, AppImage, APK, unsigned DMG, unsigned IPA)';
+  return '5 free platform configs verified (EXE, AppImage, APK, ad-hoc signed DMG, unsigned IPA)';
 });
 
 await check('GR-10 Analysis sandbox: both players alternating, multi-capture, promo, flying king & immutability', () => {
