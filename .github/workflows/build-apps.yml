@@ -212,9 +212,9 @@ jobs:
           path: ${{ env.ARTIFACT }}
           if-no-files-found: error
 
-  # 4. macOS — DMG (unsigned / ad-hoc, NO paid Developer ID, NO PKG)
+  # 4. macOS — DMG with free ad-hoc code signing (no paid Developer ID)
   build-macos:
-    name: Build macOS DMG (Unsigned)
+    name: Build macOS DMG
     needs: verify
     runs-on: macos-latest
     env:
@@ -231,20 +231,29 @@ jobs:
         env:
           CR_API_BASE: ${{ inputs.api_base }}
         run: python3 tools/build_html.py
-      - name: Generate 512px PNG icon with built-in sips & build unsigned DMG
+      - name: Build and ad-hoc sign macOS app and DMG
         working-directory: windows
         run: |
           npm install
           sips -z 512 512 icon.png --out "$RUNNER_TEMP/icon_mac.png"
           node sync_assets.js
           rm -rf ../dist_mac
-          npx electron-builder --mac dmg -c.directories.output=../dist_mac -c.mac.icon="$RUNNER_TEMP/icon_mac.png" -c.mac.identity=null
+          npx electron-builder --mac dmg -c.directories.output=../dist_mac -c.mac.icon="$RUNNER_TEMP/icon_mac.png" -c.mac.identity=- -c.dmg.sign=true
           DMG="../dist_mac/CheckersRoyale-2.0.dmg"
           test -f "$DMG"
+          MOUNT_POINT="$RUNNER_TEMP/checkers-dmg"
+          mkdir -p "$MOUNT_POINT"
+          hdiutil attach "$DMG" -nobrowse -readonly -mountpoint "$MOUNT_POINT"
+          APP="$MOUNT_POINT/Checkers Royale.app"
+          test -d "$APP"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          hdiutil detach "$MOUNT_POINT"
+          codesign --force --sign - "$DMG"
+          codesign --verify --verbose=2 "$DMG"
           ls -lh "$DMG"
       - uses: actions/upload-artifact@v7
         with:
-          name: CheckersRoyale-2.0-macOS-DMG
+          name: CheckersRoyale-2.0-macOS
           path: dist_mac/CheckersRoyale-2.0.dmg
           if-no-files-found: error
 
