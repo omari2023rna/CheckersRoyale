@@ -288,7 +288,7 @@
       close: 'إغلاق',
       startGameBtn: 'ابدأ اللعبة',
       modeAI: 'ضد البوت',
-      modeAId: 'ستة مستويات متدرجة للذكاء الاصطناعي',
+      modeAId: 'ستة مستويات لصعوبة البوت',
       modePvP: 'لاعبان على نفس الجهاز',
       modePvPd: 'لعب محلي دون حساب مع مراجعة بعد المباراة',
       modeCasualMatch: 'مباراة عادية',
@@ -491,7 +491,7 @@
       roomJoinedMsg: 'انضم خصم — بدأت المباراة!',
       matchFoundMsg: 'تم العثور على خصم — بدأت المباراة!',
       inviteSentMsg: 'تم إرسال الدعوة بنجاح.',
-      aboutDesc: 'لعبة داما 8×8 مع الملك الطائر والأسر الإجباري وأسر الجندي (الأسر الأول للأمام فقط، ثم في جميع الاتجاهات القطرية الأربعة خلال السلسلة)، ستة مستويات للذكاء الاصطناعي، وأنماط لعب عبر الإنترنت ودون إنترنت.',
+      aboutDesc: 'لعبة داما 8×8 مع الملك الطائر والأسر الإجباري وأسر الجندي (الأسر الأول للأمام فقط، ثم في جميع الاتجاهات القطرية الأربعة خلال السلسلة)، ستة مستويات لصعوبة البوت، وأنماط لعب عبر الإنترنت ودون إنترنت.',
       versionLabel: 'الإصدار',
       copyrightLabel: '© 2026 Checkers Royale',
       rNames: { Royal: 'ملكية', Masterpiece: 'تحفة', Excellent: 'ممتازة', Solid: 'سليمة', Mistake: 'خطأ', Blunder: 'خطأ فادح', Opening: 'افتتاحية' },
@@ -994,7 +994,7 @@
       entryTitle: 'Comment préférez-vous jouer ?',
       entrySub: 'Choisissez en ligne ou hors ligne immédiatement.',
       entryOnlineDesc: 'Affrontez de vrais joueurs en amical, classé ou entre amis.',
-      entryOfflineDesc: 'Sans compte — Bot ou 2 joueurs en local.',
+      entryOfflineDesc: 'Sans compte — contre un Bot ou 2 joueurs en local.',
       playOnline: 'Jouer en ligne',
       playOffline: 'Jouer hors ligne',
       chooseOfflineMode: 'Choisissez un mode hors ligne',
@@ -1011,13 +1011,13 @@
       myRankOutsideTop100: 'Votre rang (hors Top 100)',
       settings: 'Paramètres', how: 'Règles du jeu', about: 'À propos',
       back: 'Retour', close: 'Fermer', startGameBtn: 'Commencer',
-      modeAI: 'Contre l’Bot', modeAId: 'Six niveaux de difficulté de l’Bot',
+      modeAI: 'Contre le Bot', modeAId: 'Six niveaux de difficulté du Bot',
       modePvP: 'Deux joueurs (local)', modePvPd: 'Jeu local sans compte',
       modeCasualMatch: 'Partie amicale', modeCasualMatchd: 'Matchmaking auto contre un joueur réel',
       modeRanked: 'Partie classée', modeRankedd: 'Compétitif · 10 min · ELO et classement mondial',
       modeCasualRooms: 'Salons amicaux', modeCasualRoomsd: 'Créer un salon public ou rejoindre',
       modeFriend: 'Jouer avec des amis', modeFriendd: 'Inviter un ami directement',
-      level: 'Niveau Bot',
+      level: 'Difficulté du Bot',
       veryeasy: 'Très facile', easy: 'Facile', medium: 'Moyen', hard: 'Difficile', extreme: 'Extrême', impossible: 'Impossible',
       colorLabel: 'Couleur', colorWhite: 'Blanc', colorBlack: 'Noir', colorRandom: 'Aléatoire',
       time: 'Durée', min: 'min', custom: 'Perso',
@@ -1161,7 +1161,7 @@
       inviteReceivedMsg: 'Invitation de {name}', friendAcceptedMsg: '{name} a accepté votre demande',
       inviteDeclinedMsg: 'Invitation refusée.', roomJoinedMsg: 'Adversaire rejoint — partie lancée !',
       matchFoundMsg: 'Adversaire trouvé — partie lancée !', inviteSentMsg: 'Invitation envoyée.',
-      aboutDesc: 'Dames 8×8 avec dames volantes, prise obligatoire, première prise du pion vers l’avant puis rafle dans les 4 diagonales et six niveaux Bot.'
+      aboutDesc: 'Dames 8×8 avec dames volantes, prise obligatoire, première prise du pion vers l’avant puis rafle dans les 4 diagonales et six niveaux de difficulté du Bot.'
 
       rNames: { Royal: 'Royale', Masterpiece: 'Chef-d’œuvre', Excellent: 'Excellent', Solid: 'Solide', Mistake: 'Erreur', Blunder: 'Gaffe', Opening: 'Ouverture' },
       rDescs: {
@@ -1186,7 +1186,7 @@
       aboutFeatures: [
         'Dames 8×8 avec dames volantes, prise obligatoire, pion avançant et entamant sa prise vers l’avant puis poursuivant les rafles dans les 4 diagonales, et promotion immédiate.',
         'En ligne : partie amicale, partie classée (ELO et classement mondial), salons publics et amis.',
-        'Hors ligne : 6 niveaux d’Bot et mode 2 joueurs local.',
+        'Hors ligne : 6 niveaux de difficulté du Bot et mode 2 joueurs local.',
         'Analyse après partie avec évaluations propres aux dames et navigation en lecture seule.',
         'Support complet en 10 langues (anglais, arabe, espagnol, français, allemand, portugais (Brésil), russe, chinois, japonais, coréen) avec Langue & Région et Centre de sécurité.'
       ],
