@@ -1616,6 +1616,8 @@
     blackEloDelta: 0,
     whiteName: '',
     blackName: '',
+    whiteElo: null,
+    blackElo: null,
     whiteUsername: '',
     blackUsername: '',
     whiteCountry: null,
@@ -1987,6 +1989,8 @@
     }
     G.whiteUsername = '';
     G.blackUsername = '';
+    G.whiteElo = null;
+    G.blackElo = null;
     G.whiteCountry = null;
     G.blackCountry = null;
     G.whiteDeviceType = 'desktop';
@@ -2746,6 +2750,12 @@
     $('botAv').className = botSide === 1 ? 'w' : 'b';
     $('topName').textContent = topSide === 1 ? G.whiteName : G.blackName;
     $('botName').textContent = botSide === 1 ? G.whiteName : G.blackName;
+    const topElo = topSide === 1 ? G.whiteElo : G.blackElo;
+    const botElo = botSide === 1 ? G.whiteElo : G.blackElo;
+    $('topElo').textContent = topElo == null || !Number.isFinite(Number(topElo)) ? '' : `(${Math.round(Number(topElo))})`;
+    $('topElo').hidden = !G.isOnline || topElo == null || !Number.isFinite(Number(topElo));
+    $('botElo').textContent = botElo == null || !Number.isFinite(Number(botElo)) ? '' : `(${Math.round(Number(botElo))})`;
+    $('botElo').hidden = !G.isOnline || botElo == null || !Number.isFinite(Number(botElo));
     const topU = topSide === 1 ? G.whiteUsername : G.blackUsername;
     const botU = botSide === 1 ? G.whiteUsername : G.blackUsername;
     const topH = handleText(topU, false);
@@ -2787,19 +2797,35 @@
     $('topPlayer').classList.toggle('active', !G.gameOver && G.turn === topSide);
     $('botPlayer').classList.toggle('active', !G.gameOver && G.turn === botSide);
 
-    const tray = (id, count, cls) => {
+    const tray = (id, count, cls, king = false) => {
       const e = $(id);
       e.replaceChildren();
       for (let i = 0; i < Math.min(count, 12); i++) {
         const d = document.createElement('i');
-        d.className = cls;
+        d.className = cls + (king ? ' king' : '');
         e.appendChild(d);
       }
     };
-    const wCap = G.captured.blackLost;
-    const bCap = G.captured.whiteLost;
-    tray('topTray', topSide === 1 ? wCap : bCap, topSide === 1 ? 'b' : 'w');
-    tray('botTray', botSide === 1 ? wCap : bCap, botSide === 1 ? 'b' : 'w');
+    const capturedTypes = { white: { men: 0, kings: 0 }, black: { men: 0, kings: 0 } };
+    for (const h of G.history) {
+      if (!h || !Array.isArray(h.boardBefore) || !Array.isArray(h.captures)) continue;
+      for (const sq of h.captures) {
+        if (!Array.isArray(sq) || !h.boardBefore[sq[0]]) continue;
+        const victim = h.boardBefore[sq[0]][sq[1]];
+        if (!victim) continue;
+        const bucket = victim > 0 ? capturedTypes.white : capturedTypes.black;
+        if (Math.abs(victim) === 2) bucket.kings++;
+        else bucket.men++;
+      }
+    }
+    const topLost = topSide === 1 ? capturedTypes.black : capturedTypes.white;
+    const botLost = botSide === 1 ? capturedTypes.black : capturedTypes.white;
+    const topPieceClass = topSide === 1 ? 'b' : 'w';
+    const botPieceClass = botSide === 1 ? 'b' : 'w';
+    tray('topTray', topLost.men, topPieceClass);
+    tray('topKingTray', topLost.kings, topPieceClass, true);
+    tray('botTray', botLost.men, botPieceClass);
+    tray('botKingTray', botLost.kings, botPieceClass, true);
     const diff = wCap - bCap;
     $('topDiff').textContent = (topSide === 1 && diff > 0) || (topSide === -1 && diff < 0) ? '+' + Math.abs(diff) : '';
     $('botDiff').textContent = (botSide === 1 && diff > 0) || (botSide === -1 && diff < 0) ? '+' + Math.abs(diff) : '';
@@ -2848,6 +2874,7 @@
         $('endElo').hidden = true;
       }
       $('overlayNew').hidden = G.isOnline;
+      $('overlayNew').classList.toggle('primary', !G.isOnline);
     }
 
     $('xTitle').textContent = t('xTitle');
@@ -3994,6 +4021,8 @@
     G.turn = m.turn;
     G.whiteName = m.whiteDisplayName || m.whiteName || t('white');
     G.blackName = m.blackDisplayName || m.blackName || t('black');
+    G.whiteElo = m.whiteElo ?? m.whiteEloBefore ?? m.whiteEloAfter ?? null;
+    G.blackElo = m.blackElo ?? m.blackEloBefore ?? m.blackEloAfter ?? null;
     G.whiteUsername = m.whiteUsername || '';
     G.blackUsername = m.blackUsername || '';
     G.whiteCountry = normalizeCountryCode(m.whiteCountry);
