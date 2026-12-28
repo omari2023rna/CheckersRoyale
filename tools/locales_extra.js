@@ -396,7 +396,7 @@
       exit: 'Verlassen', resign: 'Aufgeben', resignConfirmTitle: 'Partie aufgeben?', resignConfirmText: 'Wenn du aufgibst, gewinnt dein Gegner.', confirmResign: 'Ja, aufgeben', offerDraw: 'Remis anbieten', drawOfferSent: 'Remisangebot gesendet.', drawOfferIncoming: 'Dein Gegner bietet Remis an. Nimmst du an?', drawOfferAccept: 'Remis annehmen', drawOfferReject: 'Ablehnen', drawAccepted: 'Dein Gegner hat das Remis angenommen.', drawDeclined: 'Dein Gegner hat das Remisangebot abgelehnt.', playerActions: 'Spieleraktionen',navBack: 'Zurück', navForward: 'Vor',
       viewPastBanner: 'Schreibgeschützte Verlaufsansicht ({cur}/{total})',
       returnLive: 'Zum aktuellen Zug',
-      you: 'Du', computer: 'Bot', player1: 'Spieler 1', player2: 'Spieler 2',
+      you: 'Du', computer: 'Computerspieler', player1: 'Spieler 1', player2: 'Spieler 2',
       white: 'Weiß', black: 'Schwarz',
       thinking: 'Bot denkt nach…',
       continueCapture: 'Schlagserie mit demselben Stein fortsetzen',
@@ -559,7 +559,7 @@
         Blunder: 'Schwerer Fehler mit Material- oder Partieverlust.',
         Opening: 'Nur Eröffnungsmarkierung — überschreibt keine Bewertung.'
       },
-      modeLabels: { ai: 'Bot', pvp: 'Lokal 2S', ranked: 'Rangliste', casual_match: 'Locker', casual: 'Raum', friend: 'Freunde' },
+      modeLabels: { ai: 'KI', pvp: 'Lokal 2S', ranked: 'Rangliste', casual_match: 'Locker', casual: 'Raum', friend: 'Freunde' },
       statsW: 'Siege', statsL: 'Niederl.', statsD: 'Remis', eloLbl: 'ELO', globalRankLbl: 'Weltrang',
       pwUpdated: 'Passwort aktualisiert.',
       changeDisplayNameBtn: 'Anzeigenamen ändern',
