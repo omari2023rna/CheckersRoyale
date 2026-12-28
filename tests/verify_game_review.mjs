@@ -193,7 +193,7 @@ await check('GR-08 How to Play has 12 core topics, interactive capture-chain dem
   // Every lesson, including the interactive capture-chain captions and win/draw bullets,
   // must be translated instead of falling back to English in the seven extra locales.
   for (const lang of ['es', 'de', 'pt', 'ru', 'zh', 'ja', 'ko']) {
-    const count = (cards.match(new RegExp('\\\\b' + lang + ': \\\\[', 'g')) || []).length;
+    const count = cards.split(lang + ': [').length - 1;
     assert.equal(count, 13, `How to Play must provide 12 lesson translations and one win/draw bullet translation for ${lang}`);
   }
   assert.ok(ui.includes('no longest-capture rule') && ui.includes('80 half-moves') && ui.includes('ends immediately'));
