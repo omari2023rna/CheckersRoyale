@@ -11,7 +11,7 @@ on:
       deploy_cloudflare:
         description: "Also run D1 migrations & deploy Cloudflare Worker?"
         required: false
-        default: true
+        default: false
         type: boolean
 
 permissions:
