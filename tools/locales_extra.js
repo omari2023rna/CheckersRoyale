@@ -1,4 +1,4 @@
-/* Checkers Royale 2.0 — Complete Extra Locales (ES / DE / PT / RU / TR) */
+/* Checkers Royale 2.0 — Complete Extra Locales (ES / DE / PT / RU / ZH / JA / KO) */
 (() => {
   'use strict';
 
@@ -328,7 +328,7 @@
       countryCooldownTitle: 'Puedes cambiar de país cada 30 días',
       countryCooldownRemainLbl: 'Tiempo restante',
       countryCooldownNextLbl: 'Próximo cambio disponible',
-      countryTimeFmt: '{d}d {h}h {m}m',
+      countryTimeFmt: '{d} d · {h} h · {m} min',
       countryConfirmTitle: '¿Confirmar cambio de país?',
       countryConfirmBody: 'Tu país cambiará a {country}. Después de guardar, no podrás cambiarlo nuevamente durante 30 días completos.',
       countryConfirmBtn: 'Confirmar cambio',
@@ -674,7 +674,7 @@
       countryCooldownTitle: 'Landeswechsel nur alle 30 Tage möglich',
       countryCooldownRemainLbl: 'Verbleibende Zeit',
       countryCooldownNextLbl: 'Nächster möglicher Wechsel',
-      countryTimeFmt: '{d} T · {h} Std · {m} Min',
+      countryTimeFmt: '{d} Tg. · {h} Std. · {m} Min.',
       countryConfirmTitle: 'Landeswechsel bestätigen?',
       countryConfirmBody: 'Dein Land wird zu {country} geändert. Danach kannst du es 30 volle Tage lang nicht erneut ändern.',
       countryConfirmBtn: 'Wechsel bestätigen',
@@ -1020,7 +1020,7 @@
       countryCooldownTitle: 'Troca de país permitida a cada 30 dias',
       countryCooldownRemainLbl: 'Tempo restante',
       countryCooldownNextLbl: 'Próxima alteração permitida',
-      countryTimeFmt: '{d}d {h}h {m}m',
+      countryTimeFmt: '{d} d · {h} h · {m} min',
       countryConfirmTitle: 'Confirmar troca de país?',
       countryConfirmBody: 'Seu país será alterado para {country}. Após salvar, você não poderá alterá-lo novamente por 30 dias completos.',
       countryConfirmBtn: 'Confirmar alteração',
