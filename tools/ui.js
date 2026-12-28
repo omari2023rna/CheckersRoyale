@@ -259,7 +259,7 @@
     return null;
   }
 
-  // ---------- Full Translations (AR / EN / FR + ES / DE / PT / RU / TR via locales_extra.js) ----------
+  // ---------- Full Translations (all 10 supported languages) ----------
   // Only "Checkers Royale" stays in English across all languages.
   const T = {
     ar: {
@@ -388,7 +388,6 @@
       sendFriendReq: 'إرسال طلب',
       reqSent: 'تم الإرسال',
       alreadyFriends: 'صديق بالفعل',
-      noSearchResults: 'لم يتم العثور على المستخدم',
       invitesTitle: 'دعوات اللعب الواردة',
       requestsTitle: 'طلبات الصداقة الواردة',
       friendsListTitle: 'قائمة الأصدقاء',
@@ -544,7 +543,6 @@
       searchSectionTitle: 'بحث',
       pymkTitle: 'أشخاص قد تعرفهم',
       suggestedThrough: 'مقترح عبر {name}',
-      noFriendsYet: 'لا يوجد لديك أصدقاء بعد.',
       noSearchResults: 'لم يتم العثور على المستخدم',
       invitePending: 'معلّقة',
       inviteExpiredMsg: 'انتهت صلاحية الدعوة.',
@@ -747,9 +745,7 @@
       noLeaderboardYet: 'No ranked players yet.',
       addFriendBtn: 'Add Friend', searchUserPh: 'Search by @username…', searchBtn: 'Search',
       sendFriendReq: 'Add', reqSent: 'Sent', alreadyFriends: 'Friends',
-      noSearchResults: 'User not found.',
       invitesTitle: 'Game Invites', requestsTitle: 'Incoming Requests', friendsListTitle: 'My Friends',
-      noFriendsYet: "You don't have any friends yet.",
       accept: 'Accept', reject: 'Reject', remove: 'Remove', invite: 'Invite',
       online: 'Online', offline: 'Offline',
       statusRegistered: 'Registered Account', statusGuest: 'Guest Account', statusSignedOut: 'Not signed in',
@@ -1070,9 +1066,7 @@
       noLeaderboardYet: 'Aucun joueur classé.',
       addFriendBtn: 'Ajouter', searchUserPh: 'Rechercher par @username…', searchBtn: 'Chercher',
       sendFriendReq: 'Ajouter', reqSent: 'Envoyée', alreadyFriends: 'Amis',
-      noSearchResults: 'Utilisateur introuvable.',
       invitesTitle: 'Invitations', requestsTitle: 'Demandes', friendsListTitle: 'Mes amis',
-      noFriendsYet: "Vous n'avez pas encore d'amis.",
       accept: 'Accepter', reject: 'Refuser', remove: 'Retirer', invite: 'Inviter',
       online: 'En ligne', offline: 'Hors ligne',
       statusRegistered: 'Compte enregistré', statusGuest: 'Invité', statusSignedOut: 'Non connecté',
