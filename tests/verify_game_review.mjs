@@ -190,6 +190,12 @@ await check('GR-08 How to Play has 12 core topics, interactive capture-chain dem
   assert.ok(!cards.includes('Game Review') && !cards.includes('Approved Game Review Ratings'), 'Game Review must stay out of 2.0 How to Play');
   assert.ok(howSvg.includes('startingBoard:') && howSvg.includes('chainStep:') && howSvg.includes('noRepeatCapture:'));
   assert.ok(ui.includes('htChapters') && ui.includes('interactiveChain: true'));
+  // Every lesson, including the interactive capture-chain captions and win/draw bullets,
+  // must be translated instead of falling back to English in the seven extra locales.
+  for (const lang of ['es', 'de', 'pt', 'ru', 'zh', 'ja', 'ko']) {
+    const count = (cards.match(new RegExp('\\\\b' + lang + ': \\\\[', 'g')) || []).length;
+    assert.equal(count, 13, `How to Play must provide 12 lesson translations and one win/draw bullet translation for ${lang}`);
+  }
   assert.ok(ui.includes('no longest-capture rule') && ui.includes('80 half-moves') && ui.includes('ends immediately'));
   // Player-facing opponent labels must use each language's approved localized wording.
   for (const label of ['ضد الذكاء الاصطناعي', 'vs Bot', 'Contre l’IA']) {
