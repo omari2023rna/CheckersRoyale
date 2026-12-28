@@ -1611,21 +1611,21 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
           <div class="clock" id="topClock" role="timer">--:--</div>
         </div>
 
-        <div class="view-banner" id="viewBanner">
+        <div class="view-banner" id="viewBanner" hidden>
           <span id="viewBannerText"></span>
           <button type="button" class="mini-btn pri" id="btnReturnLive" data-m="returnLive"></button>
         </div>
 
         <div class="board-wrap">
           <div class="board" id="board" role="group" aria-label="Checkers Board"></div>
-          <svg class="rv-arrow-svg" id="rvArrowSvg" viewBox="0 0 800 800" aria-hidden="true"></svg>
+          <svg class="rv-arrow-svg" id="rvArrowSvg" hidden viewBox="0 0 800 800" aria-hidden="true"></svg>
           <div class="coords" id="coords" aria-hidden="true"></div>
           <div class="overlay hidden" id="overlay">
             <div class="end-card">
               <div class="end-title" id="endTitle"></div>
               <div class="end-sub" id="endSub"></div>
               <div class="end-elo" id="endElo" hidden></div>
-              <button class="btn primary" id="overlayReview" type="button" data-m="reviewGame"></button>
+              <button class="btn primary" id="overlayReview" type="button" hidden data-m="reviewGame"></button>
               <button class="btn" id="overlayNew" type="button" data-m="newGame"></button>
               <button class="btn" id="overlayMenu" type="button" data-m="backToMenu"></button>
             </div>
@@ -1642,7 +1642,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
         </div>
 
         <!-- Read-only move history navigation -->
-        <div class="nav-strip" id="navStrip" aria-label="Move navigation">
+        <div class="nav-strip" id="navStrip" aria-label="Move navigation" hidden>
           <button type="button" id="liveFirst" title="⏮">⏮</button>
           <button type="button" id="liveBack" data-m="navBack"></button>
           <button type="button" id="liveFwd" data-m="navForward"></button>
@@ -1659,7 +1659,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       </div>
 
       <!-- Post-game Game Review Panel -->
-      <aside class="review-panel" id="reviewPanel" aria-label="Review">
+      <aside class="review-panel" id="reviewPanel" aria-label="Review" hidden>
         <div class="rv-head">
           <div class="rv-head-title">
             <h3 data-m="reviewTitle"></h3>
@@ -1760,7 +1760,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
 </div>
 
 <!-- ========== RATING DETAIL MODAL ========== -->
-<div id="ratingModal" class="modal" role="dialog" aria-modal="true">
+<div id="ratingModal" class="modal" role="dialog" aria-modal="true" hidden>
   <div class="dlg">
     <h3 id="rmTitle"></h3>
     <p id="rmReason"></p>
@@ -7824,7 +7824,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       close: 'Cerrar',
       startGameBtn: 'Iniciar partida',
       modeAI: 'Contra la IA',
-      modeAId: 'Seis niveles de dificultad con revisión posterior',
+      modeAId: 'Seis niveles de dificultad de IA',
       modePvP: 'Dos jugadores (local)',
       modePvPd: 'Juego local sin necesidad de cuenta',
       modeCasualMatch: 'Partida amistosa',
@@ -7981,7 +7981,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       htChBasics: 'Básicos',
       htChCaptures: 'Capturas',
       htChKings: 'Damas y fin',
-      htChModes: 'Modos y análisis',
+      htChModes: 'Modos',
       htStep0: 'Inicio',
       htStep1: '1. Adelante',
       htStep2: '2. Atrás',
@@ -7997,8 +7997,8 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       roomJoinedMsg: '¡Se unió un rival — comienza la partida!',
       matchFoundMsg: '¡Rival encontrado — comienza la partida!',
       inviteSentMsg: 'Invitación enviada.',
-      aboutDesc: 'Damas 8×8 con damas voladoras, captura obligatoria, primera captura del peón hacia adelante y luego en las 4 diagonales, seis niveles de IA y revisión nativa.',
-      versionLabel: 'Versión', dateLabel: 'Fecha de lanzamiento', copyrightLabel: '© 2026 Checkers Royale',
+      aboutDesc: 'Damas 8×8 con damas voladoras, captura obligatoria, primera captura del peón hacia adelante y luego en las 4 diagonales, seis niveles de IA.',
+      versionLabel: 'Versión', copyrightLabel: '© 2026 Checkers Royale',
       rNames: { Royal: 'Real', Masterpiece: 'Obra maestra', Excellent: 'Excelente', Solid: 'Sólida', Mistake: 'Error', Blunder: 'Error grave', Opening: 'Apertura' },
       rDescs: {
         Royal: 'Jugada táctica decisiva de máximo nivel.',
@@ -8171,7 +8171,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       close: 'Schließen',
       startGameBtn: 'Spiel starten',
       modeAI: 'Gegen KI',
-      modeAId: 'Sechs Stufen mit Spielanalyse danach',
+      modeAId: 'Sechs KI-Schwierigkeitsstufen',
       modePvP: 'Zwei Spieler (lokal)',
       modePvPd: 'Lokales Spiel ohne Konto',
       modeCasualMatch: 'Lockeres Spiel',
@@ -8328,7 +8328,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       htChBasics: 'Grundlagen',
       htChCaptures: 'Schlagen',
       htChKings: 'Damen & Ende',
-      htChModes: 'Modi & Analyse',
+      htChModes: 'Modi',
       htStep0: 'Start',
       htStep1: '1. Vorwärts',
       htStep2: '2. Rückwärts',
@@ -8344,8 +8344,8 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       roomJoinedMsg: 'Gegner beigetreten — Spiel gestartet!',
       matchFoundMsg: 'Gegner gefunden — Spiel gestartet!',
       inviteSentMsg: 'Einladung gesendet.',
-      aboutDesc: '8×8-Dame mit fliegenden Damen, Schlagzwang, erstem Schlag vorwärts und Mehrfachschlägen in alle 4 Diagonalen, sechs KI-Stufen und Analyse.',
-      versionLabel: 'Version', dateLabel: 'Veröffentlichung', copyrightLabel: '© 2026 Checkers Royale',
+      aboutDesc: '8×8-Dame mit fliegenden Damen, Schlagzwang, erstem Schlag vorwärts und Mehrfachschlägen in alle 4 Diagonalen, sechs KI-Stufen.',
+      versionLabel: 'Version', copyrightLabel: '© 2026 Checkers Royale',
       rNames: { Royal: 'Königlich', Masterpiece: 'Meisterwerk', Excellent: 'Exzellent', Solid: 'Solide', Mistake: 'Fehler', Blunder: 'Patzer', Opening: 'Eröffnung' },
       rDescs: {
         Royal: 'Entscheidender, erstklassiger Taktik- oder Gewinnzug.',
@@ -8518,7 +8518,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       close: 'Fechar',
       startGameBtn: 'Iniciar jogo',
       modeAI: 'Contra a IA',
-      modeAId: 'Seis níveis com revisão após a partida',
+      modeAId: 'Seis níveis de dificuldade de IA',
       modePvP: 'Dois jogadores (local)',
       modePvPd: 'Jogo local sem conta',
       modeCasualMatch: 'Partida amistosa',
@@ -8675,7 +8675,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       htChBasics: 'Básico',
       htChCaptures: 'Capturas',
       htChKings: 'Damas e fim',
-      htChModes: 'Modos e análise',
+      htChModes: 'Modos',
       htStep0: 'Início',
       htStep1: '1. Frente',
       htStep2: '2. Trás',
@@ -8691,8 +8691,8 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       roomJoinedMsg: 'Oponente entrou — partida iniciada!',
       matchFoundMsg: 'Oponente encontrado — partida iniciada!',
       inviteSentMsg: 'Convite enviado.',
-      aboutDesc: 'Damas 8×8 com damas voadoras, captura obrigatória, primeira captura para frente seguida pelas 4 diagonais, seis níveis de IA e revisão própria.',
-      versionLabel: 'Versão', dateLabel: 'Lançamento', copyrightLabel: '© 2026 Checkers Royale',
+      aboutDesc: 'Damas 8×8 com damas voadoras, captura obrigatória, primeira captura para frente seguida pelas 4 diagonais, seis níveis de IA.',
+      versionLabel: 'Versão', copyrightLabel: '© 2026 Checkers Royale',
       rNames: { Royal: 'Real', Masterpiece: 'Obra-prima', Excellent: 'Excelente', Solid: 'Sólida', Mistake: 'Erro', Blunder: 'Erro grave', Opening: 'Abertura' },
       rDescs: {
         Royal: 'Lance tático decisivo de alto nível.',
@@ -8865,7 +8865,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       close: 'Закрыть',
       startGameBtn: 'Начать игру',
       modeAI: 'Против ИИ',
-      modeAId: 'Шесть уровней сложности с разбором партии',
+      modeAId: 'Шесть уровней сложности ИИ',
       modePvP: 'Два игрока (локально)',
       modePvPd: 'Локальная игра без аккаунта',
       modeCasualMatch: 'Обычная партия',
@@ -9022,7 +9022,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       htChBasics: 'Основы',
       htChCaptures: 'Взятия',
       htChKings: 'Дамки и финал',
-      htChModes: 'Режимы и обзор',
+      htChModes: 'Режимы',
       htStep0: 'Старт',
       htStep1: '1. Вперёд',
       htStep2: '2. Назад',
@@ -9038,8 +9038,8 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       roomJoinedMsg: 'Соперник вошёл — партия началась!',
       matchFoundMsg: 'Соперник найден — партия началась!',
       inviteSentMsg: 'Приглашение отправлено.',
-      aboutDesc: 'Шашки 8×8 с летающими дамками, обязательным взятием (первый бой простой шашкой только вперёд, затем во все 4 диагонали), шестью уровнями ИИ и разбором.',
-      versionLabel: 'Версия', dateLabel: 'Дата выпуска', copyrightLabel: '© 2026 Checkers Royale',
+      aboutDesc: 'Шашки 8×8 с летающими дамками, обязательным взятием (первый бой простой шашкой только вперёд, затем во все 4 диагонали), шестью уровнями ИИ.',
+      versionLabel: 'Версия', copyrightLabel: '© 2026 Checkers Royale',
       rNames: { Royal: 'Королевский', Masterpiece: 'Шедевр', Excellent: 'Отличный', Solid: 'Надёжный', Mistake: 'Ошибка', Blunder: 'Зевок', Opening: 'Дебют' },
       rDescs: {
         Royal: 'Решающий тактический или выигрывающий ход.',
@@ -9212,7 +9212,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       close: '关闭',
       startGameBtn: '开始游戏',
       modeAI: '挑战 AI',
-      modeAId: '六个难度等级，赛后可进行复盘分析',
+      modeAId: '六个 AI 难度等级',
       modePvP: '本地双人',
       modePvPd: '无需账号，同设备轮流对战',
       modeCasualMatch: '休闲匹配',
@@ -9369,7 +9369,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       htChBasics: '基础',
       htChCaptures: '吃子',
       htChKings: '王棋与终局',
-      htChModes: '模式与复盘',
+      htChModes: '模式',
       htStep0: '起点',
       htStep1: '1. 向前',
       htStep2: '2. 向后',
@@ -9385,8 +9385,8 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       roomJoinedMsg: '对手已加入 — 对局开始！',
       matchFoundMsg: '已找到对手 — 对局开始！',
       inviteSentMsg: '邀请已发送。',
-      aboutDesc: '8×8 跳棋：飞王规则、强制吃子（普通兵首跳只能向前，连跳可向四个斜向继续）、六个 AI 等级、在线/离线模式及原生跳棋复盘。',
-      versionLabel: '版本', dateLabel: '发布日期', copyrightLabel: '© 2026 Checkers Royale',
+      aboutDesc: '8×8 跳棋：飞王规则、强制吃子（普通兵首跳只能向前，连跳可向四个斜向继续）、六个 AI 等级、在线/离线模式。',
+      versionLabel: '版本', copyrightLabel: '© 2026 Checkers Royale',
       rNames: { Royal: '王着', Masterpiece: '杰作', Excellent: '极佳', Solid: '稳健', Mistake: '失误', Blunder: '漏着', Opening: '开局' },
       rDescs: {
         Royal: '决定性的罕见顶级战术妙着。',
@@ -9559,7 +9559,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       close: '閉じる',
       startGameBtn: '対局開始',
       modeAI: 'AIと対戦',
-      modeAId: '6段階の難易度・対局後の棋譜分析付き',
+      modeAId: '6段階のAI難易度',
       modePvP: '2人対戦（ローカル）',
       modePvPd: 'アカウント不要で1台の端末で対戦',
       modeCasualMatch: 'カジュアル対戦',
@@ -9716,7 +9716,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       htChBasics: '基本',
       htChCaptures: '取り方',
       htChKings: 'キングと終盤',
-      htChModes: 'モードと復習',
+      htChModes: 'モード',
       htStep0: '開始',
       htStep1: '1. 前へ',
       htStep2: '2. 後へ',
@@ -9732,8 +9732,8 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       roomJoinedMsg: '相手が参加 — 対局開始！',
       matchFoundMsg: '相手が見つかりました — 対局開始！',
       inviteSentMsg: '招待を送信しました。',
-      aboutDesc: '8×8チェッカー：フライングキング、強制取り（通常駒の初回取りは前方向のみ、連続取りは4方向可）、6段階AI、オンライン/オフライン、独自分析。',
-      versionLabel: 'バージョン', dateLabel: '公開日', copyrightLabel: '© 2026 Checkers Royale',
+      aboutDesc: '8×8チェッカー：フライングキング、強制取り（通常駒の初回取りは前方向のみ、連続取りは4方向可）、6段階AI、オンライン/オフライン。',
+      versionLabel: 'バージョン', copyrightLabel: '© 2026 Checkers Royale',
       rNames: { Royal: 'ロイヤル', Masterpiece: '傑作', Excellent: '優秀', Solid: '堅実', Mistake: '悪手', Blunder: '大悪手', Opening: '定跡' },
       rDescs: {
         Royal: '決定的な極めて稀な戦術的妙手。',
@@ -9906,7 +9906,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       close: '닫기',
       startGameBtn: '게임 시작',
       modeAI: 'AI 대전',
-      modeAId: '6단계 난이도 및 경기 후 분석 제공',
+      modeAId: '6단계 AI 난이도',
       modePvP: '2인 대전 (로컬)',
       modePvPd: '계정 없이 한 기기에서 대전',
       modeCasualMatch: '캐주얼 매치',
@@ -10063,7 +10063,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       htChBasics: '기초',
       htChCaptures: '잡기',
       htChKings: '킹과 종료',
-      htChModes: '모드 및 리뷰',
+      htChModes: '모드',
       htStep0: '시작',
       htStep1: '1. 앞으로',
       htStep2: '2. 뒤로',
@@ -10079,8 +10079,8 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       roomJoinedMsg: '상대 참가 — 게임 시작!',
       matchFoundMsg: '상대를 찾았습니다 — 게임 시작!',
       inviteSentMsg: '초대를 보냈습니다.',
-      aboutDesc: '8×8 체커: 플라잉 킹, 강제 잡기(일반 말 첫 잡기는 전진만, 연속 잡기는 4방향), 6단계 AI, 온라인/오프라인, 전용 분석.',
-      versionLabel: '버전', dateLabel: '출시일', copyrightLabel: '© 2026 Checkers Royale',
+      aboutDesc: '8×8 체커: 플라잉 킹, 강제 잡기(일반 말 첫 잡기는 전진만, 연속 잡기는 4방향), 6단계 AI, 온라인/오프라인.',
+      versionLabel: '버전', copyrightLabel: '© 2026 Checkers Royale',
       rNames: { Royal: '로열', Masterpiece: '걸작', Excellent: '우수', Solid: '견실', Mistake: '실수', Blunder: '치명적 실책', Opening: '오프닝' },
       rDescs: {
         Royal: '결정적인 극히 드문 최상급 전술 수.',
@@ -10530,7 +10530,6 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
 
   const APP_VERSION = E.APP_VERSION || '2.0';
   const VERSION_LABEL = APP_VERSION.startsWith('v') ? APP_VERSION : ('v' + APP_VERSION);
-  const RELEASE_DATE = '2026-12-23';
   const PREFS_KEY = 'checkersRoyale.prefs.v2';
   const ONBOARDING_KEY = 'checkersRoyale.onboarding.v2';
   const SESSION_STORE_KEY = 'checkersRoyale.session.v2';
@@ -10804,7 +10803,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       close: 'إغلاق',
       startGameBtn: 'ابدأ اللعبة',
       modeAI: 'ضد الذكاء الاصطناعي',
-      modeAId: 'ستة مستويات متدرجة مع مراجعة كاملة بعد المباراة',
+      modeAId: 'ستة مستويات متدرجة للذكاء الاصطناعي',
       modePvP: 'لاعبان على نفس الجهاز',
       modePvPd: 'لعب محلي دون حساب مع مراجعة بعد المباراة',
       modeCasualMatch: 'مباراة عادية',
@@ -10986,7 +10985,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       htChBasics: 'الأساسيات',
       htChCaptures: 'الأسر',
       htChKings: 'الملك والنهاية',
-      htChModes: 'الأوضاع والمراجعة',
+      htChModes: 'الأوضاع',
       htStep0: 'قبل الأسر',
       htStep1: '1. للأمام',
       htStep2: '2. للخلف',
@@ -11007,9 +11006,8 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       roomJoinedMsg: 'انضم خصم — بدأت المباراة!',
       matchFoundMsg: 'تم العثور على خصم — بدأت المباراة!',
       inviteSentMsg: 'تم إرسال الدعوة بنجاح.',
-      aboutDesc: 'لعبة داما 8×8 مع الملك الطائر والأسر الإجباري وأسر الجندي (الأسر الأول للأمام فقط، ثم في جميع الاتجاهات القطرية الأربعة خلال السلسلة)، ستة مستويات للذكاء الاصطناعي، أنماط لعب عبر الإنترنت ودون إنترنت، ومراجعة وتحليل خاص بالداما.',
+      aboutDesc: 'لعبة داما 8×8 مع الملك الطائر والأسر الإجباري وأسر الجندي (الأسر الأول للأمام فقط، ثم في جميع الاتجاهات القطرية الأربعة خلال السلسلة)، ستة مستويات للذكاء الاصطناعي، وأنماط لعب عبر الإنترنت ودون إنترنت.',
       versionLabel: 'الإصدار',
-      dateLabel: 'تاريخ الإصدار',
       copyrightLabel: '© 2026 Checkers Royale',
       rNames: { Royal: 'ملكية', Masterpiece: 'تحفة', Excellent: 'ممتازة', Solid: 'سليمة', Mistake: 'خطأ', Blunder: 'خطأ فادح', Opening: 'افتتاحية' },
       rDescs: {
@@ -11185,7 +11183,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       close: 'Close',
       startGameBtn: 'Start Game',
       modeAI: 'vs AI',
-      modeAId: 'Six difficulty levels with post-game review',
+      modeAId: 'Six AI difficulty levels',
       modePvP: 'Two Players (Local)',
       modePvPd: 'Local play without an account',
       modeCasualMatch: 'Casual Match',
@@ -11342,7 +11340,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       htChBasics: 'Basics',
       htChCaptures: 'Captures',
       htChKings: 'Kings & End',
-      htChModes: 'Modes & Review',
+      htChModes: 'Modes',
       htStep0: 'Start',
       htStep1: '1. Forward',
       htStep2: '2. Backward',
@@ -11358,8 +11356,8 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       roomJoinedMsg: 'Opponent joined — match started!',
       matchFoundMsg: 'Opponent found — match started!',
       inviteSentMsg: 'Invite sent.',
-      aboutDesc: '8×8 checkers with flying kings, mandatory capture, forward-first man captures with 4-direction multi-capture chains, six AI levels, online & offline play, and checkers-native Game Review.',
-      versionLabel: 'Version', dateLabel: 'Release Date', copyrightLabel: '© 2026 Checkers Royale',
+      aboutDesc: '8×8 checkers with flying kings, mandatory capture, forward-first man captures with 4-direction multi-capture chains, six AI levels, online & offline play.',
+      versionLabel: 'Version', copyrightLabel: '© 2026 Checkers Royale',
       rNames: { Royal: 'Royal', Masterpiece: 'Masterpiece', Excellent: 'Excellent', Solid: 'Solid', Mistake: 'Mistake', Blunder: 'Blunder', Opening: 'Opening' },
       rDescs: {
         Royal: 'A decisive, top-tier tactical or winning move.',
@@ -11528,7 +11526,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       myRankOutsideTop100: 'Votre rang (hors Top 100)',
       settings: 'Paramètres', how: 'Règles du jeu', about: 'À propos',
       back: 'Retour', close: 'Fermer', startGameBtn: 'Commencer',
-      modeAI: 'Contre l’IA', modeAId: 'Six niveaux avec analyse après la partie',
+      modeAI: 'Contre l’IA', modeAId: 'Six niveaux de difficulté de l’IA',
       modePvP: 'Deux joueurs (local)', modePvPd: 'Jeu local sans compte',
       modeCasualMatch: 'Partie amicale', modeCasualMatchd: 'Matchmaking auto contre un joueur réel',
       modeRanked: 'Partie classée', modeRankedd: 'Compétitif · 10 min · ELO et classement mondial',
@@ -11665,7 +11663,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       htChBasics: 'Bases',
       htChCaptures: 'Prises',
       htChKings: 'Dames & Fin',
-      htChModes: 'Modes & Analyse',
+      htChModes: 'Modes',
       htStep0: 'Départ',
       htStep1: '1. Avant',
       htStep2: '2. Arrière',
@@ -11678,8 +11676,8 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       inviteReceivedMsg: 'Invitation de {name}', friendAcceptedMsg: '{name} a accepté votre demande',
       inviteDeclinedMsg: 'Invitation refusée.', roomJoinedMsg: 'Adversaire rejoint — partie lancée !',
       matchFoundMsg: 'Adversaire trouvé — partie lancée !', inviteSentMsg: 'Invitation envoyée.',
-      aboutDesc: 'Dames 8×8 avec dames volantes, prise obligatoire, première prise du pion vers l’avant puis rafle dans les 4 diagonales, six niveaux IA et analyse dédiée.',
-      versionLabel: 'Version', dateLabel: 'Date', copyrightLabel: '© 2026 Checkers Royale',
+      aboutDesc: 'Dames 8×8 avec dames volantes, prise obligatoire, première prise du pion vers l’avant puis rafle dans les 4 diagonales et six niveaux IA.'
+
       rNames: { Royal: 'Royale', Masterpiece: 'Chef-d’œuvre', Excellent: 'Excellent', Solid: 'Solide', Mistake: 'Erreur', Blunder: 'Gaffe', Opening: 'Ouverture' },
       rDescs: {
         Royal: 'Coup tactique décisif de très haut niveau.',
@@ -13333,7 +13331,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
     $('botSub').textContent = (!G.gameOver && G.mode === 'ai' && botSide === -G.mySide) ? (G.thinking ? t('thinking') : t(G.difficulty)) : '';
 
     $('resignBtn').hidden = !G.isOnline || G.gameOver;
-    $('openReviewBtn').hidden = !G.gameOver || G.reviewOpen;
+    $('openReviewBtn').hidden = true;
 
     const showOverlay = G.gameOver && !G.reviewOpen;
     $('overlay').classList.toggle('hidden', !showOverlay);
@@ -13375,7 +13373,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
     paintClocks();
     renderNavStrip();
     renderBoard();
-    if (G.reviewOpen) renderReviewPanel();
+    if (GAME_REVIEW_ENABLED && G.reviewOpen) renderReviewPanel();
     scheduleFitGameBoard();
   }
 
@@ -13456,8 +13454,10 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
   }
 
   // ---------- Game Review ----------
+  const GAME_REVIEW_ENABLED = false;
+
   function startPostGameAnalysis() {
-    if (!G.history.length) return;
+    if (!GAME_REVIEW_ENABLED || !G.history.length) return;
     const tok = ++G.analysisToken;
     G.analyses = new Array(G.history.length);
     G.analysisDone = false;
@@ -13491,7 +13491,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
   }
 
   function openReview() {
-    if (!G.gameOver) return;
+    if (!GAME_REVIEW_ENABLED || !G.gameOver) return;
     stopReviewPlayback();
     resetBestLinePreview();
     exitSandbox(true);
@@ -15309,18 +15309,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       const dtStr = m.finished_at ? ` · ${formatDateTime(m.finished_at)}` : '';
       sm.textContent = `${modeLbl} · ${m.move_number} ${t('movesWord')}` + (m.mode === 'ranked' ? ` · ${myD >= 0 ? '+' : ''}${myD}` : '') + dtStr;
       meta.append(players, sm);
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'mini-btn';
-      btn.textContent = t('reviewGame');
-      btn.onclick = () => runButtonAction(btn, async () => {
-        try {
-          const full = await api(`/api/matches/${encodeURIComponent(m.id)}`);
-          syncOnlineMatch(full.match);
-          openReview();
-        } catch (err) { toast(err.message); }
-      });
-      row.append(meta, btn);
+      row.append(meta);
       container.appendChild(row);
     });
   }
@@ -15626,7 +15615,6 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
       { id: 'basics', label: t('htChBasics') || 'Basics' },
       { id: 'captures', label: t('htChCaptures') || 'Captures' },
       { id: 'kings', label: t('htChKings') || 'Kings & End' },
-      { id: 'modes', label: t('htChModes') || 'Modes & Review' }
     ];
 
     const stepCaptions = {
@@ -15742,39 +15730,6 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
         ar: ['12. الساعات وانتهاء الوقت', 'لكل لاعب ساعة مستقلة تتوقف عند انتهاء دوره (وبعد انتهاء سلسلة الأسر المتعدد كاملة). إذا وصل وقت لاعب إلى الصفر يخسر المباراة بالوقت.'],
         en: ['12. Clocks & Timeout', 'Each player has an independent match clock that switches only after a full move or multi-capture chain finishes. Running out of time loses the game immediately.'],
         fr: ['12. Pendules et dépassement de temps', 'Chaque joueur dispose d’une pendule indépendante qui bascule uniquement à la fin du coup ou de la rafle complète. Le joueur à 0 perd au temps.']
-      },
-      {
-        ch: 'modes',
-        ar: ['13. أوضاع اللعب المتاحة', ''],
-        en: ['13. Game Modes', ''],
-        fr: ['13. Modes de jeu', ''],
-        bullets: {
-          ar: [
-            'المصنّف (Ranked): مباريات عبر الإنترنت تؤثر في تصنيف ELO وترتيب المتصدرين.',
-            'الودي والغرف (Casual & Rooms): مباريات سريعة أو غرف خاصة دون تعديل ELO.',
-            'اللعب مع الأصدقاء: إرسال واستقبال دعوات مباشرة.',
-            'اللعب دون إنترنت (Offline): ضد الذكاء الاصطناعي (6 مستويات) أو لاعبين على نفس الجهاز.'
-          ],
-          en: [
-            'Ranked: Online matches that update your ELO rating and Leaderboard rank.',
-            'Casual & Rooms: Quick casual matches or private rooms with no ELO change.',
-            'Play with Friends: Direct invites with your friends list.',
-            'Offline Play: Local AI (6 difficulty levels) or two-player pass-and-play.'
-          ],
-          fr: [
-            'Classé (Ranked) : parties en ligne modifiant votre ELO et le classement.',
-            'Amical & Salons : parties rapides ou salons privés sans impact ELO.',
-            'Jouer avec des amis : invitations directes depuis votre liste d’amis.',
-            'Hors ligne : IA locale (6 niveaux) ou deux joueurs sur le même appareil.'
-          ]
-        }
-      },
-      {
-        ch: 'modes',
-        ar: ['14. واجهة المباراة وتقييمات مراجعة المباراة (Game Review)', 'أثناء المباراة يمكنك التنقل بين النقلات السابقة بوضع القراءة فقط دون تعديل المباراة، وبعد انتهائها تفتح مراجعة المباراة مع رسم بياني للتقييم وأسهم وأفضل استمرار. التقييمات السبعة المعتمدة في Checkers Royale فقط:'],
-        en: ['14. Match Controls & Approved Game Review Ratings', 'During a match you can browse earlier moves read-only, and after it ends open Game Review with an evaluation graph, arrows, best-line preview, and real explanations. Checkers Royale’s 7 approved ratings:'],
-        fr: ['14. Contrôles & évaluations d’analyse approuvées', 'Pendant la partie, parcourez les coups en lecture seule. À la fin, ouvrez l’analyse avec graphique d’évaluation, flèches et meilleure ligne. Les 7 évaluations Checkers Royale :'],
-        ratings: true
       }
     ];
 
@@ -15921,7 +15876,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
     const ul = document.createElement('ul');
     ul.className = 'about-feat-list';
     const feats = t('aboutFeatures');
-    (Array.isArray(feats) ? feats : []).forEach(txt => {
+    (Array.isArray(feats) ? feats.filter((_, index) => index !== 3) : []).forEach(txt => {
       const li = document.createElement('li');
       li.textContent = txt;
       ul.appendChild(li);
@@ -15932,7 +15887,7 @@ html[dir="rtl"] .nav-arrow{transform:scaleX(-1)}
     infoCard.className = 'about-card';
     const ih = document.createElement('h4');
     ih.textContent = t('aboutInfoTitle');
-    [[t('versionLabel'), APP_VERSION], [t('dateLabel'), RELEASE_DATE]].forEach(([k, v]) => {
+    [[t('versionLabel'), APP_VERSION]].forEach(([k, v]) => {
       const row = document.createElement('div');
       row.className = 'about-meta-row';
       const s = document.createElement('span');

@@ -24,21 +24,21 @@
           <div class="clock" id="topClock" role="timer">--:--</div>
         </div>
 
-        <div class="view-banner" id="viewBanner">
+        <div class="view-banner" id="viewBanner" hidden>
           <span id="viewBannerText"></span>
           <button type="button" class="mini-btn pri" id="btnReturnLive" data-m="returnLive"></button>
         </div>
 
         <div class="board-wrap">
           <div class="board" id="board" role="group" aria-label="Checkers Board"></div>
-          <svg class="rv-arrow-svg" id="rvArrowSvg" viewBox="0 0 800 800" aria-hidden="true"></svg>
+          <svg class="rv-arrow-svg" id="rvArrowSvg" hidden viewBox="0 0 800 800" aria-hidden="true"></svg>
           <div class="coords" id="coords" aria-hidden="true"></div>
           <div class="overlay hidden" id="overlay">
             <div class="end-card">
               <div class="end-title" id="endTitle"></div>
               <div class="end-sub" id="endSub"></div>
               <div class="end-elo" id="endElo" hidden></div>
-              <button class="btn primary" id="overlayReview" type="button" data-m="reviewGame"></button>
+              <button class="btn primary" id="overlayReview" type="button" hidden data-m="reviewGame"></button>
               <button class="btn" id="overlayNew" type="button" data-m="newGame"></button>
               <button class="btn" id="overlayMenu" type="button" data-m="backToMenu"></button>
             </div>
@@ -55,7 +55,7 @@
         </div>
 
         <!-- Read-only move history navigation -->
-        <div class="nav-strip" id="navStrip" aria-label="Move navigation">
+        <div class="nav-strip" id="navStrip" aria-label="Move navigation" hidden>
           <button type="button" id="liveFirst" title="⏮">⏮</button>
           <button type="button" id="liveBack" data-m="navBack"></button>
           <button type="button" id="liveFwd" data-m="navForward"></button>
@@ -72,7 +72,7 @@
       </div>
 
       <!-- Post-game Game Review Panel -->
-      <aside class="review-panel" id="reviewPanel" aria-label="Review">
+      <aside class="review-panel" id="reviewPanel" aria-label="Review" hidden>
         <div class="rv-head">
           <div class="rv-head-title">
             <h3 data-m="reviewTitle"></h3>
@@ -173,7 +173,7 @@
 </div>
 
 <!-- ========== RATING DETAIL MODAL ========== -->
-<div id="ratingModal" class="modal" role="dialog" aria-modal="true">
+<div id="ratingModal" class="modal" role="dialog" aria-modal="true" hidden>
   <div class="dlg">
     <h3 id="rmTitle"></h3>
     <p id="rmReason"></p>
