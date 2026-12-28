@@ -1598,6 +1598,7 @@
     stepPath: [],
     stepCaps: [],
     captured: { whiteLost: 0, blackLost: 0 },
+    capturedByType: { white: { men: 0, kings: 0 }, black: { men: 0, kings: 0 } },
     noProgress: 0,
     repetitions: {},
     history: [],
@@ -2806,8 +2807,10 @@
         e.appendChild(d);
       }
     };
-    const capturedTypes = { white: { men: 0, kings: 0 }, black: { men: 0, kings: 0 } };
-    for (const h of G.history) {
+    const capturedTypes = G.isOnline
+      ? G.capturedByType
+      : { white: { men: 0, kings: 0 }, black: { men: 0, kings: 0 } };
+    if (!G.isOnline) for (const h of G.history) {
       if (!h || !Array.isArray(h.boardBefore) || !Array.isArray(h.captures)) continue;
       for (const sq of h.captures) {
         if (!Array.isArray(sq) || !h.boardBefore[sq[0]]) continue;
@@ -4004,7 +4007,21 @@
     const isBlack = m.blackId === currentUser.id;
     if (!isWhite && !isBlack) return;
 
+    const previousBoard = G.board;
     const isNewMatch = G.onlineMatchId !== m.id;
+    if (isNewMatch) G.capturedByType = { white: { men: 0, kings: 0 }, black: { men: 0, kings: 0 } };
+    else if (Array.isArray(previousBoard) && Array.isArray(m.board)) {
+      const beforeCounts = E.counts(previousBoard);
+      const afterCounts = E.counts(m.board);
+      const whiteLost = Math.max(0, beforeCounts.white - afterCounts.white);
+      const blackLost = Math.max(0, beforeCounts.black - afterCounts.black);
+      const whiteKingsLost = Math.min(whiteLost, Math.max(0, beforeCounts.whiteKings - afterCounts.whiteKings));
+      const blackKingsLost = Math.min(blackLost, Math.max(0, beforeCounts.blackKings - afterCounts.blackKings));
+      G.capturedByType.white.kings += whiteKingsLost;
+      G.capturedByType.white.men += whiteLost - whiteKingsLost;
+      G.capturedByType.black.kings += blackKingsLost;
+      G.capturedByType.black.men += blackLost - blackKingsLost;
+    }
     G.isOnline = true;
     G.onlineMatchId = m.id;
     G.onlineMoveNumber = m.moveNumber;
@@ -4063,6 +4080,17 @@
         boardAfter: r.boardAfter,
         notation: r.notation
       }));
+      G.capturedByType = { white: { men: 0, kings: 0 }, black: { men: 0, kings: 0 } };
+      for (const h of G.history) {
+        if (!Array.isArray(h.boardBefore) || !Array.isArray(h.captures)) continue;
+        for (const sq of h.captures) {
+          const victim = h.boardBefore[sq[0]] && h.boardBefore[sq[0]][sq[1]];
+          if (!victim) continue;
+          const bucket = victim > 0 ? G.capturedByType.white : G.capturedByType.black;
+          if (Math.abs(victim) === 2) bucket.kings++;
+          else bucket.men++;
+        }
+      }
       const last = m.moves[m.moves.length - 1];
       G.lastMove = { from: last.move.from, to: last.move.path[last.move.path.length - 1] };
     } else if (m.moveNumber === 0) {
