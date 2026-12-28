@@ -2829,6 +2829,8 @@
     tray('topKingTray', topLost.kings, topPieceClass, true);
     tray('botTray', botLost.men, botPieceClass);
     tray('botKingTray', botLost.kings, botPieceClass, true);
+    const wCap = capturedTypes.white.men + capturedTypes.white.kings;
+    const bCap = capturedTypes.black.men + capturedTypes.black.kings;
     const diff = wCap - bCap;
     $('topDiff').textContent = (topSide === 1 && diff > 0) || (topSide === -1 && diff < 0) ? '+' + Math.abs(diff) : '';
     $('botDiff').textContent = (botSide === 1 && diff > 0) || (botSide === -1 && diff < 0) ? '+' + Math.abs(diff) : '';
