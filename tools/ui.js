@@ -592,12 +592,12 @@
       openSessionsBtn: 'إدارة الجلسات النشطة',
       secInfoTitle: 'معلومات الأمان',
       secInfoBullets: [
-        'تُحفظ كلمات المرور ورموز الاستعادة بالتشفير ولا تُخزَّن كنص صريح.',
+        'تُخزَّن كلمات المرور ورموز الاستعادة على هيئة قيم تجزئة، ولا تُحفظ كنص صريح.',
         'يؤدي تغيير كلمة المرور إلى إنهاء جميع الجلسات الأخرى تلقائياً.',
         'لا توجد ميزة إشعارات تسجيل الدخول حالياً لعدم توفر خدمة إرسال تنبيهات بريدية أو فورية.'
       ],
       privacyInfoBullets: [
-        'بيانات الحساب المحفوظة: اسم المستخدم (@username)، اسم العرض، بيانات الدخول المشفّرة، وتاريخ إنشاء الحساب.',
+        'بيانات الحساب المحفوظة: اسم المستخدم (@username)، اسم العرض، بيانات الدخول المخزّنة على هيئة قيم تجزئة، وتاريخ إنشاء الحساب.',
         'بيانات اللعب: سجل المباريات، التصنيف التنافسي (ELO)، قائمة الأصدقاء وطلبات الصداقة، وحالة إعدادات الخصوصية.',
         'تفضيلات الجهاز: اللغة والمنطقة الزمنية وتنسيق التاريخ والوقت تبقى في جهازك فقط.',
         'ملاحظات الترجمة المرسلة تُحفظ للمراجعة دون ربطها بأي طرف خارجي.'
@@ -1260,12 +1260,12 @@
       openSessionsBtn: 'Gérer les sessions actives',
       secInfoTitle: 'Informations de sécurité',
       secInfoBullets: [
-        'Les mots de passe et codes de récupération sont hachés et jamais stockés en clair.',
+        'Les mots de passe et les codes de récupération sont stockés sous forme d’empreintes cryptographiques, jamais en clair.',
         'Changer votre mot de passe déconnecte automatiquement toutes les autres sessions.',
         'Les alertes de connexion ne sont pas disponibles faute de service e-mail ou push configuré.'
       ],
       privacyInfoBullets: [
-        'Données du compte : @username, nom affiché, identifiants hachés et date de création.',
+        'Données du compte : @username, nom affiché, identifiants stockés sous forme d’empreintes cryptographiques et date de création.',
         'Données de jeu : historique, classement ELO, amis, demandes et préférences de confidentialité.',
         'Préférences locales : langue, fuseau horaire et formats de date/heure stockés uniquement sur votre appareil.',
         'Les retours de traduction sont enregistrés pour amélioration et ne sont pas partagés.'
