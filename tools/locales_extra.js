@@ -2571,137 +2571,25 @@
 
   const HOWTO = {
     es: {
-      intro: 'Guía clara de las reglas exactas de Checkers Royale (tablero 8×8, damas volantes, captura obligatoria; la primera captura del peón es hacia adelante y las siguientes en las 4 diagonales).',
-      cards: [
-        ['Objetivo del juego', 'Gana capturando todas las piezas rivales, bloqueando sus jugadas legales o ganando por tiempo.'],
-        ['Tablero y controles', 'Se juega en las casillas oscuras de un tablero 8×8. Cada jugador empieza con 12 piezas y mueven primero las Blancas.'],
-        ['Movimiento y captura del peón', 'Un peón avanza una casilla en diagonal solo hacia adelante y su PRIMERA captura debe ser también hacia adelante (no se permite iniciar hacia atrás). Tras la primera captura, puede seguir capturando en las 4 diagonales (adelante o atrás) y cambiar de dirección.'],
-        ['Movimiento de la dama volante', 'Una dama volante se desplaza cualquier número de casillas vacías en diagonal hacia adelante o atrás.'],
-        ['Captura obligatoria', 'Si hay captura legal disponible, es obligatoria. Los peones deben iniciar su captura hacia adelante y las damas capturan en las 4 direcciones. No existe regla de captura máxima.'],
-        ['Captura múltiple', 'Tras la primera captura hacia adelante, la misma pieza debe seguir saltando en cualquiera de las 4 diagonales mientras exista otra captura legal (sin capturar dos veces la misma pieza). El turno cambia al terminar la cadena.'],
-        ['Coronación', 'Al llegar a la última fila, el peón se convierte en dama volante y el turno termina de inmediato.'],
-        ['Captura de la dama volante', 'Puede capturar a distancia por la diagonal y aterrizar en cualquier casilla vacía detrás de la pieza capturada.'],
-        ['Victoria y empate', ''],
-        ['Revisión y calificaciones', 'Al terminar puedes revisar cada jugada en modo solo lectura. Calificaciones aprobadas de Checkers Royale:']
-      ],
-      winBullets: [
-        'Victoria: capturar todas las piezas rivales, dejar al rival sin jugadas legales, ganar por tiempo o abandono.',
-        'Empate: triple repetición de la misma posición y turno, o 80 medios movimientos sin captura ni movimiento de peón.'
-      ]
+      intro: 'Guía clara de las reglas exactas de Checkers Royale (tablero 8×8, damas volantes, captura obligatoria; la primera captura del peón es hacia adelante y las siguientes en las 4 diagonales).'
     },
     de: {
-      intro: 'Klare Anleitung zu den exakten Regeln von Checkers Royale (8×8-Brett, fliegende Damen, Schlagzwang; erster Schlag vorwärts, Folgeschläge in alle 4 Diagonalen).',
-      cards: [
-        ['Spielziel', 'Gewinne, indem du alle gegnerischen Steine schlägst, alle legalen Züge blockierst oder auf Zeit gewinnst.'],
-        ['Brett & Steuerung', 'Gespielt wird auf den dunklen Feldern eines 8×8-Bretts. Jede Seite beginnt mit 12 Steinen, Weiß zieht zuerst.'],
-        ['Ziehen & Schlagen normaler Steine', 'Ein normaler Stein zieht nur diagonal vorwärts, und auch der ERSTE Schlag muss vorwärts erfolgen (Rückwärtsstart ist verboten). Nach dem ersten Schlag darf er in alle 4 Diagonalen (vorwärts und rückwärts) weiterschlagen und die Richtung frei ändern.'],
-        ['Bewegung der fliegenden Dame', 'Eine fliegende Dame zieht beliebig viele freie Felder diagonal vorwärts oder rückwärts.'],
-        ['Schlagzwang', 'Ist ein legaler Schlag möglich, ist er Pflicht. Normale Steine schlagen zuerst vorwärts, Damen in alle 4 Richtungen. Es gibt keine Regel für den längsten Schlag.'],
-        ['Mehrfachschlag', 'Nach dem ersten Vorwärtsschlag muss derselbe Stein in allen 4 Diagonalen weiterschlagen, solange noch ein Schlag möglich ist (nie denselben Stein zweimal). Der Zug endet erst am Ende der Kette.'],
-        ['Umwandlung', 'Erreicht ein Stein die letzte Reihe, wird er zur fliegenden Dame und der Zug endet sofort.'],
-        ['Schlagen der fliegenden Dame', 'Eine fliegende Dame schlägt aus der Distanz diagonal und darf auf jedem leeren Feld dahinter landen.'],
-        ['Sieg & Unentschieden', ''],
-        ['Analyse & Bewertungen', 'Nach der Partie kannst du jeden Zug schreibgeschützt prüfen. Bewertungen von Checkers Royale:']
-      ],
-      winBullets: [
-        'Sieg: Alle gegnerischen Steine schlagen, den Gegner ohne legalen Zug lassen, Zeitgewinn oder Aufgabe.',
-        'Remis: Dreifache Stellungswiederholung oder 80 Halbzüge ohne Schlag oder Bauernzug.'
-      ]
+      intro: 'Klare Anleitung zu den exakten Regeln von Checkers Royale (8×8-Brett, fliegende Damen, Schlagzwang; erster Schlag vorwärts, Folgeschläge in alle 4 Diagonalen).'
     },
     pt: {
-      intro: 'Guia claro das regras exatas de Checkers Royale (tabuleiro 8×8, damas voadoras, captura obrigatória; primeira captura para frente e seguintes nas 4 diagonais).',
-      cards: [
-        ['Objetivo do jogo', 'Vença capturando todas as peças adversárias, bloqueando todos os lances legais ou vencendo por tempo.'],
-        ['Tabuleiro e controles', 'A partida ocorre nas casas escuras 8×8. Cada lado começa com 12 peças e as Brancas jogam primeiro.'],
-        ['Movimento e captura da pedra', 'Uma pedra comum anda apenas uma casa diagonal para frente e sua PRIMEIRA captura também deve ser para frente (proibido iniciar para trás). Após a primeira captura, pode seguir capturando nas 4 diagonais (frente ou trás) e mudar de direção.'],
-        ['Movimento da dama voadora', 'A dama voadora percorre qualquer número de casas vazias na diagonal para frente ou para trás.'],
-        ['Captura obrigatória', 'Se houver captura legal, ela é obrigatória. Pedras comuns iniciam para frente e damas capturam nas 4 direções. Não existe regra da maior captura.'],
-        ['Captura múltipla', 'Após a primeira captura para frente, a mesma peça deve continuar pulando em qualquer uma das 4 diagonais enquanto houver captura legal (nunca capturando a mesma peça duas vezes).'],
-        ['Promoção', 'Ao chegar à última fileira, a pedra vira dama voadora e a vez termina imediatamente.'],
-        ['Captura da dama voadora', 'Pode capturar à distância pela diagonal e parar em qualquer casa vazia atrás da peça capturada.'],
-        ['Vitória e empate', ''],
-        ['Revisão e notas', 'Após a partida, navegue por cada lance em modo somente leitura. Notas oficiais de Checkers Royale:']
-      ],
-      winBullets: [
-        'Vitória: capturar todas as peças, deixar o rival sem lances legais, tempo esgotado ou desistência.',
-        'Empate: tripla repetição da posição e vez, ou 80 meios-lances sem captura nem avanço de pedra.'
-      ]
+      intro: 'Guia claro das regras exatas de Checkers Royale (tabuleiro 8×8, damas voadoras, captura obrigatória; primeira captura para frente e seguintes nas 4 diagonais).'
     },
     ru: {
-      intro: 'Понятное руководство по точным правилам Checkers Royale (доска 8×8, летающие дамки, обязательное взятие; первый бой простой шашкой только вперёд, далее во все 4 диагонали).',
-      cards: [
-        ['Цель игры', 'Победите, взяв все шашки соперника, лишив его ходов или выиграв по времени.'],
-        ['Доска и управление', 'Игра идёт на тёмных клетках доски 8×8. У каждого по 12 шашек, первыми ходят Белые.'],
-        ['Ход и взятие простой шашки', 'Простая шашка ходит на 1 клетку по диагонали только вперёд, и её ПЕРВОЕ взятие тоже должно быть только вперёд (начинать бой назад нельзя). После первого взятия она может продолжать серию во все 4 диагонали (вперёд и назад), меняя направление.'],
-        ['Ход летающей дамки', 'Дамка ходит на любое число пустых клеток по диагонали вперёд или назад.'],
-        ['Обязательное взятие', 'Если доступно допустимое взятие, оно обязательно. Простые шашки начинают бой вперёд, а дамки бьют во все 4 направления. Правила большинства нет.'],
-        ['Множественное взятие', 'После первого взятия вперёд та же шашка обязана продолжать серию в любой из 4 диагоналей, не беря одну и ту же шашку дважды. Ход передаётся после завершения серии.'],
-        ['Превращение в дамку', 'Достигнув последней линии, шашка становится дамкой, и ход сразу заканчивается.'],
-        ['Взятие дамкой', 'Дамка бьёт через пустые клетки по диагонали и может остановиться на любой пустой клетке за сбитой шашкой.'],
-        ['Победа и ничья', ''],
-        ['Разбор и оценки', 'После партии можно просмотреть каждый ход в режиме чтения. Оценки Checkers Royale:']
-      ],
-      winBullets: [
-        'Победа: взять все шашки, заблокировать все ходы соперника, победа по времени или сдача.',
-        'Ничья: троекратное повторение позиции и очереди хода либо 80 полуходов без взятия и хода простой шашкой.'
-      ]
+      intro: 'Понятное руководство по точным правилам Checkers Royale (доска 8×8, летающие дамки, обязательное взятие; первый бой простой шашкой только вперёд, далее во все 4 диагонали).'
     },
     zh: {
-      intro: 'Checkers Royale 准确规则简明指南（8×8 棋盘、飞王规则、强制吃子；普通兵首跳只能向前，连跳可向四个斜向继续）。',
-      cards: [
-        ['游戏目标', '吃光对手全部棋子、让对手无合法走法或靠超时获胜。'],
-        ['棋盘与操作', '在 8×8 棋盘的深色格子上对战。双方各 12 子，白棋先行。'],
-        ['普通兵移动与吃子', '普通兵只能斜向前移动 1 格，且第一步吃子也必须向前（禁止向后起跳）。完成第一次吃子后，可在四个斜向（向前或向后）继续连跳并自由变向。'],
-        ['飞王移动', '飞王可沿对角线向前或向后移动任意格数的空位。'],
-        ['强制吃子', '有合法吃子时必须执行。普通兵首跳必须向前，飞王可四向吃子。无“吃最多”强制规则。'],
-        ['多重连跳', '首次向前吃子后，同一棋子只要仍能吃子就必须在四个斜向继续跳跃（不能重复吃同一子），整条连跳结束才换手。'],
-        ['升变', '普通兵到达底线后立即升变为飞王，本回合立即结束。'],
-        ['飞王吃子', '飞王可沿斜线远距离吃子，并落在该棋子后方任意空位。'],
-        ['胜负与和棋', ''],
-        ['复盘与评级', '赛后可只读查看每一步。Checkers Royale 官方评级：']
-      ],
-      winBullets: [
-        '获胜：吃光对手所有棋子、使对手无合法着法、对手超时或认输。',
-        '和棋：同一局面和轮次重复三次，或连续 80 半回合无吃子且无普通兵移动。'
-      ]
+      intro: 'Checkers Royale 准确规则简明指南（8×8 棋盘、飞王规则、强制吃子；普通兵首跳只能向前，连跳可向四个斜向继续）。'
     },
     ja: {
-      intro: 'Checkers Royale の正確なルールガイド（8×8盤・フライングキング・強制取り。通常駒の初回取りは前のみ、連続取りは4方向可）。',
-      cards: [
-        ['ゲームの目的', '相手の駒をすべて取るか、合法手をなくすか、時間切れで勝利します。'],
-        ['盤面と操作', '8×8盤の暗いマスを使用。双方12駒で開始し、白が先手です。'],
-        ['通常駒の動きと取り', '通常駒は斜め前に1マス進み、最初の取りも必ず前方向です（後ろからの開始は不可）。初回取りの後なら4斜め方向すべてに方向転換しながら連続取りできます。'],
-        ['フライングキングの動き', '前後どの斜め方向にも空きマスを好きな数だけ進めます。'],
-        ['強制取り', '合法な取りがあれば必ず実行します。通常駒は前方向から、キングは4方向で取ります。最多取り義務はありません。'],
-        ['連続取り', '初回前進取りの後、同じ駒が取れる限り4斜め方向に連続で跳び続けます（同じ駒を2回取ることは不可）。連鎖終了後に手番交代します。'],
-        ['昇格', '最奥段に到達すると即フライングキングに昇格し、手番は即終了します。'],
-        ['キングの取り', '斜め遠距離から取り、相手の駒の背後にある任意の空きマスに止まれます。'],
-        ['勝利と引き分け', ''],
-        ['分析と評価', '対局後は各手を閲覧専用で確認できます。公式評価：']
-      ],
-      winBullets: [
-        '勝利: 全駒獲得、合法手なし、時間切れ、または投了。',
-        '引き分け: 同一局面3回繰り返し、または80半手連続で取り・通常駒移動なし。'
-      ]
+      intro: 'Checkers Royale の正確なルールガイド（8×8盤・フライングキング・強制取り。通常駒の初回取りは前のみ、連続取りは4方向可）。'
     },
     ko: {
-      intro: 'Checkers Royale 정확한 규칙 안내(8×8 보드, 플라잉 킹, 강제 잡기. 일반 말 첫 잡기는 전진만 가능하며 연속 잡기는 4방향 가능).',
-      cards: [
-        ['게임 목표', '상대 말을 모두 잡거나, 합법 수를 없애거나, 시간 초과로 승리합니다.'],
-        ['보드 및 조작', '8×8 보드의 어두운 칸에서 진행하며 각 12개로 백이 먼저 둡니다.'],
-        ['일반 말 이동과 잡기', '일반 말은 대각선 앞으로 1칸만 이동하며 첫 잡기도 반드시 앞으로 시작해야 합니다(뒤로 시작 불가). 첫 잡기 이후에는 4개 대각선 모든 방향으로 자유롭게 방향을 바꾸며 연속 잡기를 할 수 있습니다.'],
-        ['플라잉 킹 이동', '대각선 앞뒤로 빈 칸을 원하는 만큼 이동합니다.'],
-        ['강제 잡기', '합법적인 잡기가 가능하면 반드시 실행해야 합니다. 일반 말은 전진으로 시작하고 킹은 4방향 모두 잡습니다. 최다 잡기 규칙은 없습니다.'],
-        ['연속 잡기', '첫 전진 잡기 이후 같은 말이 잡을 수 있는 한 4개 대각선으로 계속 뛰어야 합니다(같은 말 중복 잡기 불가). 연쇄가 끝나야 턴이 넘어갑니다.'],
-        ['승급', '마지막 줄에 도달하면 즉시 플라잉 킹으로 승급하고 턴이 즉시 종료됩니다.'],
-        ['킹 잡기', '대각선 원거리에서 잡아 상대 말 뒤쪽 빈 칸 어디에나 착지할 수 있습니다.'],
-        ['승리와 무승부', ''],
-        ['분석 및 평가', '경기 후 각 수를 읽기 전용으로 확인할 수 있습니다. 공식 등급:']
-      ],
-      winBullets: [
-        '승리: 모든 말 포획, 합법 수 없음, 시간 초과 또는 기권.',
-        '무승부: 동일 국면 및 턴 3회 반복, 또는 80반수 연속 잡기/일반 말 이동 없음.'
-      ]
+      intro: 'Checkers Royale 정확한 규칙 안내(8×8 보드, 플라잉 킹, 강제 잡기. 일반 말 첫 잡기는 전진만 가능하며 연속 잡기는 4방향 가능).'
     }
   };
 
