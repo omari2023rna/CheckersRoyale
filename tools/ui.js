@@ -1495,7 +1495,8 @@
     if (prefs.lang === 'fr' && ERR_MAP_FR[msg]) return ERR_MAP_FR[msg];
     const extraErr = window.CheckersLocales && window.CheckersLocales.ERR_MAP && window.CheckersLocales.ERR_MAP[prefs.lang];
     if (extraErr && extraErr[msg]) return extraErr[msg];
-    return msg;
+    // Never expose untranslated backend English in a non-English interface.
+    return prefs.lang === 'en' ? msg : t('genericErr');
   }
 
   // ---------- Date / Time Formatting (Shared for Match History & Active Sessions) ----------
