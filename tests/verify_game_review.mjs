@@ -177,16 +177,20 @@ await check('GR-07 Win ending & Draw ending analyzer summary stability', () => {
   return `winScore=${aWin.whitePlayedScore}, drawKing=${aDraw.rating}`;
 });
 
-await check('GR-08 How to Play has all 14 topics, interactive chain demo & open-book SVG', () => {
+await check('GR-08 How to Play has 12 core topics, interactive capture-chain demo & no Game Review lesson', () => {
   const ui = fs.readFileSync('tools/ui.js', 'utf8');
   const howSvg = fs.readFileSync('tools/howto_svg.js', 'utf8');
+  const cardsStart = ui.indexOf('const cards = [', ui.indexOf('function renderHowTo'));
+  const cardsEnd = ui.indexOf('box.replaceChildren();', cardsStart);
+  assert.ok(cardsStart >= 0 && cardsEnd > cardsStart, 'How to Play cards block must exist');
+  const cards = ui.slice(cardsStart, cardsEnd);
+  assert.equal((cards.match(/^\s+ch: '/gm) || []).length, 12, 'How to Play must contain exactly 12 core topics');
+  for (let n = 1; n <= 12; n++) assert.ok(cards.includes(`'${n}. `) || cards.includes(`'${n}.`), `Missing How to Play topic ${n}`);
+  assert.ok(!cards.includes('Game Review') && !cards.includes('Approved Game Review Ratings'), 'Game Review must stay out of 2.0 How to Play');
   assert.ok(howSvg.includes('startingBoard:') && howSvg.includes('chainStep:') && howSvg.includes('noRepeatCapture:'));
-  assert.ok(ui.includes('openingBookSvg('));
   assert.ok(ui.includes('htChapters') && ui.includes('interactiveChain: true'));
-  assert.ok(ui.includes('14. Match Controls & Approved Game Review Ratings'));
   assert.ok(ui.includes('no longest-capture rule') && ui.includes('80 half-moves') && ui.includes('ends immediately'));
-  assert.ok(ui.includes('makeRatingChip(a.rating)') && !ui.includes("opTag.className = 'rv-stage-pill'"));
-  return '14 lessons, open-book SVG, exclusive Opening UI verified';
+  return '12 core lessons, interactive capture chain, and no Game Review lesson verified';
 });
 
 await check('GR-09 Free 5-platform build configs ONLY (no DEB/RPM/AAB/PKG)', () => {
