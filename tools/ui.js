@@ -1025,7 +1025,7 @@
       exit: 'Quitter', resign: 'Abandonner', resignConfirmTitle: 'Abandonner cette partie ?', resignConfirmText: 'Si vous abandonnez, votre adversaire remporte la partie.', confirmResign: 'Oui, abandonner', offerDraw: 'Proposer la nulle', drawOfferSent: 'Proposition de nulle envoyée.', drawOfferIncoming: 'Votre adversaire propose la nulle. Acceptez-vous ?', drawOfferAccept: 'Accepter la nulle', drawOfferReject: 'Refuser', drawAccepted: 'Votre adversaire a accepté la nulle.', drawDeclined: 'Votre adversaire a refusé la proposition de nulle.', playerActions: 'Actions du joueur',
       navBack: 'Précédent', navForward: 'Suivant',
       viewPastBanner: 'Lecture seule ({cur}/{total})', returnLive: 'Retour au direct',
-      you: 'Vous', computer: 'Bot', player1: 'Joueur 1', player2: 'Joueur 2',
+      you: 'Vous', computer: 'Ordinateur', player1: 'Joueur 1', player2: 'Joueur 2',
       white: 'Blanc', black: 'Noir',
       thinking: 'Le bot réfléchit…', continueCapture: 'Continuez la rafle',
       yourTurn: 'À vous ({side})', oppTurn: 'Tour adverse ({side})', pvpTurn: 'Aux {side}',
@@ -1173,7 +1173,7 @@
         Blunder: 'Erreur grave coûtant du matériel ou la partie.',
         Opening: 'Phase d’ouverture uniquement — ne remplace pas la qualité du coup.'
       },
-      modeLabels: { ai: 'Bot', pvp: 'Local 2J', ranked: 'Partie classée', casual_match: 'Partie amicale', casual: 'Salon public', friend: 'Amis' },
+      modeLabels: { ai: 'IA', pvp: 'Local 2J', ranked: 'Partie classée', casual_match: 'Partie amicale', casual: 'Salon public', friend: 'Amis' },
       statsW: 'Victoires', statsL: 'Défaites', statsD: 'Nulles', eloLbl: 'ELO', globalRankLbl: 'Rang mondial',
       pwUpdated: 'Mot de passe mis à jour.',
       changeDisplayNameBtn: 'Modifier le nom affiché',
