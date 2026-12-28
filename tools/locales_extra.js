@@ -283,7 +283,7 @@
       displayNameEditLabel: 'Nombre visible',
       recoveryCodeTitle: 'Código de recuperación',
       regenRecoveryBtn: 'Regenerar código',
-      recoveryCodeHashedNote: 'El código actual está guardado con hash y no se puede ver. Puedes generar uno nuevo confirmando tu contraseña actual; el anterior dejará de valer.',
+      recoveryCodeHashedNote: 'El código actual está almacenado como resumen criptográfico y no se puede consultar. Puedes generar uno nuevo confirmando tu contraseña actual; el anterior dejará de ser válido.',
       regenRecoveryPwPh: 'Contraseña actual para confirmar',
       regenRecoveryConfirm: 'Generar nuevo código',
       regenRecoveryNewTitle: 'Nuevo código de recuperación (se muestra una vez)',
@@ -298,12 +298,12 @@
       openSessionsBtn: 'Gestionar sesiones activas',
       secInfoTitle: 'Información de seguridad',
       secInfoBullets: [
-        'Las contraseñas y códigos de recuperación se almacenan mediante hash.',
+        'Las contraseñas y los códigos de recuperación se almacenan como resúmenes criptográficos.',
         'Cambiar la contraseña cierra automáticamente las demás sesiones.',
         'No hay notificaciones de inicio de sesión porque no hay servicio de correo o push configurado.'
       ],
       privacyInfoBullets: [
-        'Datos de cuenta: @username, nombre visible, credenciales con hash y fecha de creación.',
+        'Datos de cuenta: @username, nombre visible, credenciales almacenadas como resúmenes criptográficos y fecha de creación.',
         'Datos de juego: historial, ELO, amigos, solicitudes y opciones de privacidad.',
         'Preferencias locales: idioma, zona horaria y formatos permanecen solo en tu dispositivo.',
         'Los comentarios de traducción se guardan para revisión interna y no se comparten.'
@@ -629,7 +629,7 @@
       displayNameEditLabel: 'Anzeigename',
       recoveryCodeTitle: 'Wiederherstellungscode',
       regenRecoveryBtn: 'Code neu erstellen',
-      recoveryCodeHashedNote: 'Der aktuelle Code ist gehasht gespeichert und nicht sichtbar. Nach Bestätigung deines Passworts wird ein neuer erstellt und der alte sofort ungültig.',
+      recoveryCodeHashedNote: 'Der aktuelle Code wird als Hashwert gespeichert und ist nicht einsehbar. Nach Bestätigung deines Passworts kannst du einen neuen erstellen; der alte wird sofort ungültig.',
       regenRecoveryPwPh: 'Aktuelles Passwort zur Bestätigung',
       regenRecoveryConfirm: 'Neuen Code erstellen',
       regenRecoveryNewTitle: 'Neuer Wiederherstellungscode (einmalig sichtbar)',
@@ -644,12 +644,12 @@
       openSessionsBtn: 'Aktive Sitzungen verwalten',
       secInfoTitle: 'Sicherheitsinformationen',
       secInfoBullets: [
-        'Passwörter und Wiederherstellungscodes werden nur gehasht gespeichert.',
+        'Passwörter und Wiederherstellungscodes werden ausschließlich als Hashwerte gespeichert.',
         'Ein Passwortwechsel beendet automatisch alle anderen aktiven Sitzungen.',
         'Anmeldebenachrichtigungen sind nicht verfügbar, da kein E-Mail- oder Push-Dienst eingerichtet ist.'
       ],
       privacyInfoBullets: [
-        'Kontodaten: @username, Anzeigename, gehashte Zugangsdaten und Erstellungsdatum.',
+        'Kontodaten: @username, Anzeigename, Zugangsdaten in Form von Hashwerten und Erstellungsdatum.',
         'Spieldaten: Spielverlauf, ELO, Freunde, Anfragen und Datenschutzeinstellungen.',
         'Geräteeinstellungen: Sprache, Zeitzone und Formate bleiben lokal auf deinem Gerät.',
         'Übersetzungsfeedback wird zur internen Prüfung gespeichert und nicht geteilt.'
@@ -975,7 +975,7 @@
       displayNameEditLabel: 'Nome de exibição',
       recoveryCodeTitle: 'Código de recuperação',
       regenRecoveryBtn: 'Gerar novo código',
-      recoveryCodeHashedNote: 'Seu código atual é salvo com hash e não pode ser visto. Você pode gerar um novo confirmando a senha atual; o antigo será invalidado.',
+      recoveryCodeHashedNote: 'Seu código atual é armazenado como resumo criptográfico e não pode ser consultado. Você pode gerar um novo confirmando sua senha atual; o antigo será invalidado.',
       regenRecoveryPwPh: 'Senha atual para confirmar',
       regenRecoveryConfirm: 'Gerar novo código',
       regenRecoveryNewTitle: 'Novo código de recuperação (exibido uma vez)',
@@ -990,12 +990,12 @@
       openSessionsBtn: 'Gerenciar sessões ativas',
       secInfoTitle: 'Informações de segurança',
       secInfoBullets: [
-        'Senhas e códigos de recuperação são armazenados apenas com hash.',
+        'Senhas e códigos de recuperação são armazenados apenas como resumos criptográficos.',
         'Alterar sua senha encerra automaticamente todas as outras sessões.',
         'Notificações de login não estão disponíveis sem serviço de e-mail ou push.'
       ],
       privacyInfoBullets: [
-        'Dados da conta: @username, nome exibido, credenciais com hash e data de criação.',
+        'Dados da conta: @username, nome exibido, credenciais armazenadas como resumos criptográficos e data de criação.',
         'Dados de jogo: histórico, ELO, amigos, solicitações e privacidade.',
         'Preferências locais: idioma, fuso horário e formatos ficam apenas neste dispositivo.',
         'Feedbacks de tradução são salvos para revisão interna e não são compartilhados.'
@@ -1321,7 +1321,7 @@
       displayNameEditLabel: 'Отображаемое имя',
       recoveryCodeTitle: 'Код восстановления',
       regenRecoveryBtn: 'Создать новый код',
-      recoveryCodeHashedNote: 'Текущий код хранится в виде хэша и недоступен для просмотра. После ввода пароля можно выпустить новый, аннулировав старый.',
+      recoveryCodeHashedNote: 'Текущий код хранится в виде хэш-значения и недоступен для просмотра. После ввода пароля можно выпустить новый, аннулировав старый.',
       regenRecoveryPwPh: 'Текущий пароль для подтверждения',
       regenRecoveryConfirm: 'Выпустить новый код',
       regenRecoveryNewTitle: 'Новый код восстановления (показывается один раз)',
@@ -1336,12 +1336,12 @@
       openSessionsBtn: 'Управление сессиями',
       secInfoTitle: 'Сведения о безопасности',
       secInfoBullets: [
-        'Пароли и коды восстановления хранятся только в виде хэшей.',
+        'Пароли и коды восстановления хранятся только в виде хэш-значений.',
         'Смена пароля автоматически завершает все остальные сессии.',
         'Уведомления о входе недоступны: сервис e-mail или push-оповещений не настроен.'
       ],
       privacyInfoBullets: [
-        'Данные аккаунта: @username, отображаемое имя, хэшированные данные входа и дата создания.',
+        'Данные аккаунта: @username, отображаемое имя, данные входа в виде хэш-значений и дата создания.',
         'Игровые данные: история матчей, ELO, друзья, заявки и настройки приватности.',
         'Настройки устройства: язык, часовой пояс и форматы хранятся только локально.',
         'Отзывы о переводе сохраняются для проверки и не передаются третьим лицам.'
@@ -1667,7 +1667,7 @@
       displayNameEditLabel: '显示名称',
       recoveryCodeTitle: '恢复码',
       regenRecoveryBtn: '重新生成恢复码',
-      recoveryCodeHashedNote: '当前恢复码已加密存储无法查看。确认密码后可生成新码，旧码立即失效。',
+      recoveryCodeHashedNote: '当前恢复码以哈希值形式存储，因此无法查看。确认密码后可生成新码，旧码将立即失效。',
       regenRecoveryPwPh: '输入当前密码确认',
       regenRecoveryConfirm: '生成新恢复码',
       regenRecoveryNewTitle: '新恢复码（仅显示一次）',
@@ -1682,12 +1682,12 @@
       openSessionsBtn: '管理活跃会话',
       secInfoTitle: '安全信息',
       secInfoBullets: [
-        '密码与恢复码均以哈希方式存储，不存明文。',
+        '密码与恢复码均以哈希值形式存储，不保存明文。',
         '修改密码会自动退出其他活跃会话。',
         '当前未配置邮件或推送服务，暂无登录提醒。'
       ],
       privacyInfoBullets: [
-        '账号数据：@username、显示名称、哈希凭据与注册日期。',
+        '账号数据：@username、显示名称、以哈希值形式存储的登录凭据与注册日期。',
         '游戏数据：历史记录、ELO、好友、请求与隐私设置。',
         '本地偏好：语言、时区与格式仅保存在当前设备。',
         '翻译反馈仅用于改进翻译质量，不对外共享。'
@@ -2013,7 +2013,7 @@
       displayNameEditLabel: '表示名',
       recoveryCodeTitle: 'リカバリーコード',
       regenRecoveryBtn: 'コードを再生成',
-      recoveryCodeHashedNote: '現在のコードはハッシュ保存され閲覧できません。現在のパスワード確認後に再発行でき、旧コードは無効化されます。',
+      recoveryCodeHashedNote: '現在のコードはハッシュ値として保存されているため、再表示できません。現在のパスワードを確認すると新しいコードを発行でき、旧コードは無効になります。',
       regenRecoveryPwPh: '確認用の現在のパスワード',
       regenRecoveryConfirm: '新しいコードを発行',
       regenRecoveryNewTitle: '新しいリカバリーコード（1回のみ表示）',
@@ -2028,12 +2028,12 @@
       openSessionsBtn: 'アクティブセッションを管理',
       secInfoTitle: 'セキュリティ情報',
       secInfoBullets: [
-        'パスワードとリカバリーコードはハッシュ化して保存されます。',
+        'パスワードとリカバリーコードはハッシュ値として保存され、平文では保存されません。',
         'パスワード変更時に他のセッションは自動で終了します。',
         'メール/プッシュ未設定のためログイン通知は利用できません。'
       ],
       privacyInfoBullets: [
-        'アカウントデータ: @username、表示名、ハッシュ化認証情報、作成日。',
+        'アカウントデータ: @username、表示名、ハッシュ値として保存された認証情報、作成日。',
         'ゲームデータ: 履歴、ELO、フレンド、申請、プライバシー設定。',
         '端末設定: 言語・タイムゾーン・形式は端末内にのみ保存。',
         '翻訳フィードバックは品質改善のみに利用されます。'
@@ -2359,7 +2359,7 @@
       displayNameEditLabel: '표시 이름',
       recoveryCodeTitle: '복구 코드',
       regenRecoveryBtn: '코드 재발급',
-      recoveryCodeHashedNote: '기존 코드는 해시로 저장되어 볼 수 없습니다. 비밀번호 확인 후 재발급하면 이전 코드는 즉시 무효화됩니다.',
+      recoveryCodeHashedNote: '기존 코드는 해시값으로 저장되어 다시 볼 수 없습니다. 비밀번호를 확인한 후 새 코드를 발급하면 이전 코드는 즉시 무효화됩니다.',
       regenRecoveryPwPh: '확인용 현재 비밀번호',
       regenRecoveryConfirm: '새 코드 발급',
       regenRecoveryNewTitle: '새 복구 코드 (1회만 표시)',
@@ -2374,12 +2374,12 @@
       openSessionsBtn: '활성 세션 관리',
       secInfoTitle: '보안 정보',
       secInfoBullets: [
-        '비밀번호와 복구 코드는 해시로만 저장됩니다.',
+        '비밀번호와 복구 코드는 해시값으로만 저장되며 평문으로 저장되지 않습니다.',
         '비밀번호 변경 시 다른 모든 세션이 자동 종료됩니다.',
         '이메일/푸시 미설정으로 로그인 알림은 제공되지 않습니다.'
       ],
       privacyInfoBullets: [
-        '계정 데이터: @username, 표시 이름, 해시 인증 정보, 생성일.',
+        '계정 데이터: @username, 표시 이름, 해시값 형태로 저장된 인증 정보, 생성일.',
         '게임 데이터: 기록, ELO, 친구, 요청, 개인정보 설정.',
         '기기 설정: 언어, 시간대, 형식은 이 기기에만 저장됩니다.',
         '번역 피드백은 내부 개선용으로만 사용됩니다.'
