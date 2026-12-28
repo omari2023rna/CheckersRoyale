@@ -127,6 +127,8 @@ export async function serializeMatch(db, m, includeMoves = false, presence = nul
     blackName: blackDisplayName,
     whiteDisplayName,
     blackDisplayName,
+    whiteElo: wu ? wu.elo : null,
+    blackElo: bu ? bu.elo : null,
     whiteUsername,
     blackUsername,
     whiteCountry,
