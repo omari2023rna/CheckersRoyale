@@ -786,11 +786,13 @@ export class LobbyHubDO {
         return this._send(ws, { type: 'error', code: 'MATCH_NOT_FOUND', error: 'Match not found' });
       }
       const pendingOffer = this.sql.exec("SELECT from_id, created_at FROM draw_offers WHERE match_id = ? AND to_id = ? AND status = 'pending'", m.id, user.id).toArray()[0];
+      const syncPayload = { type: 'match:sync', match: await serializeMatch(this.env.DB, m, true, this._buildPresence()) };
+      this._send(ws, syncPayload);
       if (pendingOffer && Date.now() - pendingOffer.created_at < 60000) {
         const sender = await getUserById(this.env.DB, pendingOffer.from_id);
         this._send(ws, { type: 'match:draw_offer', matchId: m.id, fromName: sender ? sender.username : 'Opponent', expiresAt: pendingOffer.created_at + 60000 });
       }
-      return this._send(ws, { type: 'match:sync', match: await serializeMatch(this.env.DB, m, true, this._buildPresence()) });
+      return;
     }
 
     if (msg.type === 'match:move') {
@@ -828,6 +830,7 @@ export class LobbyHubDO {
       const opponentId = side === 1 ? m.black_id : m.white_id, now = Date.now();
       const old = this.sql.exec('SELECT status, created_at FROM draw_offers WHERE match_id = ?', m.id).toArray()[0];
       if (old && old.status === 'pending' && now - old.created_at < 60000) return this._send(ws, { type: 'match:draw_error', error: 'A draw offer is already pending.' });
+      if (old && old.status !== 'pending' && now - old.created_at < 15000) return this._send(ws, { type: 'match:draw_error', error: 'Please wait before sending another draw offer.' });
       this.sql.exec("INSERT INTO draw_offers (match_id, from_id, to_id, status, created_at) VALUES (?, ?, ?, 'pending', ?) ON CONFLICT(match_id) DO UPDATE SET from_id = excluded.from_id, to_id = excluded.to_id, status = 'pending', created_at = excluded.created_at", m.id, user.id, opponentId, now);
       this._sendToUser(opponentId, { type: 'match:draw_offer', matchId: m.id, fromName: user.username, expiresAt: now + 60000 });
       return this._send(ws, { type: 'match:draw_offer_sent', matchId: m.id });
