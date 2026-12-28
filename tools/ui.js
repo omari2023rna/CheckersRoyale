@@ -2763,8 +2763,10 @@
     const botH = handleText(botU, false);
     $('topHandle').textContent = topH;
     $('topHandle').hidden = !topH;
+    $('topHandleRow').hidden = !topH;
     $('botHandle').textContent = botH;
     $('botHandle').hidden = !botH;
+    $('botHandleRow').hidden = !botH;
 
     const topCountry = G.isOnline ? (topSide === 1 ? G.whiteCountry : G.blackCountry) : null;
     const botCountry = G.isOnline ? (botSide === 1 ? G.whiteCountry : G.blackCountry) : null;
