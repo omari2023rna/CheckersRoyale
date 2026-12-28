@@ -88,6 +88,7 @@ def build_html(include_seo=False, test_hook=False, api_base=''):
 '''
 
 os.makedirs('app/src/main/assets', exist_ok=True)
+os.makedirs('windows/assets', exist_ok=True)
 os.makedirs('public', exist_ok=True)
 os.makedirs('tests', exist_ok=True)
 
@@ -97,11 +98,14 @@ test_html = build_html(include_seo=False, test_hook=True, api_base='')
 
 with open('app/src/main/assets/index.html', 'w', encoding='utf-8') as f:
     f.write(prod_html)
+with open('windows/assets/index.html', 'w', encoding='utf-8') as f:
+    f.write(prod_html)
 with open('public/index.html', 'w', encoding='utf-8') as f:
     f.write(web_html)
 with open('tests/index.test.html', 'w', encoding='utf-8') as f:
     f.write(test_html)
 
 print(f'Built app/src/main/assets/index.html ({len(prod_html)} bytes)')
+print(f'Built windows/assets/index.html ({len(prod_html)} bytes)')
 print(f'Built public/index.html ({len(web_html)} bytes)')
 print(f'Built tests/index.test.html ({len(test_html)} bytes)')
