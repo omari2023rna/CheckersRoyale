@@ -179,6 +179,7 @@ await check('GR-07 Win ending & Draw ending analyzer summary stability', () => {
 
 await check('GR-08 How to Play has 12 core topics, interactive capture-chain demo & no Game Review lesson', () => {
   const ui = fs.readFileSync('tools/ui.js', 'utf8');
+  const extra = fs.readFileSync('tools/locales_extra.js', 'utf8');
   const howSvg = fs.readFileSync('tools/howto_svg.js', 'utf8');
   const cardsStart = ui.indexOf('const cards = [', ui.indexOf('function renderHowTo'));
   const cardsEnd = ui.indexOf('box.replaceChildren();', cardsStart);
@@ -190,7 +191,13 @@ await check('GR-08 How to Play has 12 core topics, interactive capture-chain dem
   assert.ok(howSvg.includes('startingBoard:') && howSvg.includes('chainStep:') && howSvg.includes('noRepeatCapture:'));
   assert.ok(ui.includes('htChapters') && ui.includes('interactiveChain: true'));
   assert.ok(ui.includes('no longest-capture rule') && ui.includes('80 half-moves') && ui.includes('ends immediately'));
-  return '12 core lessons, interactive capture chain, and no Game Review lesson verified';
+  // Player-facing terminology must say Bot in all ten supported languages.
+  for (const label of ['ضد البوت', 'vs Bot', 'Contre le Bot']) assert.ok(ui.includes(label), `Missing Bot label: ${label}`);
+  for (const label of ['Contra el Bot', 'Gegen den Bot', 'Contra o Bot', 'Против бота', '挑战机器人', 'ボットと対戦', '봇 대전']) {
+    assert.ok(extra.includes(label), `Missing localized Bot label: ${label}`);
+  }
+  assert.ok(!/\\bAI\\b|\\bIA\\b|\\bKI\\b|\\bИИ\\b|الذكاء الاصطناعي/.test(ui + extra), 'Old AI terminology must not remain in player-facing translations');
+  return '12 core lessons, interactive capture chain, no Game Review lesson, and Bot terminology in all 10 languages verified';
 });
 
 await check('GR-09 Free 5-platform build configs ONLY (no DEB/RPM/AAB/PKG)', () => {
