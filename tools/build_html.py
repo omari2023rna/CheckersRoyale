@@ -40,10 +40,10 @@ def build_html(include_seo=False, test_hook=False, api_base=''):
     if include_seo:
         seo = (
             '\n<meta name="description" content="Checkers Royale 2.0 — 8x8 checkers with flying kings, '
-            'mandatory capture, six AI levels, real-time online play, and 10-language support.">'
+            'mandatory capture, six Bot difficulty levels, real-time online play, and 10-language support.">'
             '\n<meta property="og:title" content="Checkers Royale 2.0">'
             '\n<meta property="og:description" content="8x8 checkers with flying kings, mandatory capture, '
-            'six AI levels, online casual/ranked/friends modes, and 10-language support.">'
+            'six Bot difficulty levels, online casual/ranked/friends modes, and 10-language support.">'
         )
     api_script = ''
     if api_base:
