@@ -196,7 +196,7 @@ await check('GR-08 How to Play has 12 core topics, interactive capture-chain dem
   for (const label of ['Contra el Bot', 'Gegen den Bot', 'Contra o Bot', 'Против бота', '挑战机器人', 'ボットと対戦', '봇 대전']) {
     assert.ok(extra.includes(label), `Missing localized Bot label: ${label}`);
   }
-  assert.ok(!/\\bAI\\b|\\bIA\\b|\\bKI\\b|\\bИИ\\b|الذكاء الاصطناعي/.test(ui + extra), 'Old AI terminology must not remain in player-facing translations');
+  assert.ok(!/\bAI\b|\bIA\b|\bKI\b|\bИИ\b|الذكاء الاصطناعي/.test(ui + extra), 'Old AI terminology must not remain in player-facing translations');
   return '12 core lessons, interactive capture chain, no Game Review lesson, and Bot terminology in all 10 languages verified';
 });
 
