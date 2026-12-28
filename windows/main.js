@@ -1,10 +1,38 @@
-const { app, BrowserWindow, Menu, ipcMain, nativeImage, safeStorage, shell } = require('electron');
+const { app, BrowserWindow, Menu, dialog, ipcMain, nativeImage, safeStorage, shell } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
 
 // Fixed AppUserModelId ensures Windows taskbar displays the official icon properly
 app.setAppUserModelId('com.checkersroyale.desktop');
 app.setName('Checkers Royale');
+
+// Allow only one running Checkers Royale process per operating-system user.
+const hasSingleInstanceLock = app.requestSingleInstanceLock();
+if (!hasSingleInstanceLock) {
+  app.quit();
+} else {
+  app.on('second-instance', () => {
+    const existingWindow = BrowserWindow.getAllWindows().find((win) => !win.isDestroyed());
+    if (!existingWindow) return;
+    try {
+      if (existingWindow.isMinimized()) existingWindow.restore();
+      if (!existingWindow.isVisible()) existingWindow.show();
+      existingWindow.focus();
+      existingWindow.webContents.focus();
+      dialog.showMessageBox(existingWindow, {
+        type: 'info',
+        title: 'Checkers Royale',
+        message: 'اللعبة مفتوحة بالفعل.',
+        detail: 'تم تفعيل نافذة Checkers Royale المفتوحة بدلاً من تشغيل نسخة ثانية.',
+        buttons: ['موافق'],
+        defaultId: 0,
+        noLink: true
+      }).catch((err) => logDiag('app:second-instance-dialog-error', err && err.message ? err.message : err));
+    } catch (err) {
+      logDiag('app:second-instance-error', err && err.message ? err.message : err);
+    }
+  });
+}
 
 // Pin userData to a stable per-user directory so portable EXE updates/restarts NEVER lose data
 const PERSIST_DIR = path.join(app.getPath('appData'), 'CheckersRoyale2');
@@ -344,6 +372,18 @@ function createWindow() {
     }
   });
 
+  // F11 toggles native desktop fullscreen without affecting the in-game controls.
+  win.webContents.on('before-input-event', (event, input) => {
+    if (input.type !== 'keyDown' || input.key !== 'F11' || input.isAutoRepeat) return;
+    event.preventDefault();
+    try {
+      win.setFullScreen(!win.isFullScreen());
+      logDiag('win:fullscreen-toggle', win.isFullScreen() ? 'enabled' : 'disabled');
+    } catch (err) {
+      logDiag('win:fullscreen-error', err && err.message ? err.message : err);
+    }
+  });
+
   win.on('restore', () => focusGameSurface(win, 'restore'));
   win.on('focus', () => focusGameSurface(win, 'focus'));
   win.on('unresponsive', () => logDiag('win:unresponsive', 'renderer unresponsive'));
@@ -398,6 +438,7 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
+  if (!hasSingleInstanceLock) return;
   stateCache = readStateMap();
   createWindow();
   app.on('activate', () => {
