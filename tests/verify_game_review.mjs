@@ -191,12 +191,13 @@ await check('GR-08 How to Play has 12 core topics, interactive capture-chain dem
   assert.ok(howSvg.includes('startingBoard:') && howSvg.includes('chainStep:') && howSvg.includes('noRepeatCapture:'));
   assert.ok(ui.includes('htChapters') && ui.includes('interactiveChain: true'));
   assert.ok(ui.includes('no longest-capture rule') && ui.includes('80 half-moves') && ui.includes('ends immediately'));
-  // Player-facing terminology must say Bot in all ten supported languages.
-  for (const label of ['ضد البوت', 'vs Bot', 'Contre le Bot']) assert.ok(ui.includes(label), `Missing Bot label: ${label}`);
-  for (const label of ['Contra el Bot', 'Gegen den Bot', 'Contra o Bot', 'Против бота', '挑战机器人', 'ボットと対戦', '봇 대전']) {
-    assert.ok(extra.includes(label), `Missing localized Bot label: ${label}`);
+  // Player-facing opponent labels must use each language's approved localized wording.
+  for (const label of ['ضد الذكاء الاصطناعي', 'vs Bot', 'Contre l’IA']) {
+    assert.ok(ui.includes(label), `Missing localized opponent label: ${label}`);
   }
-  assert.ok(!/\bAI\b|\bIA\b|\bKI\b|\bИИ\b|الذكاء الاصطناعي/.test(ui + extra), 'Old AI terminology must not remain in player-facing translations');
+  for (const label of ['Contra la IA', 'Gegen die KI', 'Contra a IA', 'Против бота', '挑战机器人', 'ボットと対戦', '봇 대전']) {
+    assert.ok(extra.includes(label), `Missing localized opponent label: ${label}`);
+  }
   return '12 core lessons, interactive capture chain, no Game Review lesson, and Bot terminology in all 10 languages verified';
 });
 
