@@ -697,7 +697,7 @@ export class LobbyHubDO {
 
       const presence = this._buildPresence();
       const qState = this._queueStateFor(user.id);
-      return this._send(ws, {
+      this._send(ws, {
         type: 'auth:ok',
         user: await publicUser(this.env.DB, user, user.id, presence.onlineSet),
         activeMatch: active ? await serializeMatch(this.env.DB, active, true, presence) : null,
@@ -706,6 +706,14 @@ export class LobbyHubDO {
         seekingRoom: qState.seekingRoom,
         serverNow: Date.now()
       });
+      if (active && active.status === 'active') {
+        const pendingOffer = this.sql.exec("SELECT from_id, created_at FROM draw_offers WHERE match_id = ? AND to_id = ? AND status = 'pending'", active.id, user.id).toArray()[0];
+        if (pendingOffer && Date.now() - pendingOffer.created_at < 60000) {
+          const sender = await getUserById(this.env.DB, pendingOffer.from_id);
+          this._send(ws, { type: 'match:draw_offer', matchId: active.id, fromName: sender ? sender.username : 'Opponent', expiresAt: pendingOffer.created_at + 60000 });
+        }
+      }
+      return;
     }
 
     if (!att.userId || !att.tokenHash) {
