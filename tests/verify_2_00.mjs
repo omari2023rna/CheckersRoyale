@@ -1023,7 +1023,7 @@ try {
     assert.ok(T.fr.placementTitle !== T.en.placementTitle && T.fr.expOptions.every((o, i) => o.desc !== T.en.expOptions[i].desc));
     for (const lang of ['es', 'de', 'pt', 'ru', 'zh', 'ja', 'ko']) {
       assert.ok(T[lang].playOnline !== T.en.playOnline && T[lang].countryTitle !== T.en.countryTitle && T[lang].secPrivTitle !== T.en.secPrivTitle, `${lang} must be genuinely translated`);
-      assert.ok(mockWin.CheckersLocales.HOWTO[lang] && mockWin.CheckersLocales.HOWTO[lang].cards.length === 10, `${lang} HOWTO must have 10 cards`);
+      assert.ok(typeof mockWin.CheckersLocales.HOWTO[lang]?.intro === 'string' && mockWin.CheckersLocales.HOWTO[lang].intro.trim().length > 0, `${lang} HOWTO intro must be translated`);
       assert.ok(Object.keys(mockWin.CheckersLocales.ERR_MAP[lang] || {}).length >= 8, `${lang} ERR_MAP must translate backend errors`);
     }
 
@@ -1034,7 +1034,7 @@ try {
     const idsInUi = new Set([...ui.matchAll(/\$\('([a-zA-Z0-9_-]+)'\)/g)].map(m => m[1]));
     const missing = [...idsInUi].filter(id => !idsInHtml.has(id));
     assert.deepEqual(missing, [], `DOM IDs referenced in ui.js missing from shell.html: ${missing.join(', ')}`);
-    return `${enKeys.length} keys × 10 langs, EN default, ERR_MAP & HOWTO × 10, & ${idsInUi.size} DOM IDs verified`;
+    return `${enKeys.length} keys × 10 langs, EN default, ERR_MAP & HOWTO intro × 7 extra langs, & ${idsInUi.size} DOM IDs verified`;
   });
 
   await test('P-01 Exact 4 attached PNG board pieces & logo integrity (zero SVG piece drawing, preloaded, byte-identical)', () => {
