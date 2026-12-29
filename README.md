@@ -14,6 +14,8 @@
   <a href="https://github.com/omari2023rna/CheckersRoyale">GitHub Repository</a>
   ·
   <a href="https://omari2022rna.itch.io/checkers-royale-2">itch.io Game Page</a>
+  ·
+  <a href="https://gamejolt.com/games/checkers-royale-2/1140969">Game Jolt Page</a>
 </p>
 
 ---
@@ -198,7 +200,7 @@ These services are alternative places where players can discover and download ga
 | Platform | Official website | What it offers |
 |---|---|---|
 | itch.io | [Checkers Royale on itch.io](https://omari2022rna.itch.io/checkers-royale-2) | Official Checkers Royale game page and downloads |
-| Game Jolt | [gamejolt.com](https://gamejolt.com) | Game pages, community features, and downloads |
+| Game Jolt | [Checkers Royale on Game Jolt](https://gamejolt.com/games/checkers-royale-2/1140969) | Official Checkers Royale game page, community features, and downloads |
 | Uptodown | [uptodown.com](https://www.uptodown.com) | App discovery and downloads |
 | SourceForge | [sourceforge.net](https://sourceforge.net) | Software project pages and downloads |
 
