@@ -188,6 +188,8 @@ These services are alternative places where players can discover and download ga
 | Uptodown | [uptodown.com](https://www.uptodown.com) | App discovery and downloads |
 | SourceForge | [sourceforge.net](https://sourceforge.net) | Software project pages and downloads |
 
+---
+
 ## Additional Download Mirrors
 
 GitHub Releases is the primary official download source for Checkers Royale. Additional mirrors may be provided to give players another way to download the same release files.
