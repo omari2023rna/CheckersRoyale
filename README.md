@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/omari2023rna/CheckersRoyale/releases">Official Downloads</a>
+  <a href="https://github.com/omari2023rna/CheckersRoyale/releases/tag/v2.0">Official Downloads</a>
   ·
   <a href="https://github.com/omari2023rna/CheckersRoyale">GitHub Repository</a>
 </p>
@@ -97,7 +97,7 @@ Checkers Royale is available for the following platforms when the corresponding 
 | macOS | **.dmg** | Open the downloaded disk image and follow the macOS instructions below. |
 | iPhone / iPad | **.ipa** | An unsigned IPA cannot be installed normally. See the iPhone and iPad instructions below. |
 
-The available download files are listed on the [official Releases page](https://github.com/omari2023rna/CheckersRoyale/releases).
+The available download files are listed on the [official Releases page](https://github.com/omari2023rna/CheckersRoyale/releases/tag/v2.0).
 
 ## Languages
 
@@ -132,10 +132,10 @@ Open Settings in the game to view and change the available preferences.
 
 **Official download source:**
 
-[Download Checkers Royale from GitHub Releases](https://github.com/omari2023rna/CheckersRoyale/releases)
+[Download Checkers Royale from GitHub Releases](https://github.com/omari2023rna/CheckersRoyale/releases/tag/v2.0)
 
 1. Open the official Releases page.
-2. Select the latest release.
+2. Select **Checkers Royale 2.0**.
 3. Find the file that matches your device.
 4. Download it, then follow the instructions for your platform below.
 
@@ -157,7 +157,7 @@ Only download Checkers Royale from the official GitHub Releases page or from the
 
 For the safest experience, download Checkers Royale only when the macOS app is signed with an **Apple Developer ID** certificate and notarized by Apple.
 
-1. Download the macOS **.dmg** file from the [official Checkers Royale Releases page](https://github.com/omari2023rna/CheckersRoyale/releases) or the [Checkers Royale 2.0 MediaFire download](https://www.mediafire.com/file/lwy77ny6chgzdxo/CheckersRoyale-2.0.dmg/file).
+1. Download the macOS **.dmg** file from the [official Checkers Royale Releases page](https://github.com/omari2023rna/CheckersRoyale/releases/tag/v2.0) or the [Checkers Royale 2.0 MediaFire download](https://www.mediafire.com/file/lwy77ny6chgzdxo/CheckersRoyale-2.0.dmg/file).
 2. Open the downloaded **.dmg** file.
 3. Drag **Checkers Royale** into the Applications folder if the window provides that option.
 4. Open Applications and launch **Checkers Royale**.
@@ -174,7 +174,7 @@ Apple's guidance:
 
 The **.ipa** file available for iPhone and iPad is unsigned, including the [Checkers Royale 2.0 MediaFire download](https://www.mediafire.com/file/tqngr4dfpzldz92/CheckersRoyale-2.0-unsigned.ipa/file). The safest way to install Checkers Royale is through an Apple-approved distribution method.
 
-1. Open the [official Checkers Royale Releases page](https://github.com/omari2023rna/CheckersRoyale/releases) and check whether an official signed iOS release is available. The MediaFire IPA linked above is unsigned and is not an install-ready signed release.
+1. Open the [official Checkers Royale Releases page](https://github.com/omari2023rna/CheckersRoyale/releases/tag/v2.0) and check whether an official signed iOS release is available. The MediaFire IPA linked above is unsigned and is not an install-ready signed release.
 2. If Checkers Royale is offered through **TestFlight**, open the invitation link provided by the game publisher on your iPhone or iPad.
 3. Install **TestFlight** from the App Store if prompted.
 4. Open the invitation in TestFlight, review the app details, and tap **Accept** or **Install**.
