@@ -130,22 +130,34 @@ Open Settings in the game to view and change the available preferences.
 
 ## Download Checkers Royale
 
-**The GitHub Releases page is the official download location:**
+**Official download source:**
 
-[Download Checkers Royale](https://github.com/omari2023rna/CheckersRoyale/releases)
+[Download Checkers Royale from GitHub Releases](https://github.com/omari2023rna/CheckersRoyale/releases)
 
 1. Open the official Releases page.
 2. Select the latest release.
 3. Find the file that matches your device.
 4. Download it, then follow the instructions for your platform below.
 
-Only download the game from the official Checkers Royale release page or from a download mirror explicitly linked by the project owner.
+### MediaFire Downloads
+
+The following MediaFire links are provided as additional downloads for Checkers Royale 2.0. Each link is for a specific platform.
+
+| Platform | File | MediaFire download |
+|---|---|---|
+| Windows 10/11 (x64) | `.exe` | [Download](https://www.mediafire.com/file/i3a4f7i0pgj5p57/CheckersRoyale.exe/file) |
+| Linux (x64) | `.AppImage` | [Download](https://www.mediafire.com/file/ub2ms1vnermjfo1/CheckersRoyale-2.0-x64.AppImage/file) |
+| Android | `.apk` | [Download](https://www.mediafire.com/file/y1u4dpvl6q9k7yq/CheckersRoyale.apk/file) |
+| macOS | `.dmg` | [Download](https://www.mediafire.com/file/lwy77ny6chgzdxo/CheckersRoyale-2.0.dmg/file) |
+| iPhone / iPad | `.ipa` (unsigned) | [Download](https://www.mediafire.com/file/tqngr4dfpzldz92/CheckersRoyale-2.0-unsigned.ipa/file) |
+
+Only download Checkers Royale from the official GitHub Releases page or from the MediaFire links listed here. Check the platform-specific safety instructions below before opening or installing a file.
 
 ## Run the Game Safely on macOS
 
 For the safest experience, download Checkers Royale only when the macOS app is signed with an **Apple Developer ID** certificate and notarized by Apple.
 
-1. Download the macOS **.dmg** file from the [official Checkers Royale Releases page](https://github.com/omari2023rna/CheckersRoyale/releases).
+1. Download the macOS **.dmg** file from the [official Checkers Royale Releases page](https://github.com/omari2023rna/CheckersRoyale/releases) or the [Checkers Royale 2.0 MediaFire download](https://www.mediafire.com/file/lwy77ny6chgzdxo/CheckersRoyale-2.0.dmg/file).
 2. Open the downloaded **.dmg** file.
 3. Drag **Checkers Royale** into the Applications folder if the window provides that option.
 4. Open Applications and launch **Checkers Royale**.
@@ -160,9 +172,9 @@ Apple's guidance:
 
 ## Run the Game Safely on iPhone and iPad
 
-The **.ipa** file currently listed for iPhone and iPad is unsigned. The safest way to install Checkers Royale is through an Apple-approved distribution method.
+The **.ipa** file available for iPhone and iPad is unsigned, including the [Checkers Royale 2.0 MediaFire download](https://www.mediafire.com/file/tqngr4dfpzldz92/CheckersRoyale-2.0-unsigned.ipa/file). The safest way to install Checkers Royale is through an Apple-approved distribution method.
 
-1. Open the [official Checkers Royale Releases page](https://github.com/omari2023rna/CheckersRoyale/releases) and check whether an official signed iOS release is available.
+1. Open the [official Checkers Royale Releases page](https://github.com/omari2023rna/CheckersRoyale/releases) and check whether an official signed iOS release is available. The MediaFire IPA linked above is unsigned and is not an install-ready signed release.
 2. If Checkers Royale is offered through **TestFlight**, open the invitation link provided by the game publisher on your iPhone or iPad.
 3. Install **TestFlight** from the App Store if prompted.
 4. Open the invitation in TestFlight, review the app details, and tap **Accept** or **Install**.
@@ -187,18 +199,6 @@ These services are alternative places where players can discover and download ga
 | Game Jolt | [gamejolt.com](https://gamejolt.com) | Game pages, community features, and downloads |
 | Uptodown | [uptodown.com](https://www.uptodown.com) | App discovery and downloads |
 | SourceForge | [sourceforge.net](https://sourceforge.net) | Software project pages and downloads |
-
----
-
-## Additional Download Mirrors
-
-GitHub Releases is the primary official download source for Checkers Royale. Additional mirrors may be provided to give players another way to download the same release files.
-
-| Mirror | Website | Notes |
-|---|---|---|
-| MediaFire | [mediafire.com](https://www.mediafire.com) | An additional file-hosting download mirror. A direct Checkers Royale download link will be added after the release files have been uploaded and verified. |
-
-Always check that a mirror links to the intended Checkers Royale version. Avoid files shared by unknown accounts or websites.
 
 ---
 
