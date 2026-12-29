@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <strong>A modern 8×8 checkers game with flying kings, six AI difficulty levels, and online multiplayer.</strong>
+  <strong>A modern 8×8 checkers game with flying kings, six Bot difficulty levels, and online multiplayer.</strong>
 </p>
 
 <p align="center">
@@ -20,7 +20,11 @@
 
 **Checkers Royale** is an 8×8 checkers game for desktop and mobile platforms. It combines classic checkers gameplay with flying kings, mandatory captures, several ways to play, and an online multiplayer experience.
 
-Play against the AI, challenge another person on the same device, find an online opponent, create or join a public room, or invite a friend.
+Play against a Bot, challenge another person on the same device, find an online opponent, create or join a public room, or invite a friend.
+
+<p align="center">
+  <img src="images/main-menu.png" alt="Checkers Royale main menu" width="90%">
+</p>
 
 ## Game Rules
 
@@ -41,9 +45,9 @@ A player wins when the opponent has no pieces remaining or has no legal move.
 
 ## Ways to Play
 
-### Play Against the AI
+### Play Against a Bot
 
-Choose one of six AI difficulty levels:
+Choose one of six Bot difficulty levels:
 
 1. Very Easy
 2. Easy
@@ -51,6 +55,16 @@ Choose one of six AI difficulty levels:
 4. Hard
 5. Extreme
 6. Impossible
+
+<p align="center">
+  <img src="images/offline-mode-and-bot-difficulty.png" alt="Offline mode selection and Bot difficulty levels" width="90%">
+</p>
+
+The image above shows the play-mode selection screen, including offline play and the available Bot difficulty levels.
+
+<p align="center">
+  <img src="images/bot-gameplay.png" alt="A game in progress against a Bot" width="90%">
+</p>
 
 ### Local Two-Player
 
@@ -65,18 +79,11 @@ The online modes include:
 - **Public Rooms:** Create a public room or join an available room.
 - **Play with Friends:** Invite a friend directly.
 
-An internet connection is required for online play. Some online features may require a registered account.
+An internet connection is required for online play.
 
-## Screenshots
-
-<!-- Add verified in-game screenshots here, for example:
 <p align="center">
-  <img src="path/to/screenshot-1.png" alt="Checkers Royale gameplay" width="48%">
-  <img src="path/to/screenshot-2.png" alt="Checkers Royale game screen" width="48%">
+  <img src="images/online-multiplayer.png" alt="Checkers Royale online multiplayer" width="90%">
 </p>
--->
-
-Screenshots of the actual game interface will appear here.
 
 ## Supported Platforms
 
@@ -108,6 +115,16 @@ The game interface supports 10 languages:
 - Korean
 
 English is the first-launch default. The language can be changed in the game.
+
+<p align="center">
+  <img src="images/languages.png" alt="Available game languages" width="90%">
+</p>
+
+## Settings
+
+<p align="center">
+  <img src="images/settings.png" alt="Checkers Royale settings screen" width="90%">
+</p>
 
 ## Download Checkers Royale
 
