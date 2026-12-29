@@ -67,6 +67,17 @@ The online modes include:
 
 An internet connection is required for online play. Some online features may require a registered account.
 
+## Screenshots
+
+<!-- Add verified in-game screenshots here, for example:
+<p align="center">
+  <img src="path/to/screenshot-1.png" alt="Checkers Royale gameplay" width="48%">
+  <img src="path/to/screenshot-2.png" alt="Checkers Royale game screen" width="48%">
+</p>
+-->
+
+Screenshots of the actual game interface will appear here.
+
 ## Supported Platforms
 
 The project build workflow targets these platforms:
@@ -156,18 +167,6 @@ The following are the official websites of additional distribution and file-host
 | MediaFire | [mediafire.com](https://www.mediafire.com) | Additional file hosting and direct download links |
 
 GitHub Releases remains the primary official download source. Any MediaFire or other mirror link should be published here only after the corresponding Checkers Royale files have been uploaded and checked.
-
-## Online Server
-
-The online service is hosted on Cloudflare Workers. The public health endpoint is:
-
-[Checkers Royale Server — Health](https://checkers-royale-server.noor-noor-omari16.workers.dev)
-
-A healthy response identifies the service as **Checkers Royale 2.0 Cloudflare Server** and reports its version.
-
-## Screenshots
-
-The repository currently includes the official game logo. Additional in-game screenshots will be added here when the final screenshots are placed in the repository. Screenshots should show the actual released game interface.
 
 ---
 
