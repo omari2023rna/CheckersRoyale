@@ -141,43 +141,41 @@ Open Settings in the game to view and change the available preferences.
 
 Only download the game from the official Checkers Royale release page or from a download mirror explicitly linked by the project owner.
 
-## macOS: Opening the Game Safely
+## Run the Game Safely on macOS
 
-The macOS app may display a security warning because its current signature is an **ad-hoc signature**, not an Apple Developer ID signature, and the app is not Apple-notarized.
+For the safest experience, download Checkers Royale only when the macOS app is signed with an **Apple Developer ID** certificate and notarized by Apple.
 
-For the safest experience, use an app distributed with an Apple Developer ID signature and Apple notarization. Apple explains these security checks here:
+1. Download the macOS **.dmg** file from the [official Checkers Royale Releases page](https://github.com/omari2023rna/CheckersRoyale/releases).
+2. Open the downloaded **.dmg** file.
+3. Drag **Checkers Royale** into the Applications folder if the window provides that option.
+4. Open Applications and launch **Checkers Royale**.
+5. If macOS displays a security message, check that the app is identified as signed by the expected developer and notarized by Apple before continuing.
 
-- [Apple: Distribute outside the Mac App Store](https://help.apple.com/xcode/mac/current/en.lproj/dev033e997ca.html)
-- [Apple: Notarizing macOS software before distribution](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)
+**Important:** The currently listed macOS file may use an ad-hoc signature and may not be notarized. An ad-hoc signature is not an Apple Developer ID signature. You cannot turn it into a Developer ID-signed and notarized app by signing it with your own personal certificate. If macOS cannot verify the app, do not disable Gatekeeper, remove quarantine protections, or use Terminal commands to bypass the warning. Wait for an officially Developer ID-signed and Apple-notarized Checkers Royale release.
 
-If you downloaded Checkers Royale from the official release page and macOS blocks it, you can check whether macOS offers its per-app approval option:
+Apple's guidance:
+- [Distribute apps outside the Mac App Store](https://help.apple.com/xcode/mac/current/en.lproj/dev033e997ca.html)
+- [Notarize macOS software](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)
+- [Safely open apps on your Mac](https://support.apple.com/en-us/102445)
 
-1. Open the downloaded DMG file.
-2. If an installation window appears, move **Checkers Royale** to Applications.
-3. Try opening the app.
-4. If macOS blocks it, open **System Settings → Privacy & Security**.
-5. Find the security message for Checkers Royale. If **Open Anyway** is available, read the warning carefully before deciding whether to allow the app.
-6. Open the app only if you trust the exact file you downloaded.
+## Run the Game Safely on iPhone and iPad
 
-Do **not** disable Gatekeeper, turn off macOS security protections, or open a copy from an unknown website. If macOS does not offer the per-app approval option, do not try to bypass its protection; use an appropriately signed and notarized release instead.
+The **.ipa** file currently listed for iPhone and iPad is unsigned. The safest way to install Checkers Royale is through an Apple-approved distribution method.
 
-See Apple's guide: [Safely open apps on your Mac](https://support.apple.com/en-us/102445).
+1. Open the [official Checkers Royale Releases page](https://github.com/omari2023rna/CheckersRoyale/releases) and check whether an official signed iOS release is available.
+2. If Checkers Royale is offered through **TestFlight**, open the invitation link provided by the game publisher on your iPhone or iPad.
+3. Install **TestFlight** from the App Store if prompted.
+4. Open the invitation in TestFlight, review the app details, and tap **Accept** or **Install**.
+5. Once installation is complete, open Checkers Royale from your Home Screen.
 
-## iPhone and iPad: Installing the Game
+If the game is officially available on the **App Store**, install it directly from its App Store listing instead.
 
-An unsigned **.ipa** file is not ready for normal installation on an iPhone or iPad. iOS and iPadOS require apps to be signed and distributed through an accepted installation method.
+**Important:** An unsigned IPA cannot be installed normally. A paid Apple Developer membership by itself does not make an arbitrary unsigned IPA trusted or ready for installation. Ad Hoc distribution is limited to devices registered by the app's developer; TestFlight and App Store distribution must be prepared and submitted by the developer. Do not give your Apple Account password to third-party signing websites or install profiles and certificates from unknown providers. If no official signed iOS release or TestFlight invitation is available, wait for one rather than bypassing Apple's protections.
 
-For a supported installation, use an official signed release distributed through one of Apple's supported channels:
-
-- **TestFlight:** For beta testing when the developer provides an invitation.
-- **App Store:** For public downloads when the game is available there.
-
-See Apple's instructions:
-
-- [Apple: Distributing apps for beta testing and releases](https://developer.apple.com/documentation/xcode/distributing-your-app-for-beta-testing-and-releases)
-- [Apple: Apple Developer Program](https://developer.apple.com/programs/)
-
-Do not install an IPA signed by an unknown service or certificate provider. A signature alone does not prove that an app is safe. If no official signed Checkers Royale version is available for iPhone or iPad, wait for an official supported release.
+Apple's guidance:
+- [Distribute apps for beta testing and releases](https://developer.apple.com/documentation/xcode/distributing-your-app-for-beta-testing-and-releases/)
+- [Apple Developer Program](https://developer.apple.com/programs/)
+- [Apple Platform Distribution](https://developer.apple.com/documentation/technologyoverviews/distribution)
 
 ## Other Download Platforms
 
