@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/omari2023rna/CheckersRoyale/releases">Official Releases</a>
+  <a href="https://github.com/omari2023rna/CheckersRoyale/releases">Official Downloads</a>
   ·
   <a href="https://github.com/omari2023rna/CheckersRoyale">GitHub Repository</a>
 </p>
@@ -18,7 +18,7 @@
 
 ## About the Game
 
-**Checkers Royale** is an 8×8 checkers game for desktop and mobile platforms. It combines classic checkers gameplay with flying kings, mandatory captures, several ways to play, and an online multiplayer experience.
+**Checkers Royale** is an 8×8 checkers game for desktop and mobile devices. It combines classic checkers gameplay with flying kings, mandatory captures, several ways to play, and online multiplayer.
 
 Play against a Bot, challenge another person on the same device, find an online opponent, create or join a public room, or invite a friend.
 
@@ -87,17 +87,17 @@ An internet connection is required for online play.
 
 ## Supported Platforms
 
-The project build workflow targets these platforms:
+Checkers Royale is available for the following platforms when the corresponding download file is included in the release:
 
-| Platform | Build format | Notes |
+| Platform | Download file | Notes |
 |---|---|---|
-| Windows 10/11 (x64) | Portable **.exe** | Desktop build |
-| Linux (x64) | **.AppImage** | Desktop build |
-| Android | **.apk** | Android package |
-| macOS | **.dmg** | Ad-hoc signed build; see the macOS notes below |
-| iPhone / iPad | **.ipa** | Unsigned build; signing is required before installation |
+| Windows 10/11 (x64) | Portable **.exe** | Download the file and open it to start the game. |
+| Linux (x64) | **.AppImage** | Download the file, allow it to run, then open it. |
+| Android | **.apk** | Download the app file and install it on your Android device. |
+| macOS | **.dmg** | Open the downloaded disk image and follow the macOS instructions below. |
+| iPhone / iPad | **.ipa** | An unsigned IPA cannot be installed normally. See the iPhone and iPad instructions below. |
 
-Availability of a platform build depends on the assets attached to the corresponding release.
+The available download files are listed on the [official Releases page](https://github.com/omari2023rna/CheckersRoyale/releases).
 
 ## Languages
 
@@ -126,64 +126,72 @@ English is the first-launch default. The language can be changed in the game.
   <img src="images/settings.png" alt="Checkers Royale settings screen" width="90%">
 </p>
 
+Open Settings in the game to view and change the available preferences.
+
 ## Download Checkers Royale
 
 **The GitHub Releases page is the official download location:**
 
-[https://github.com/omari2023rna/CheckersRoyale/releases](https://github.com/omari2023rna/CheckersRoyale/releases)
+[Download Checkers Royale](https://github.com/omari2023rna/CheckersRoyale/releases)
 
-Open the latest release and choose the file for your platform. Only download builds attached to the official Checkers Royale release page or to a mirror explicitly linked by the project owner.
+1. Open the official Releases page.
+2. Select the latest release.
+3. Find the file that matches your device.
+4. Download it, then follow the instructions for your platform below.
 
-## macOS: Opening the DMG Safely
+Only download the game from the official Checkers Royale release page or from a download mirror explicitly linked by the project owner.
 
-The current automated macOS build uses **ad-hoc code signing**. It is not the same as signing with an Apple Developer ID certificate, and it is not Apple-notarized. macOS may therefore show a security warning.
+## macOS: Opening the Game Safely
 
-**The safest distribution for a Mac app is a Developer ID-signed and Apple-notarized build.** Apple explains this process in its official documentation:
+The macOS app may display a security warning because its current signature is an **ad-hoc signature**, not an Apple Developer ID signature, and the app is not Apple-notarized.
+
+For the safest experience, use an app distributed with an Apple Developer ID signature and Apple notarization. Apple explains these security checks here:
 
 - [Apple: Distribute outside the Mac App Store](https://help.apple.com/xcode/mac/current/en.lproj/dev033e997ca.html)
 - [Apple: Notarizing macOS software before distribution](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)
 
-If you choose to open the current ad-hoc build, only continue if you obtained it from the official Checkers Royale release page and you are confident that the file has not been altered:
+If you downloaded Checkers Royale from the official release page and macOS blocks it, you can check whether macOS offers its per-app approval option:
 
-1. Open the downloaded DMG and move **Checkers Royale** to Applications if the installer window provides that option.
-2. Try opening the app once.
-3. If macOS blocks it, open **System Settings → Privacy & Security**.
-4. Find the security message for Checkers Royale and use **Open Anyway**, if macOS offers that option.
-5. Read the confirmation carefully and choose **Open** only if you still trust the exact file you downloaded.
+1. Open the downloaded DMG file.
+2. If an installation window appears, move **Checkers Royale** to Applications.
+3. Try opening the app.
+4. If macOS blocks it, open **System Settings → Privacy & Security**.
+5. Find the security message for Checkers Royale. If **Open Anyway** is available, read the warning carefully before deciding whether to allow the app.
+6. Open the app only if you trust the exact file you downloaded.
 
-Do **not** disable Gatekeeper globally, remove macOS security protections, or open a copy from an unknown mirror. If macOS does not offer the per-app **Open Anyway** option, do not try to bypass the protection; use a properly Developer ID-signed and notarized release instead.
+Do **not** disable Gatekeeper, turn off macOS security protections, or open a copy from an unknown website. If macOS does not offer the per-app approval option, do not try to bypass its protection; use an appropriately signed and notarized release instead.
 
-See Apple's explanation: [Safely open apps on your Mac](https://support.apple.com/en-us/102445).
+See Apple's guide: [Safely open apps on your Mac](https://support.apple.com/en-us/102445).
 
-## iPhone and iPad: IPA Signing
+## iPhone and iPad: Installing the Game
 
-The automated iOS/iPadOS workflow currently produces an **unsigned IPA**. An unsigned IPA is not ready for normal installation on an iPhone or iPad.
+An unsigned **.ipa** file is not ready for normal installation on an iPhone or iPad. iOS and iPadOS require apps to be signed and distributed through an accepted installation method.
 
-For a secure, Apple-supported installation, the app must be signed with a valid Apple signing identity and the appropriate provisioning/distribution profile. The supported public distribution routes are:
+For a supported installation, use an official signed release distributed through one of Apple's supported channels:
 
-- **TestFlight** for beta distribution.
-- **App Store** for public release.
+- **TestFlight:** For beta testing when the developer provides an invitation.
+- **App Store:** For public downloads when the game is available there.
 
-These workflows are managed through Apple's developer distribution tools. See:
+See Apple's instructions:
 
-- [Apple: Distributing your app for beta testing and releases](https://developer.apple.com/documentation/xcode/distributing-your-app-for-beta-testing-and-releases)
-- [Apple: Joining the Apple Developer Program](https://developer.apple.com/documentation/xcode/joining-the-apple-developer-program)
+- [Apple: Distributing apps for beta testing and releases](https://developer.apple.com/documentation/xcode/distributing-your-app-for-beta-testing-and-releases)
+- [Apple: Apple Developer Program](https://developer.apple.com/programs/)
 
-Do not install an IPA that has been signed by an unknown third-party service or certificate provider. A signature alone is not proof that an app is safe; use builds and signing identities from sources you trust.
+Do not install an IPA signed by an unknown service or certificate provider. A signature alone does not prove that an app is safe. If no official signed Checkers Royale version is available for iPhone or iPad, wait for an official supported release.
 
-## Other Official Distribution Platforms
+## Other Download Platforms
 
-The following are the official websites of additional distribution and file-hosting services. These links go to the services themselves, not to a Checkers Royale listing. A platform-specific Checkers Royale page will be linked here only after it has actually been created and verified.
+The following are official websites of other game distribution and file-hosting services. These links lead to the services themselves, not to a Checkers Royale download page. A direct game page will be added here only after it has been published and verified.
 
-| Platform | Official website | Purpose |
+| Platform | Official website | What it offers |
 |---|---|---|
-| itch.io | [itch.io](https://itch.io) | Independent games and downloadable builds |
-| Game Jolt | [gamejolt.com](https://gamejolt.com) | Game pages, community, and downloadable builds |
-| Uptodown | [uptodown.dev](https://www.uptodown.dev) | Developer portal for app publishing |
-| SourceForge | [sourceforge.net](https://sourceforge.net) | Software project hosting and file downloads |
-| MediaFire | [mediafire.com](https://www.mediafire.com) | Additional file hosting and direct download links |
+| itch.io | [itch.io](https://itch.io) | Independent games and downloads |
+| Game Jolt | [gamejolt.com](https://gamejolt.com) | Game pages, community, and downloads |
+| Uptodown | [uptodown.com](https://www.uptodown.com) | App discovery and downloads |
+| SourceForge | [sourceforge.net](https://sourceforge.net) | Software downloads |
+| MediaFire | [mediafire.com](https://www.mediafire.com) | File hosting and downloads |
 
-GitHub Releases remains the primary official download source. Any MediaFire or other mirror link should be published here only after the corresponding Checkers Royale files have been uploaded and checked.
+GitHub Releases remains the primary official download source. Any MediaFire or other mirror link will be added here only after the corresponding Checkers Royale files have been uploaded and checked.
 
 ---
 
