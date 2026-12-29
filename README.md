@@ -177,19 +177,26 @@ Apple's guidance:
 - [Apple Developer Program](https://developer.apple.com/programs/)
 - [Apple Platform Distribution](https://developer.apple.com/documentation/technologyoverviews/distribution)
 
-## Other Download Platforms
+## Other Game Distribution Platforms
 
-The following are official websites of other game distribution and file-hosting services. These links lead to the services themselves, not to a Checkers Royale download page. A direct game page will be added here only after it has been published and verified.
+These services are alternative places where players can discover and download games. A Checkers Royale page will be listed here only after it has been published and verified.
 
 | Platform | Official website | What it offers |
 |---|---|---|
-| itch.io | [itch.io](https://itch.io) | Independent games and downloads |
-| Game Jolt | [gamejolt.com](https://gamejolt.com) | Game pages, community, and downloads |
+| itch.io | [itch.io](https://itch.io) | Independent games and game downloads |
+| Game Jolt | [gamejolt.com](https://gamejolt.com) | Game pages, community features, and downloads |
 | Uptodown | [uptodown.com](https://www.uptodown.com) | App discovery and downloads |
-| SourceForge | [sourceforge.net](https://sourceforge.net) | Software downloads |
-| MediaFire | [mediafire.com](https://www.mediafire.com) | File hosting and downloads |
+| SourceForge | [sourceforge.net](https://sourceforge.net) | Software project pages and downloads |
 
-GitHub Releases remains the primary official download source. Any MediaFire or other mirror link will be added here only after the corresponding Checkers Royale files have been uploaded and checked.
+## Additional Download Mirrors
+
+GitHub Releases is the primary official download source for Checkers Royale. Additional mirrors may be provided to give players another way to download the same release files.
+
+| Mirror | Website | Notes |
+|---|---|---|
+| MediaFire | [mediafire.com](https://www.mediafire.com) | An additional file-hosting download mirror. A direct Checkers Royale download link will be added after the release files have been uploaded and verified. |
+
+Always check that a mirror links to the intended Checkers Royale version. Avoid files shared by unknown accounts or websites.
 
 ---
 
